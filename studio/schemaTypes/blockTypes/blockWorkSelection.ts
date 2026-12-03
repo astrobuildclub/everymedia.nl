@@ -3,7 +3,7 @@ import { CaseIcon } from '@sanity/icons'
 
 export const blockWorkSelection = defineType({
     name: 'blockWorkSelection',
-    title: 'Work Selection',
+    title: 'Selected Projects',
     type: 'object',
     icon: CaseIcon,
     fields: [

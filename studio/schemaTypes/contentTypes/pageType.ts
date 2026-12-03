@@ -151,6 +151,29 @@ export const pageType = defineType({
         {type: 'blockTextMedia'},
       ],
       group: 'content',
+      // Het Feat Projects-blok (grote titel) hoort alleen op de homepage, één keer.
+      // Elders gebruik je Selected Projects (blockWorkSelection).
+      validation: (Rule) =>
+        Rule.custom((blocks, context) => {
+          const feat = (blocks as {_type: string; _key: string}[] | undefined)?.filter(
+            (block) => block._type === 'blockFeetSection',
+          )
+          if (!feat?.length) return true
+          if ((context.document as {variants?: string})?.variants !== 'homepage') {
+            return {
+              message:
+                'Het blok "Home: Feat Projects" mag alleen op de homepage. Gebruik hier "Selected Projects".',
+              path: [{_key: feat[0]._key}],
+            }
+          }
+          if (feat.length > 1) {
+            return {
+              message: 'Het blok "Home: Feat Projects" mag maar één keer op de homepage staan.',
+              path: [{_key: feat[1]._key}],
+            }
+          }
+          return true
+        }),
     }),
     defineField({
       title: 'SEO',
