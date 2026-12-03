@@ -100,7 +100,8 @@ const href =
       transition: transform 0.5s ease;
     }
 
-    .project-card:hover :global(.media) {
+    /* Kleine zoom op het beeld bij hover en toetsenbordfocus. */
+    .project-card:is(:hover, :has(.project-link:focus-visible)) :global(.media) {
       transform: scale(1.03);
     }
   }
