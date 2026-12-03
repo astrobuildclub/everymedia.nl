@@ -1,9 +1,39 @@
 import { StructureBuilder, StructureResolverContext } from 'sanity/structure'
 import { CaseIcon, CogIcon, DocumentIcon, TagIcon, UserIcon, UsersIcon } from '@sanity/icons'
 import { supportedLanguages } from '../schemaTypes/utils/supportedLanguage';
+import { siteSettingsId } from '../schemaTypes/contentTypes/siteSettings';
 
 
 const docTypes = ['translation.metadata']
+
+// Site-instellingen: één document per taal met een vaste ID (singleton). Met
+// één taal direct het document, met meer talen een lijstje per taal.
+const siteSettingsDocument = (S: StructureBuilder, language: { id: string; title: string }) =>
+  S.document()
+    .schemaType('siteSettings')
+    .documentId(siteSettingsId(language.id))
+    .initialValueTemplate('siteSettings-language', { language: language.id })
+    .title('Site-instellingen')
+
+const siteSettingsItem = (S: StructureBuilder) => {
+  const item = S.listItem().title('Site-instellingen').id('siteSettings').icon(CogIcon)
+  if (supportedLanguages.length === 1) {
+    return item.child(siteSettingsDocument(S, supportedLanguages[0]))
+  }
+  return item.child(
+    S.list()
+      .title('Site-instellingen')
+      .items(
+        supportedLanguages.map((language) =>
+          S.listItem()
+            .id(siteSettingsId(language.id))
+            .title(language.title)
+            .icon(CogIcon)
+            .child(siteSettingsDocument(S, language)),
+        ),
+      ),
+  )
+}
 
 export const deskStructure = (S: StructureBuilder, context: StructureResolverContext) => {
   return S.list()
@@ -144,28 +174,7 @@ export const deskStructure = (S: StructureBuilder, context: StructureResolverCon
             ])
         ),
       S.divider(),
-      S.listItem()
-        .title("Site Settings")
-        .icon(CogIcon)
-        .child(
-          S.list()
-            .title('Site Settings')
-            .items([
-              ...supportedLanguages.map((language) =>
-                S.listItem()
-                  .title(`${language.title.toLocaleUpperCase()}`)
-                  .icon(CogIcon)
-                  .schemaType("siteSettings")
-                  .child(
-                    S.documentList()
-                      .schemaType("siteSettings")
-                      .title(`Site Settings (${language.title})`)
-                      .filter('_type == "siteSettings" && language == $language')
-                      .params({ language: language.id })
-                  )
-              ),
-            ])
-        ),
+      siteSettingsItem(S),
       S.divider(),
       ...S.documentTypeListItems().filter((item) => {
         return docTypes.includes(item.getId() ?? '')
