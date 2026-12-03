@@ -706,6 +706,10 @@ const MenuClass = (heroVariants: HeroVariantType) => {
 
     openButton.addEventListener("click", open);
     closeButton.addEventListener("click", () => close());
+    // Klik op een menulink: menu dicht. Interlude (TRANSITIONS.md §7) doet
+    // niets bij een link naar de huidige pagina; dan bleef het menu open.
+    // Bij een andere pagina dekt de curtain het sluiten af.
+    links.forEach((link) => link.addEventListener("click", () => close(false)));
     document.addEventListener("keydown", onKeydown);
 
     onPageLeave(() => {

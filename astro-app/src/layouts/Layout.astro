@@ -10,7 +10,8 @@ import type {
 } from "../utils";
 import "../styles/global.css";
 import CookieConsent from "../components/CookieConsent.astro";
-import PageProgress from "../components/PageProgress.astro";
+import Interlude from "../components/Interlude.astro";
+import Intro from "../components/Intro.astro";
 import { ClientRouter } from "astro:transitions";
 import VisualEditing from "../lib/sanity/VisualEditing";
 
@@ -31,7 +32,7 @@ const { analytics } = defaultSeoProps || {};
 const { locale } = Astro.params || {};
 ---
 
-<html lang={locale || "nl"}>
+<html lang={locale || "nl"} transition:animate="none">
   <head>
     <SiteMeta
       seo={seo}
@@ -81,24 +82,31 @@ const { locale } = Astro.params || {};
     <meta name="apple-mobile-web-app-title" content="Every Media" />
     <link rel="manifest" href="/icons/site.webmanifest" />
 
-    <!-- Page transitions (~/Code/_standards/TRANSITIONS.md laag 1 + 2) -->
-    <ClientRouter />
+    <!-- Paginatransities: Interlude (~/Code/_standards/TRANSITIONS.md laag 3b, §7) op <ClientRouter /> -->
+    <ClientRouter fallback="swap" />
 
     <script>
       /**
        * Smooth scroll (Lenis). Met <ClientRouter /> per pagina opnieuw starten:
        * Astro vervangt <html>-attributen en <body> bij elke navigatie.
        * Niet bij "beperk beweging".
+       * Interlude (TRANSITIONS.md §7): stil tijdens een transitie en zolang de
+       * pagina bedekt is (intro, curtain); weer aan zodra de laag idle is.
        */
       import Lenis from "lenis";
 
       let lenis: Lenis | undefined;
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const covered = () =>
+        document.querySelector<HTMLElement>("[data-interlude]")?.dataset.state !== "idle";
 
       document.addEventListener("astro:page-load", () => {
         lenis?.destroy();
         lenis = reducedMotion.matches ? undefined : new Lenis({ autoRaf: true });
+        if (covered()) lenis?.stop();
       });
+      document.addEventListener("interlude:leave", () => lenis?.stop());
+      document.addEventListener("interlude:idle", () => lenis?.start());
       document.addEventListener("astro:before-swap", () => {
         lenis?.destroy();
         lenis = undefined;
@@ -131,9 +139,12 @@ const { locale } = Astro.params || {};
     }
   </head>
   <body>
-    <PageProgress />
+    <!-- Direct kind van <body>: tijdens een transitie is de rest inert. -->
+    <Interlude />
+    <!-- Intro bij de eerste pagina van een sessie; niet in de Presentation tool. -->
+    <Intro aan={!visualEditingEnabled} />
     <Header header={header} heroVariants={heroVariants} />
-    <main data-page>
+    <main tabindex="-1">
       <slot />
     </main>
     <Footer footer={footer} />

@@ -79,6 +79,7 @@ const select = stegaClean(Select || "");
    */
   import { gsap } from "gsap";
   import { SplitText } from "gsap/SplitText";
+  import { whenUncovered } from "../lib/uncovered";
 
   gsap.registerPlugin(SplitText);
 
@@ -129,6 +130,10 @@ const select = stegaClean(Select || "");
     const splits = [...titles, ...echoes].map(split);
     gsap.set(splits.flatMap((s) => s.chars), { yPercent: 100 });
     show([...titles, ...echoes]);
+
+    // Onder de intro of de curtain (Interlude) zou de animatie onzichtbaar
+    // aflopen: pas starten als het vlak wegschuift.
+    await whenUncovered();
 
     // Eén doorlopende stagger over alle titels; een echo start op hetzelfde
     // moment als zijn titel en loopt in hetzelfde tempo mee.

@@ -67,7 +67,8 @@
   --btn-text: #fff;
 
   /* Laadbalk bij navigeren (PageProgress): merkblauw, zichtbaar op licht én donker */
-  --progress-color: var(--blue-600);
+  /* Paginatransities (Interlude): het blauw van het menu. */
+  --interlude-color: var(--dark-blue);
 
   /* dark */
   --clr-primary-a50: oklch(from var(--clr-primary) l c h / calc(alpha - 0.5));
@@ -494,4 +495,12 @@ html.lenis {
   [data-carousel-root] {
     --carousel-bleed-end: var(--space-s);
   }
+}
+
+/* Interlude (TRANSITIONS.md §7): geen scrollbalkflits bij transities, geen focusring op <main> na een wissel. */
+body {
+  overflow-x: clip;
+}
+main:focus {
+  outline: none;
 }

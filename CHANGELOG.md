@@ -8,6 +8,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 ## [Unreleased]
 
 ### Toegevoegd
+- Paginatransities met Interlude (laag 3b uit `_standards/TRANSITIONS.md`): een blauw vlak schuift van onder over de pagina en trekt naar boven weg, header en footer drijven mee; terug speelt andersom. Intro bij de eerste pagina van een sessie: EVERY MEDIA rolt letter voor letter in beeld en het vlak schuift omhoog weg (klik of toets slaat over; niet bij beperk beweging of in de Presentation tool)
 - 301-redirects: tabel `astro-app/src/lib/redirects.ts` met de URL's van de oude www.everymedia.nl, uitleg in `docs/REDIRECTS.md`, testscript `scripts/check-redirects.mjs`
 - 404-pagina met header en footer; onbekende pagina's geven een echte 404 in plaats van een lege pagina
 - Studio: paginaslugs die een vaste route of taalcode zijn (`api`, `admin`, `studio`, `404`, `nl`, `en`, …) worden geweigerd
@@ -28,6 +29,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Menu-animatie met GSAP: blauw vlak schuift open van boven (clip-path) met stagger-reveal van de links, sluit terug naar boven; hover laat de letters omhoog uit- en van onder inrollen (SplitText). Escape sluit, focus naar Close/Menu, pagina erachter `inert`; geen animatie bij "beperk beweging"; menuwoorden bijgesneden tot hoofdletterhoogte (`text-box: trim-both cap alphabetic`) en strak gestapeld
 
 ### Verwijderd
+- Laadbalk (`PageProgress.astro`, `page-transitions.ts`): vervangen door Interlude
 - `astro-embed` en de oude cookiebanner (`components/cookieconsent/*`, lorem ipsum)
 - Ongecontroleerde scripts van Google Analytics, Google Tag Manager (incl. `<noscript>`) en Facebook Pixel uit `Layout.astro`
 - Site-instellingen: velden Google Analytics, Google Tag Manager en Facebook Pixel (bevatten placeholder-ID's die zonder toestemming scripts van Google en Meta laadden)

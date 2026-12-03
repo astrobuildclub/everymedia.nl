@@ -1,0 +1,117 @@
+---
+/**
+ * Intro bij het eerste bezoek (één keer per sessie): EVERY MEDIA op een blauw
+ * vlak, letter voor letter van onder in beeld. Daarna schuift het vlak omhoog
+ * weg (src/transitions/intro-everymedia.ts). Zie ~/Code/_standards/TRANSITIONS.md
+ * §5 en §7.
+ *
+ * Hoe: Interlude rendert de eerste pagina altijd bedekt (`revealOnLoad` in
+ * interlude.config.ts), want de CDN-cache is voor iedereen gelijk. Het script
+ * hieronder staat direct na de Interlude-laag en draait vóór de eerste paint:
+ * - al gezien in deze sessie, beweging beperken, of uit (Presentation tool):
+ *   de laag op `idle`, de pagina staat er meteen;
+ * - anders: het vlak met de letters in de laag zetten. De transitie onthult
+ *   de pagina na `duur` seconden.
+ * Geen cookie: sessionStorage, alleen in deze browser (AVG). Zonder
+ * JavaScript: geen intro (Interlude.astro verbergt de laag).
+ */
+interface Props {
+  aan: boolean;
+  /** Seconden dat het vlak staat, gerekend vanaf het begin van het laden. */
+  duur?: number;
+}
+const { aan, duur = 1.2 } = Astro.props;
+const regels = ["Every", "Media"];
+let index = 0;
+---
+
+{
+  aan && (
+    <template id="intro-sjabloon">
+      <div class="intro" aria-hidden="true">
+        <div class="intro__merk">
+          {regels.map((regel) => (
+            <span class="intro__regel">
+              {[...regel].map((letter) => (
+                <span class="intro__letter" style={`--i: ${index++}`}>
+                  {letter}
+                </span>
+              ))}
+            </span>
+          ))}
+        </div>
+      </div>
+    </template>
+  )
+}
+
+<script is:inline define:vars={{ aan, duur }}>
+  (() => {
+    // Alleen bij het eerste laden: na een paginawissel draait dit script
+    // opnieuw, maar dan is de laag van Interlude.
+    if (window.everymediaIntro) return;
+    window.everymediaIntro = true;
+    const laag = document.querySelector("[data-interlude]");
+    if (!laag || laag.dataset.state !== "covered") return;
+
+    let gezien = false;
+    try {
+      gezien = sessionStorage.getItem("everymedia-intro") === "1";
+      sessionStorage.setItem("everymedia-intro", "1");
+    } catch {}
+    const sjabloon = document.getElementById("intro-sjabloon");
+    if (!aan || gezien || !sjabloon || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      laag.dataset.state = "idle";
+      delete laag.dataset.cover;
+      delete laag.dataset.transition;
+      return;
+    }
+
+    laag.dataset.introDuur = String(duur);
+    laag.append(sjabloon.content.firstElementChild.cloneNode(true));
+  })();
+</script>
+
+<style is:global>
+  .intro {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: var(--interlude-color);
+    color: white;
+    /* Het masker: de onderrand schuift omhoog (intro-everymedia.ts). */
+    clip-path: inset(0 0 0 0);
+  }
+
+  .intro__merk {
+    display: grid;
+    justify-items: center;
+    gap: 0.04em;
+    font-family: var(--font-primary);
+    font-weight: 800;
+    font-size: min(28vw, 38dvh);
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+
+  /* Elke regel is een masker: de letters komen van onder de regel binnen. */
+  .intro__regel {
+    display: block;
+    overflow: clip;
+    padding-block: 0.04em;
+  }
+
+  .intro__letter {
+    display: inline-block;
+    translate: 0 110%;
+    animation: intro-letter 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(0.1s + var(--i) * 0.03s);
+  }
+
+  @keyframes intro-letter {
+    to {
+      translate: 0 0;
+    }
+  }
+</style>
