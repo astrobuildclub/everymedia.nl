@@ -453,20 +453,17 @@ const MenuClass = (heroVariants: HeroVariantType) => {
               outline-offset: 4px;
             }
 
-            :global(.label-text),
-            :global(.label-clone) {
+            :global(.label-text) {
               display: block;
             }
 
             /*
-             * Zelfde plek als de bovenste laag: binnen de padding van het
-             * masker. Met inset: 0 stond de tekst 0,06em hoger en sprong het
-             * label bij hover omhoog.
+             * Hover: een kopie van elke letter staat 1,25em eronder als
+             * text-shadow (buiten het masker). Schuiven de letters 1,25em
+             * omhoog, dan staat die kopie precies op de oude plek.
              */
-            :global(.label-clone) {
-              position: absolute;
-              inset-block: var(--label-mask);
-              inset-inline: 0;
+            :global(.label-text .split-char) {
+              text-shadow: 0 1.25em currentColor;
             }
 
             /*
@@ -486,7 +483,6 @@ const MenuClass = (heroVariants: HeroVariantType) => {
              * line-height 0.9 en schuiven de letters iets verder (105%).
              */
             :global(.label-text),
-            :global(.label-clone),
             :global(.split-char) {
               text-box: trim-both cap alphabetic;
             }
@@ -519,11 +515,12 @@ const MenuClass = (heroVariants: HeroVariantType) => {
    * Sluiten: de links vervagen kort omhoog en het vlak trekt zich terug naar
    * boven (clip-path terug naar 100% onderaan).
    *
-   * Hover: elke link heeft twee lagen met dezelfde tekst, in letters
-   * gesplitst met SplitText. De link is het masker (overflow: hidden). Bij
-   * hover gaan de letters van de bovenste laag omhoog uit beeld en komen die
-   * van de onderste laag van onder binnen; bij verlaten precies andersom
-   * (dezelfde timeline in reverse).
+   * Hover (naar codepen.io/thingbynemanja/pen/azOxPWm): de tekst is in
+   * letters gesplitst (SplitText), elke letter heeft een kopie 1,25em
+   * eronder (text-shadow, zie CSS). De link is het masker. Bij hover
+   * schuiven alle letters 1,25em omhoog: de letter gaat uit beeld, de kopie
+   * komt op zijn plek. 0,735 s, 6,7 ms tussen de letters (bijna één golf),
+   * scherpe ease (0.65, 0.05, 0, 1). Verlaten: dezelfde timeline in reverse.
    *
    * "Beperk beweging": geen animaties, menu verschijnt en verdwijnt direct;
    * hover wordt een kleine opacity-wissel (CSS).
@@ -533,9 +530,11 @@ const MenuClass = (heroVariants: HeroVariantType) => {
    */
   import { gsap } from "gsap";
   import { SplitText } from "gsap/SplitText";
+  import { CustomEase } from "gsap/CustomEase";
   import { onPageLeave } from "../lib/carousel";
 
-  gsap.registerPlugin(SplitText);
+  gsap.registerPlugin(SplitText, CustomEase);
+  const HOVER_EASE = CustomEase.create("menuHover", "0.65, 0.05, 0, 1");
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const CLOSED = "inset(0% 0% 100% 0%)";
@@ -583,34 +582,29 @@ const MenuClass = (heroVariants: HeroVariantType) => {
 
       links.forEach((link) => {
         const text = link.textContent?.trim() ?? "";
-        // Screenreaders lezen de verborgen tekst; de letterlagen zijn decoratief.
-        const front = span("label-text", text, true);
-        const back = span("label-clone", text, true);
-        link.replaceChildren(span("sr-only", text), front, back);
+        // Screenreaders lezen de verborgen tekst; de letters zijn decoratief.
+        const letters = span("label-text", text, true);
+        link.replaceChildren(span("sr-only", text), letters);
 
-        const frontSplit = SplitText.create(front, {
+        const split = SplitText.create(letters, {
           type: "words,chars",
           tag: "span",
           wordsClass: "split-word",
           charsClass: "split-char",
           aria: "none",
         });
-        const backSplit = SplitText.create(back, {
-          type: "words,chars",
-          tag: "span",
-          wordsClass: "split-word",
-          charsClass: "split-char",
-          aria: "none",
-        });
-        linkLetters.push(frontSplit.chars);
-        gsap.set(backSplit.chars, { yPercent: OUT });
+        linkLetters.push(split.chars);
 
         if (reducedMotion.matches) return;
 
-        const hover = gsap
-          .timeline({ paused: true, defaults: { duration: 0.5, ease: "power3.inOut", stagger: 0.018 } })
-          .fromTo(frontSplit.chars, { yPercent: 0 }, { yPercent: -OUT, immediateRender: false }, 0)
-          .fromTo(backSplit.chars, { yPercent: OUT }, { yPercent: 0, immediateRender: false }, 0);
+        // y (in em) staat los van de yPercent van de intro: ze zitten elkaar
+        // niet in de weg.
+        const hover = gsap.timeline({ paused: true }).to(split.chars, {
+          y: "-1.25em",
+          duration: 0.735,
+          stagger: 0.0067,
+          ease: HOVER_EASE,
+        });
         hovers.push(hover);
 
         // Hover pas als de intro klaar is: tijdens het openen animeren de
