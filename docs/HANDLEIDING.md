@@ -32,9 +32,9 @@ Links in **Structure** staat de content, telkens per taal (nu alleen **NL**):
 
 | Onderdeel | Wat is het | Waar op de site |
 |---|---|---|
-| **Pages** | Losse pagina's: home, over ons, contact, projectenoverzicht | `/nl/…` |
-| **Audience** | Doelgroeppagina's (Merken, Rijksoverheid, TV & Streaming) | `/nl/audience/…` |
-| **Project** | Cases/projecten | `/nl/projects/…` |
+| **Pages** | Losse pagina's: home, over ons, contact, projectenoverzicht | `/…` |
+| **Audience** | Doelgroeppagina's (Merken, Rijksoverheid, TV & Streaming) | `/audience/…` |
+| **Project** | Cases/projecten | `/projects/…` |
 | **Frequently Asked Question** | Losse vragen + antwoorden, te tonen via het FAQ-blok | waar je het blok plaatst |
 | **Team** | Teamleden (naam, rol, foto, contact) | via het Team Members-blok |
 | **Site Settings** | Algemene instellingen: sitenaam, SEO, social, contact, header en footer | hele site |
