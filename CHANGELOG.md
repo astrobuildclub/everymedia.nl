@@ -37,6 +37,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Blauwe knoppen (`.black-btn`) zijn nu zwart via tokens `--btn-bg` / `--btn-bg-hover` / `--btn-text`
 
 ### Opgelost
+- Audience-pagina's: het blok met de grote titel (o.a. "De laatste zomer" op /audience/tv-streaming) schoof 23vw over het vorige blok; die negatieve marge geldt nu alleen onder de home-hero. Een lang woord in de titel schaalt omlaag tot het in de kolom past
 - Sitemap en `robots.txt` wezen naar `http://localhost:4321` en een oud Vercel-domein (`VITE_SITE_URL` stond niet op Netlify); ze gebruiken nu het domein van het verzoek, of `VITE_SITE_URL` als die gezet is
 - Studio: `sanity-plugin-note-field` vast op 3.0.0; 3.1.x vereist Sanity 5 en React 19 en hoort bij de Sanity-upgrade
 - Home: ondertitel "MEDIA" in het blok onder de hero was rood (testwaarde); nu `--charcoal-gray`, gelijk aan "EVERY"
