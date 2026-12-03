@@ -30,6 +30,12 @@ const { tone = "light" } = Astro.props;
   import { onPageLeave } from "../../lib/carousel";
 
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  // Boven deze elementen verdwijnt de sleepcirkel en is de gewone aanwijzer
+  // terug (zie de CSS): knoppen, links, de "Video laden"-melding en de
+  // video zelf. De stretched link van een projectkaart telt niet: die kaart
+  // sleep je juist.
+  const INTERACTIVE =
+    'a:not(.project-link), button, [role="button"], input, select, textarea, label, summary, iframe';
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const init = () => {
@@ -66,6 +72,10 @@ const { tone = "light" } = Astro.props;
         if (event.pointerType !== "mouse") return;
         targetX = event.clientX;
         targetY = event.clientY;
+        if (event.target instanceof Element && event.target.closest(INTERACTIVE)) {
+          hide();
+          return;
+        }
         if (!cursor.classList.contains("is-visible")) {
           // Eerste beweging: meteen op de muis, niet vanaf (0,0) invliegen.
           x = targetX;
@@ -83,6 +93,11 @@ const { tone = "light" } = Astro.props;
 
       area.addEventListener("pointermove", move);
       area.addEventListener("pointerleave", hide);
+      // In een iframe (video) krijgt de pagina geen pointermove meer: verbergen
+      // zodra de muis erin gaat, anders blijft de cirkel op de rand hangen.
+      area.addEventListener("pointerover", (event) => {
+        if (event.target instanceof HTMLIFrameElement) hide();
+      });
       area.addEventListener("pointerdown", press);
       window.addEventListener("pointerup", release);
 
@@ -130,6 +145,19 @@ const { tone = "light" } = Astro.props;
     :global(.has-drag-cursor),
     :global(.has-drag-cursor *) {
       cursor: none;
+    }
+
+    /* Zelfde lijst als INTERACTIVE in het script. */
+    :global(
+        .has-drag-cursor
+          :is(a:not(.project-link), button, [role="button"], label, summary)
+      ),
+    :global(.has-drag-cursor :is(a:not(.project-link), button, [role="button"]) *) {
+      cursor: pointer;
+    }
+
+    :global(.has-drag-cursor :is(input, select, textarea)) {
+      cursor: auto;
     }
   }
 
