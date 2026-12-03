@@ -88,7 +88,6 @@ export const audienceType = defineType({
       type: 'array',
       title: 'Content',
       of: [
-        {type: 'blockFeetSection'},
         {type: 'blockAudiencesOverviewSection'},
         {type: 'blockContact'},
         {type: 'blockCards'},
