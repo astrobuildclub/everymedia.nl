@@ -33,6 +33,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Site-instellingen: velden Google Analytics, Google Tag Manager en Facebook Pixel (bevatten placeholder-ID's die zonder toestemming scripts van Google en Meta laadden)
 
 ### Gewijzigd
+- Blok *Cards* (o.a. de vijf fasen op Rijksoverheid en Audience) als losse kaarten volgens Figma: lichtblauw vlak, blauwe tekst, titel in kapitalen, 6px ertussen; geen kaders en geen vaste hoogte meer. Kolommen volgen het Studio-veld (desktop), 2 op tablet, 1 op mobiel
 - URL's zonder taal zolang de site alleen NL is: `/contact` i.p.v. `/nl/contact`; `/nl/...` geeft een 301 naar `/...`. Astro-i18n-routing vervangen door de middleware; links, sitemap en Presentation (`resolve.ts`) volgen `localizePath()`
 - Blauwe knoppen (`.black-btn`) zijn nu zwart via tokens `--btn-bg` / `--btn-bg-hover` / `--btn-text`
 
