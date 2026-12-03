@@ -160,7 +160,6 @@ export const projectType = defineType({
       type: 'array',
       title: 'Pagebuilder',
       of: [
-        {type: 'blockFeetSection'},
         {type: 'blockAudiencesOverviewSection'},
         {type: 'blockContact'},
         {type: 'blockCards'},

@@ -95,8 +95,9 @@ In het veld **Pagebuilder / Content** voeg je blokken toe met **+ Add item**. Sl
 | **Video** | Eén video | Zie §7. |
 | **Episodes** | Reeks afleveringen (YouTube/Vimeo) | Per aflevering een titel, omschrijving, video-ID en thumbnail. |
 | **Audiences Carousel** | Doelgroepkaarten die horizontaal meeschuiven bij scrollen | Kies 2 of meer doelgroepen. De titel komt als kop boven het blok. |
-| **Feat Projects** / **Featured Projects** | Uitgelichte projecten | Kies projecten uit de lijst. |
-| **Work Selection** / **Related Work** | Selectie of gerelateerde projecten | Onderaan projectpagina's: *Related Work*. |
+| **Home: Feat Projects** | Uitgelichte projecten met de grote titel | Alleen op de homepage, één keer. De Studio weigert het elders. |
+| **Selected Projects** | Selectie van projecten | Voor alle andere pagina's: kies projecten uit de lijst. |
+| **Featured Projects** / **Related Work** | Uitgelichte of gerelateerde projecten | Onderaan projectpagina's: *Related Work*. |
 | **Projects Listing** | Overzicht van alle projecten | Voor de projectenpagina. |
 | **Cards** | Kaarten in 2–4 kolommen | Voor diensten of USP's. |
 | **Multi Column Block** | Meerdere kolommen tekst/media | De titel is alleen voor de Studio. |
