@@ -11,6 +11,8 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - 301-redirects: tabel `astro-app/src/lib/redirects.ts` met de URL's van de oude www.everymedia.nl, uitleg in `docs/REDIRECTS.md`, testscript `scripts/check-redirects.mjs`
 - 404-pagina met header en footer; onbekende pagina's geven een echte 404 in plaats van een lege pagina
 - Studio: paginaslugs die een vaste route of taalcode zijn (`api`, `admin`, `studio`, `404`, `nl`, `en`, …) worden geweigerd
+- Site-instellingen als singleton met vaste ID (`siteSettings`, per extra taal `siteSettings-<taal>`): niet te verwijderen of dupliceren, direct te openen in de Studio; migratiescript `studio/scripts/migrate-site-settings-singleton.ts` (dry-run standaard)
+- Site-instellingen: tab *Statistiek* (geen / Umami / Plausible / Google Analytics) volgens `_standards/CONSENT.md`; nog niet gekoppeld aan de site
 - `docs/HANDLEIDING.md`: redactiehandleiding voor Every Media (Studio, blokken, Vimeo-videolinks, afbeeldingen, SEO)
 - Home: blok "About / Contact / Social" is verborgen achter de hero en komt met stagger in beeld zodra de hero een kwart is weggescrold (IntersectionObserver + CSS-transition; zichtbaar bij toetsenbordfocus en zonder JavaScript)
 - Home-hero: titel "Every Media" komt letter voor letter van onder in beeld (GSAP SplitText, `expo.out`); de grijze sticky titels van het blok eronder animeren gelijk mee, zodat er geen dubbele tekst zichtbaar is. Respecteert `prefers-reduced-motion`
@@ -22,6 +24,9 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Iconen via `astro-icon` + Phosphor (`@iconify-json/ph`)
 - Alle carousels (projectoverzicht, related work, beeldgalerij, mediagalerij, afleveringen) hetzelfde gedrag via `initCarousels`: oneindig (loop, aangevuld met verborgen kopieën bij weinig slides), slepen met drag-cursor, swipen, pijlen (Phosphor) in zwart of wit; elke stop lijnt een slide uit met de content en bij slepen lopen ze door tot de vensterrand
 - Menu-animatie met GSAP: blauw vlak schuift open van boven (clip-path) met stagger-reveal van de links, sluit terug naar boven; hover laat de letters omhoog uit- en van onder inrollen (SplitText). Escape sluit, focus naar Close/Menu, pagina erachter `inert`; geen animatie bij "beperk beweging"; menuwoorden bijgesneden tot hoofdletterhoogte (`text-box: trim-both cap alphabetic`) en strak gestapeld
+
+### Verwijderd
+- Site-instellingen: velden Google Analytics, Google Tag Manager en Facebook Pixel (bevatten placeholder-ID's die zonder toestemming scripts van Google en Meta laadden)
 
 ### Gewijzigd
 - URL's zonder taal zolang de site alleen NL is: `/contact` i.p.v. `/nl/contact`; `/nl/...` geeft een 301 naar `/...`. Astro-i18n-routing vervangen door de middleware; links, sitemap en Presentation (`resolve.ts`) volgen `localizePath()`

@@ -32,5 +32,4 @@ export const translateLanguagesSchema = [
     "project",
     "projectCategory",
     "team",
-    "siteSettings",
 ]
