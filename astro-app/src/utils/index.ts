@@ -12,6 +12,7 @@ export type {
   HeroVariantType,
   EpisodeType,
   DefaultSeoPropsType,
+  AnalyticsType,
 } from "./sanity/types/common"
 
 export type {
