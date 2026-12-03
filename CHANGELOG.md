@@ -49,6 +49,9 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Projectkaarten: thumbnail werd bij hover hoger; vaste 16:9-uitsnede (`object-fit: cover`), zoom blijft binnen de container
 - Netlify: productiebuild na release `staging → main` werd overgeslagen (`ignore` vergeleek met de site-brede `$CACHED_COMMIT_REF` = de deploy preview van dezelfde code); vergelijkt nu ook met de vorige commit
 
+### Onderhoud
+- `studio/.env.example`: alleen nog `SANITY_STUDIO_PREVIEW_URL` (project-ID, dataset en host staan vast in de config)
+
 ## [2026-11-11]
 
 ### Toegevoegd
