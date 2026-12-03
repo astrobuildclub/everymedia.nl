@@ -444,8 +444,9 @@ const MenuClass = (heroVariants: HeroVariantType) => {
              * (O, G, S) steken een fractie onder de basislijn uit en werden
              * anders afgesneden. De negatieve marge houdt de afstand gelijk.
              */
-            padding-block: 0.06em;
-            margin-block: -0.06em;
+            --label-mask: 0.06em;
+            padding-block: var(--label-mask);
+            margin-block: calc(-1 * var(--label-mask));
 
             &:focus-visible {
               outline: 2px solid white;
@@ -457,9 +458,15 @@ const MenuClass = (heroVariants: HeroVariantType) => {
               display: block;
             }
 
+            /*
+             * Zelfde plek als de bovenste laag: binnen de padding van het
+             * masker. Met inset: 0 stond de tekst 0,06em hoger en sprong het
+             * label bij hover omhoog.
+             */
             :global(.label-clone) {
               position: absolute;
-              inset: 0;
+              inset-block: var(--label-mask);
+              inset-inline: 0;
             }
 
             /*
