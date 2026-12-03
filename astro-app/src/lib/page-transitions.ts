@@ -59,7 +59,9 @@ document.addEventListener("astro:before-swap", (event) => {
 
 document.addEventListener("astro:page-load", async () => {
   clearTimeout(barTimer);
-  if (root.getAttribute("data-progress") === "loading") {
+  // Alleen na een navigatie: bij de eerste load beslist PageProgress.astro
+  // zelf wanneer de balk klaar is (hero-video speelt of pagina geladen).
+  if (current && root.getAttribute("data-progress") === "loading") {
     root.setAttribute("data-progress", "done");
     setTimeout(() => root.removeAttribute("data-progress"), 400);
   }

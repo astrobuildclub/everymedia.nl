@@ -11,7 +11,7 @@ import type {
 import "../styles/global.css";
 import CookieConsent from "../components/CookieConsent.astro";
 import PageProgress from "../components/PageProgress.astro";
-import { ClientRouter } from "astro:transitions";
+import { ClientRouter, fade } from "astro:transitions";
 import VisualEditing from "../lib/sanity/VisualEditing";
 
 // Alleen in de Presentation tool (ondertekende cookie + iframe), zie src/middleware.ts.
@@ -31,7 +31,10 @@ const { analytics } = defaultSeoProps || {};
 const { locale } = Astro.params || {};
 ---
 
-<html lang={locale || "nl"}>
+<html
+  lang={locale || "nl"}
+  transition:animate={fade({ duration: "0.4s" })}
+>
   <head>
     <SiteMeta
       seo={seo}

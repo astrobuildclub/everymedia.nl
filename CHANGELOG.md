@@ -34,10 +34,12 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 
 ### Gewijzigd
 - Studio: blok *Feat Projects* heet nu *Home: Feat Projects* en mag alleen op de homepage, één keer (validatie op `pagebuilder`); niet meer beschikbaar op doelgroepen en projecten. *Work Selection* heet nu *Selected Projects*. Migratiescript `studio/scripts/migrate-feat-projects.ts` (dry-run standaard) zet bestaande blokken om
+- Paginatransities: rustigere fade (0,4 s, Astro `fade()` op `<html>`); de laadbalk (3px) staat nu ook bij de eerste load, tot de video bovenaan speelt of de pagina geladen is (max 5 s)
 - URL's zonder taal zolang de site alleen NL is: `/contact` i.p.v. `/nl/contact`; `/nl/...` geeft een 301 naar `/...`. Astro-i18n-routing vervangen door de middleware; links, sitemap en Presentation (`resolve.ts`) volgen `localizePath()`
 - Blauwe knoppen (`.black-btn`) zijn nu zwart via tokens `--btn-bg` / `--btn-bg-hover` / `--btn-text`
 
 ### Opgelost
+- Menu: bij hover sprong het label 0,06em omhoog (de tweede letterlaag stond tegen de padding-rand van het masker in plaats van op de tekst)
 - Carousels: de sleepcirkel verdwijnt boven knoppen, links (behalve de kaart zelf) en video's; daar is de gewone aanwijzer terug, zodat "Video laden" en de play-knop klikbaar ogen
 - Debug-`console.log` van de hero-video uit `HeroProject.astro` (zette een ondertekende Vimeo-URL in de serverlog)
 - Audience-pagina's: het blok met de grote titel (o.a. "De laatste zomer" op /audience/tv-streaming) schoof 23vw over het vorige blok; die negatieve marge geldt nu alleen onder de home-hero. Een lang woord in de titel schaalt omlaag tot het in de kolom past
