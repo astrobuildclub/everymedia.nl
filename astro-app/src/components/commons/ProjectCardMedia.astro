@@ -1,0 +1,77 @@
+---
+/**
+ * Beeld van een projectkaart (overzichten en carousels), vaste 16:9-uitsnede.
+ *
+ * - Hero-video: speelt als loop; de poster staat erin tot de video speelt
+ *   (en blijft staan bij "beperk beweging").
+ * - Geen video: de poster, anders het hero-beeld.
+ * - Niets: een lichtblauw vlak. Dat vlak staat ook achter video en beeld,
+ *   zodat je tijdens het laden geen zwart of wit gat ziet.
+ */
+import { stegaClean } from "@sanity/client/stega";
+import type { ProjectType } from "../../utils";
+import { useSanityImage } from "../../lib/sanity";
+import SanityImage from "./SanityImage.astro";
+import SimpleVideo from "./SimpleVideo.astro";
+
+interface Props {
+  project: ProjectType;
+}
+
+const { select: Select, heroVideo, heroImage, poster, _id, _type } = Astro.props.project || {};
+const select = stegaClean(Select || "");
+const video = select === "heroVideo" ? heroVideo : undefined;
+const image = poster?.asset ? poster : select === "heroImage" ? heroImage : undefined;
+const imageField = poster?.asset ? "poster" : "heroImage";
+const posterUrl = poster?.asset ? useSanityImage(poster)?.src : undefined;
+---
+
+<div class="media-container">
+  {
+    video ? (
+      <SimpleVideo
+        autoplay={true}
+        loop={true}
+        className="media"
+        videoUrl={video}
+        poster={posterUrl ? `${posterUrl}&w=1200` : undefined}
+        documentId={_id}
+        documentType={_type}
+        sanityFieldName="heroVideo"
+      />
+    ) : (
+      image && (
+        <SanityImage
+          src={image}
+          className="media"
+          documentId={_id}
+          documentType={_type}
+          sanityFieldName={imageField}
+        />
+      )
+    )
+  }
+</div>
+
+<style>
+  .media-container {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--card-media-radius, 0.75rem);
+    margin-bottom: 0.75rem;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--blue-100);
+
+    :global(figure) {
+      height: 100%;
+      margin: 0;
+    }
+
+    :global(.media) {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+</style>

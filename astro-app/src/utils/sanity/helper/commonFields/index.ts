@@ -57,6 +57,10 @@ subtitle,
 intro[]{
 ${richTextSimpleFields}
 },
+excerpt,
+poster{
+${imageFields}
+},
 select,
 (@.select=="heroVideo") => { 
 heroVideo,

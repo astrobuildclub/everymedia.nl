@@ -1,14 +1,12 @@
 ---
 import { PortableText } from "astro-portabletext";
 import type { ProjectType } from "../../utils";
-import SanityImage from "../commons/SanityImage.astro";
-import SimpleVideo from "./SimpleVideo.astro";
+import ProjectCardMedia from "./ProjectCardMedia.astro";
 import DragCursor from "./DragCursor.astro";
 import CarouselNav from "./CarouselNav.astro";
 import { getTranslation } from "../../i18n/translate";
 import { routes } from "../../lib/router";
 import { defaultLanguage } from "../../lib/helperFunctions";
-import { stegaClean } from "@sanity/client/stega";
 
 interface Props {
   projects: ProjectType[];
@@ -36,20 +34,7 @@ const { t } = getTranslation(locale);
       <div class="swiper" data-drag-area>
         <div class="swiper-wrapper">
           {projects?.map((item) => {
-            const {
-              title,
-              heroImage,
-              select: Select,
-              heroVideo,
-              intro,
-              subtitle,
-              client,
-              tag,
-              slug,
-              _id,
-              _type,
-            } = item || {};
-            const select = stegaClean(Select || "");
+            const { title, intro, excerpt, subtitle, client, tag, slug } = item || {};
             const href =
               typeof slug === "object" && slug?.current
                 ? routes?.project({ language: locale ?? "", slug: slug.current })
@@ -58,32 +43,7 @@ const { t } = getTranslation(locale);
             return (
               <article class="swiper-slide project-card">
                 <div class="project__meta">
-                  <div>
-                    {select === "heroImage" && heroImage && (
-                      <div class="media-container">
-                        <SanityImage
-                          src={heroImage}
-                          className="media"
-                          documentId={_id}
-                          documentType={_type}
-                          sanityFieldName="heroImage"
-                        />
-                      </div>
-                    )}
-                    {select === "heroVideo" && heroVideo && (
-                      <div class="media-container">
-                        <SimpleVideo
-                          autoplay={true}
-                          loop={true}
-                          className="media"
-                          videoUrl={heroVideo}
-                          documentId={_id}
-                          documentType={_type}
-                          sanityFieldName="heroVideo"
-                        />
-                      </div>
-                    )}
-                  </div>
+                  <ProjectCardMedia project={item} />
                   <div class="project__meta">
                     <div class="meta">
                       {client && <h4>{client}</h4>}
@@ -99,10 +59,14 @@ const { t } = getTranslation(locale);
                           <h3>{title}</h3>
                         ))}
                       {subtitle && <span>{subtitle}</span>}
-                      {intro && (
-                        <div class="intro-text">
-                          <PortableText value={intro} />
-                        </div>
+                      {excerpt ? (
+                        <p class="intro-text">{excerpt}</p>
+                      ) : (
+                        intro && (
+                          <div class="intro-text">
+                            <PortableText value={intro} />
+                          </div>
+                        )
                       )}
                     </div>
                   </div>
@@ -140,6 +104,9 @@ const { t } = getTranslation(locale);
    */
   .project-card {
     position: relative;
+    --card-media-radius: 4px;
+    /* Donkere achtergrond: lichter blauw, anders te weinig contrast (WCAG AA). */
+    --card-hover-color: var(--blue-400);
   }
 
   /* Pijlen rechtsboven; vanaf 640px loopt de carousel tot de rand van het venster. */
@@ -179,6 +146,16 @@ const { t } = getTranslation(locale);
     text-underline-offset: 0.12em;
   }
 
+  /* Hover en toetsenbordfocus: alle tekst van de kaart blauw. */
+  .project-card :is(h3, h4, span, p, .intro-text, .intro-text *) {
+    transition: color 0.2s ease;
+  }
+
+  .project-card:is(:hover, :has(.project-link:focus-visible))
+    :is(h3, h4, span, p, .intro-text, .intro-text *) {
+    color: var(--card-hover-color, var(--clr-hover));
+  }
+
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .project-card :global(.media) {
       transition: transform 0.5s ease;
@@ -186,31 +163,6 @@ const { t } = getTranslation(locale);
 
     .project-card:hover :global(.media) {
       transform: scale(1.03);
-    }
-  }
-
-  /*
-   * Vaste 16:9-uitsnede: video's en beelden hebben verschillende
-   * verhoudingen. Het beeld vult de container (cover) en zoomt bij hover
-   * binnen de container; de kaart zelf verandert niet van maat.
-   */
-  .media-container {
-    aspect-ratio: 16 / 9;
-    border-radius: 4px;
-    margin-bottom: 0.75rem;
-    width: 100%;
-    overflow: hidden;
-
-    :global(figure) {
-      height: 100%;
-      margin: 0;
-    }
-
-    :global(.media) {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
     }
   }
 

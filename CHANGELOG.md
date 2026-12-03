@@ -8,6 +8,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 ## [Unreleased]
 
 ### Toegevoegd
+- Projecten: tab *Kaart* met *Excerpt* (korte tekst op projectkaarten, leeg = intro) en *Poster / still* (beeld op kaarten en poster van de video). Kaarten zonder beeld zijn lichtblauw (`--blue-100`), ook tijdens het laden van een video. Gedeelde component `ProjectCardMedia.astro`
 - 301-redirects: tabel `astro-app/src/lib/redirects.ts` met de URL's van de oude www.everymedia.nl, uitleg in `docs/REDIRECTS.md`, testscript `scripts/check-redirects.mjs`
 - 404-pagina met header en footer; onbekende pagina's geven een echte 404 in plaats van een lege pagina
 - Studio: paginaslugs die een vaste route of taalcode zijn (`api`, `admin`, `studio`, `404`, `nl`, `en`, …) worden geweigerd
@@ -33,6 +34,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Site-instellingen: velden Google Analytics, Google Tag Manager en Facebook Pixel (bevatten placeholder-ID's die zonder toestemming scripts van Google en Meta laadden)
 
 ### Gewijzigd
+- Projectkaarten: bij hover en toetsenbordfocus wordt alle tekst blauw (token `--clr-hover`, standaard `--clr-primary`); op de donkere carousels `--blue-400` voor voldoende contrast
 - URL's zonder taal zolang de site alleen NL is: `/contact` i.p.v. `/nl/contact`; `/nl/...` geeft een 301 naar `/...`. Astro-i18n-routing vervangen door de middleware; links, sitemap en Presentation (`resolve.ts`) volgen `localizePath()`
 - Blauwe knoppen (`.black-btn`) zijn nu zwart via tokens `--btn-bg` / `--btn-bg-hover` / `--btn-text`
 

@@ -12,6 +12,7 @@ export const projectType = defineType({
   title: 'Projects',
   groups: [
     {name: 'hero', title: 'Hero'},
+    {name: 'card', title: 'Kaart'},
     {name: 'content', title: 'Content'},
     {name: 'seo', title: 'SEO'},
   ],
@@ -55,6 +56,24 @@ export const projectType = defineType({
       title: 'Intro',
       of: richTextSimple,
       group: 'hero',
+    }),
+    defineField({
+      name: 'excerpt',
+      title: 'Excerpt',
+      type: 'text',
+      rows: 3,
+      description:
+        'Korte tekst op projectkaarten in overzichten (1–2 zinnen). Leeg: dan staat de intro op de kaart.',
+      validation: (Rule) => Rule.max(200).warning('Houd het kort: maximaal 200 tekens.'),
+      group: 'card',
+    }),
+    defineField({
+      name: 'poster',
+      title: 'Poster / still',
+      type: 'sanityImage',
+      description:
+        'Beeld op projectkaarten en als poster van de video (zichtbaar tot de video speelt). Liggend, 16:9. Zonder poster: lichtblauw vlak.',
+      group: 'card',
     }),
     defineField({
       name: 'select',

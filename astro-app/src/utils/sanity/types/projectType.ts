@@ -24,6 +24,10 @@ export interface ProjectType extends SanityDocument {
   title: string;
   subtitle: string;
   intro: RichTextSimpleType;
+  /** Korte tekst voor projectkaarten; leeg = intro. */
+  excerpt?: string | null;
+  /** Still op kaarten en poster van de video. */
+  poster?: SanityImageType | null;
   select: "heroVideo" | "heroImage";
   heroVideo: string;
   heroImage: SanityImageType;

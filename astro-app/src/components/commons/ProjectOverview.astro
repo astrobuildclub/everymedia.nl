@@ -1,30 +1,15 @@
 ---
 import { PortableText } from "astro-portabletext";
 import type { ProjectType } from "../../utils";
-import SanityImage from "./SanityImage.astro";
-import SimpleVideo from "./SimpleVideo.astro";
+import ProjectCardMedia from "./ProjectCardMedia.astro";
 import { routes } from "../../lib/router";
 import { defaultLanguage } from "../../lib/helperFunctions";
-import { stegaClean } from "@sanity/client/stega";
 
 interface Props {
   project: ProjectType;
 }
-const {
-  title,
-  heroImage,
-  select: Select,
-  heroVideo,
-  subtitle,
-  intro,
-  client,
-  tag,
-  slug,
-  _type,
-  _id,
-} = Astro.props.project || {};
+const { title, subtitle, intro, excerpt, client, tag, slug } = Astro.props.project || {};
 const locale = Astro.params?.locale || defaultLanguage.id;
-const select = stegaClean(Select || "");
 const href =
   typeof slug === "object" && slug?.current
     ? routes?.project({ language: locale ?? "", slug: slug.current })
@@ -36,33 +21,7 @@ const href =
     return (
       <article class="project-card">
         <div class="project__meta">
-          <div>
-            {select === "heroImage" && heroImage && (
-              <div class="media-container">
-                <SanityImage
-                  src={heroImage}
-                  className="media"
-                  captionClassName="caption-style"
-                  documentId={_id}
-                  documentType={_type}
-                  sanityFieldName="heroImage"
-                />
-              </div>
-            )}
-            {select === "heroVideo" && heroVideo && (
-              <div class="media-container">
-                <SimpleVideo
-                  autoplay={true}
-                  loop={true}
-                  className="media"
-                  videoUrl={heroVideo}
-                  documentId={_id}
-                  documentType={_type}
-                  sanityFieldName="heroVideo"
-                />
-              </div>
-            )}
-          </div>
+          <ProjectCardMedia project={Astro.props.project} />
           <div class="project__meta">
             <div class="meta">
               {client && <h4>{client}</h4>}
@@ -78,10 +37,14 @@ const href =
                   <h3>{title}</h3>
                 ))}
               {subtitle && <span>{subtitle}</span>}
-              {intro && (
-                <div class="intro-text">
-                  <PortableText value={intro} />
-                </div>
+              {excerpt ? (
+                <p class="intro-text">{excerpt}</p>
+              ) : (
+                intro && (
+                  <div class="intro-text">
+                    <PortableText value={intro} />
+                  </div>
+                )
               )}
             </div>
           </div>
@@ -128,6 +91,16 @@ const href =
     text-underline-offset: 0.12em;
   }
 
+  /* Hover en toetsenbordfocus: alle tekst van de kaart blauw. */
+  .project-card :is(h3, h4, span, p, .intro-text, .intro-text *) {
+    transition: color 0.2s ease;
+  }
+
+  .project-card:is(:hover, :has(.project-link:focus-visible))
+    :is(h3, h4, span, p, .intro-text, .intro-text *) {
+    color: var(--card-hover-color, var(--clr-hover));
+  }
+
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .project-card :global(.media) {
       transition: transform 0.5s ease;
@@ -135,31 +108,6 @@ const href =
 
     .project-card:hover :global(.media) {
       transform: scale(1.03);
-    }
-  }
-
-  /*
-   * Vaste 16:9-uitsnede: video's en beelden hebben verschillende
-   * verhoudingen. Het beeld vult de container (cover) en zoomt bij hover
-   * binnen de container; de kaart zelf verandert niet van maat.
-   */
-  .media-container {
-    aspect-ratio: 16 / 9;
-    border-radius: 0.75rem;
-    margin-bottom: 0.75rem;
-    width: 100%;
-    overflow: hidden;
-
-    :global(figure) {
-      height: 100%;
-      margin: 0;
-    }
-
-    :global(.media) {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
     }
   }
 
