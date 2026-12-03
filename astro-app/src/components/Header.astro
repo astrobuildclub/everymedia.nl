@@ -164,6 +164,8 @@ const MenuClass = (heroVariants: HeroVariantType) => {
                     {labelLinks?.length > 0 &&
                       labelLinks?.map((item: LabelLinkType) => {
                         const { label, link } = item || {};
+                        // Item zonder tekst of doel: geen lege, focusbare link.
+                        if (!label?.trim() || !link) return null;
                         return (
                           <div>
                             <SanityLink class="label" href={link}>
@@ -378,8 +380,6 @@ const MenuClass = (heroVariants: HeroVariantType) => {
       height: 100vh;
       height: 100dvh;
       display: flex;
-      justify-content: center;
-      align-items: center;
       background-color: var(--dark-blue);
       overflow-y: auto;
       overscroll-behavior: contain;
@@ -390,9 +390,16 @@ const MenuClass = (heroVariants: HeroVariantType) => {
         flex-direction: column;
         align-items: center;
         justify-content: center;
+        /*
+         * margin: auto centreert zolang het menu past; is het hoger dan het
+         * venster, dan scrollt het vanaf de bovenkant (met justify-content:
+         * center op .nav viel de bovenkant buiten beeld, onbereikbaar).
+         * Ruimte bovenaan voor de Close-knop.
+         */
+        margin: auto;
         /* Strak op elkaar: de woorden zijn bijgesneden tot de hoofdletterhoogte. */
         gap: var(--space-3xs);
-        padding: 1.125rem;
+        padding: 4.5rem 1.125rem 2rem;
 
         .nav-item {
           display: flex;
@@ -415,9 +422,11 @@ const MenuClass = (heroVariants: HeroVariantType) => {
 
           .label {
             color: white;
-            font-size: var(--fs-9);
+            /* Ook begrensd door de vensterhoogte: alle items passen op een laptop. */
+            font-size: min(var(--fs-9), 8.5dvh);
             font-family: var(--font-primary);
             line-height: 90%;
+            white-space: nowrap;
             font-weight: 800;
             text-transform: uppercase;
             cursor: pointer;
@@ -430,6 +439,13 @@ const MenuClass = (heroVariants: HeroVariantType) => {
             position: relative;
             display: block;
             overflow: hidden;
+            /*
+             * Het masker iets ruimer dan de hoofdletterhoogte: ronde letters
+             * (O, G, S) steken een fractie onder de basislijn uit en werden
+             * anders afgesneden. De negatieve marge houdt de afstand gelijk.
+             */
+            padding-block: 0.06em;
+            margin-block: -0.06em;
 
             &:focus-visible {
               outline: 2px solid white;
@@ -517,6 +533,9 @@ const MenuClass = (heroVariants: HeroVariantType) => {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const CLOSED = "inset(0% 0% 100% 0%)";
   const OPEN = "inset(0% 0% 0% 0%)";
+  // Hoe ver letters buiten het masker staan (in % van hun hoogte); ruim
+  // genoeg voor de extra padding van het masker.
+  const OUT = 125;
 
   const span = (className: string, text: string, hidden = false) => {
     const el = document.createElement("span");
@@ -550,6 +569,7 @@ const MenuClass = (heroVariants: HeroVariantType) => {
     const hovers: gsap.core.Timeline[] = [];
     let current: gsap.core.Timeline | undefined;
     let isOpen = false;
+    let canHover = false;
 
     const ctx = gsap.context(() => {
       gsap.set(menu, { clipPath: CLOSED });
@@ -576,21 +596,27 @@ const MenuClass = (heroVariants: HeroVariantType) => {
           aria: "none",
         });
         linkLetters.push(frontSplit.chars);
-        gsap.set(backSplit.chars, { yPercent: 105 });
+        gsap.set(backSplit.chars, { yPercent: OUT });
 
         if (reducedMotion.matches) return;
 
         const hover = gsap
           .timeline({ paused: true, defaults: { duration: 0.5, ease: "power3.inOut", stagger: 0.018 } })
-          .fromTo(frontSplit.chars, { yPercent: 0 }, { yPercent: -105, immediateRender: false }, 0)
-          .fromTo(backSplit.chars, { yPercent: 105 }, { yPercent: 0, immediateRender: false }, 0);
+          .fromTo(frontSplit.chars, { yPercent: 0 }, { yPercent: -OUT, immediateRender: false }, 0)
+          .fromTo(backSplit.chars, { yPercent: OUT }, { yPercent: 0, immediateRender: false }, 0);
         hovers.push(hover);
 
+        // Hover pas als de intro klaar is: tijdens het openen animeren de
+        // intro en de hover dezelfde letters, en bleven ze halverwege of
+        // onder het masker hangen.
+        const play = () => {
+          if (canHover) hover.play();
+        };
         link.addEventListener("pointerenter", (event) => {
-          if (event.pointerType === "mouse") hover.play();
+          if (event.pointerType === "mouse") play();
         });
         link.addEventListener("pointerleave", () => hover.reverse());
-        link.addEventListener("focus", () => hover.play());
+        link.addEventListener("focus", play);
         link.addEventListener("blur", () => hover.reverse());
       });
     });
@@ -599,6 +625,7 @@ const MenuClass = (heroVariants: HeroVariantType) => {
       if (isOpen) return;
       isOpen = true;
       current?.kill();
+      canHover = false;
       hovers.forEach((hover) => hover.pause(0));
 
       menu.classList.remove("hidden");
@@ -617,7 +644,15 @@ const MenuClass = (heroVariants: HeroVariantType) => {
         return;
       }
 
-      const tl = gsap.timeline();
+      const tl = gsap.timeline({
+        onComplete: () => {
+          canHover = true;
+          // Staat de muis al op een link, dan meteen de hover tonen.
+          links.find((link) => link.matches(":hover, :focus-visible"))?.dispatchEvent(
+            new PointerEvent("pointerenter", { pointerType: "mouse" })
+          );
+        },
+      });
       tl.to(menu, { clipPath: OPEN, duration: 0.8, ease: "expo.inOut" });
       tl.fromTo(
         headlines,
@@ -630,7 +665,7 @@ const MenuClass = (heroVariants: HeroVariantType) => {
       linkLetters.forEach((chars, index) => {
         tl.fromTo(
           chars,
-          { yPercent: 110 },
+          { yPercent: OUT },
           { yPercent: 0, duration: 0.8, ease: "power3.out", stagger: 0.03 },
           0.55 + index * 0.09
         );
@@ -641,6 +676,7 @@ const MenuClass = (heroVariants: HeroVariantType) => {
     const close = (returnFocus = true) => {
       if (!isOpen) return;
       isOpen = false;
+      canHover = false;
       current?.kill();
 
       closeButton.classList.add("hidden");
