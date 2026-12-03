@@ -37,6 +37,8 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Blauwe knoppen (`.black-btn`) zijn nu zwart via tokens `--btn-bg` / `--btn-bg-hover` / `--btn-text`
 
 ### Opgelost
+- Carousels: de sleepcirkel verdwijnt boven knoppen, links (behalve de kaart zelf) en video's; daar is de gewone aanwijzer terug, zodat "Video laden" en de play-knop klikbaar ogen
+- Debug-`console.log` van de hero-video uit `HeroProject.astro` (zette een ondertekende Vimeo-URL in de serverlog)
 - Audience-pagina's: het blok met de grote titel (o.a. "De laatste zomer" op /audience/tv-streaming) schoof 23vw over het vorige blok; die negatieve marge geldt nu alleen onder de home-hero. Een lang woord in de titel schaalt omlaag tot het in de kolom past
 - Menu: letters bleven onder het masker of halverwege hangen als de muis tijdens het openen over een link ging (intro en hover animeerden dezelfde letters); hover start nu pas na de intro
 - Menu: valt niet meer boven en onder buiten beeld als het hoger is dan het venster (scrollt vanaf boven), lettergrootte begrensd door de vensterhoogte, ronde letters niet meer afgesneden; lege menu-items worden niet getoond
