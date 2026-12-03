@@ -8,6 +8,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 ## [Unreleased]
 
 ### Toegevoegd
+- Preloader bij de eerste load: blauw vlak (`--clr-primary`) met witte laadbalk; als de pagina klaar is (hero-video speelt of pagina geladen, max 5 s) schuift het omhoog weg en start pas dan de letteranimatie van de home-hero (`window.everymediaReady`). Zonder JavaScript geen vlak; bij *beperk beweging* een korte fade
 - Projecten: tab *Kaart* met *Excerpt* (korte tekst op projectkaarten, leeg = intro) en *Poster / still* (beeld op kaarten en poster van de video). Kaarten zonder beeld zijn lichtblauw (`--blue-100`), ook tijdens het laden van een video. Gedeelde component `ProjectCardMedia.astro`
 - 301-redirects: tabel `astro-app/src/lib/redirects.ts` met de URL's van de oude www.everymedia.nl, uitleg in `docs/REDIRECTS.md`, testscript `scripts/check-redirects.mjs`
 - 404-pagina met header en footer; onbekende pagina's geven een echte 404 in plaats van een lege pagina
