@@ -8,6 +8,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 ## [Unreleased]
 
 ### Toegevoegd
+- Projecten: tab *Kaart* met *Excerpt* (korte tekst op projectkaarten, leeg = intro) en *Poster / still* (beeld op kaarten en poster van de video). Kaarten zonder beeld zijn lichtblauw (`--blue-100`), ook tijdens het laden van een video. Gedeelde component `ProjectCardMedia.astro`
 - 301-redirects: tabel `astro-app/src/lib/redirects.ts` met de URL's van de oude www.everymedia.nl, uitleg in `docs/REDIRECTS.md`, testscript `scripts/check-redirects.mjs`
 - 404-pagina met header en footer; onbekende pagina's geven een echte 404 in plaats van een lege pagina
 - Studio: paginaslugs die een vaste route of taalcode zijn (`api`, `admin`, `studio`, `404`, `nl`, `en`, …) worden geweigerd
@@ -33,6 +34,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Site-instellingen: velden Google Analytics, Google Tag Manager en Facebook Pixel (bevatten placeholder-ID's die zonder toestemming scripts van Google en Meta laadden)
 
 ### Gewijzigd
+- Projectkaarten: bij hover en toetsenbordfocus wordt alle tekst blauw, zonder onderstreping van de titel; kleine zoom (3%) op het beeld, ook bij focus (token `--clr-hover`, standaard `--clr-primary`); op de donkere carousels `--blue-400` voor voldoende contrast
 - Blok *Cards* (o.a. de vijf fasen op Rijksoverheid en Audience) als losse kaarten volgens Figma: lichtblauw vlak, blauwe tekst, titel in kapitalen, 6px ertussen; geen kaders en geen vaste hoogte meer. Kolommen volgen het Studio-veld (desktop), 2 op tablet, 1 op mobiel
 - Studio: blok *Feat Projects* heet nu *Home: Feat Projects* en mag alleen op de homepage, één keer (validatie op `pagebuilder`); niet meer beschikbaar op doelgroepen en projecten. *Work Selection* heet nu *Selected Projects*. Migratiescript `studio/scripts/migrate-feat-projects.ts` (dry-run standaard) zet bestaande blokken om
 - Paginatransities: rustigere fade (0,4 s, Astro `fade()` op `<html>`); de laadbalk (3px) staat nu ook bij de eerste load, tot de video bovenaan speelt of de pagina geladen is (max 5 s)

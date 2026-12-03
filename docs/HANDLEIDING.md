@@ -68,9 +68,12 @@ Handig om te weten:
      - Video: plak een **directe videolink** (zie §7).
      - Image: upload een afbeelding en vul de **alt-tekst** in (zie §6).
    - **Client** en **Award**: optioneel, worden als label getoond.
-3. Tab **Content**: bouw de pagina op met blokken (zie §5).
-4. Tab **SEO**: titel en omschrijving voor Google en social media (zie §8).
-5. Controleer in **Presentation** › **Publish**.
+3. Tab **Kaart**: hoe het project in overzichten en carousels staat.
+   - **Excerpt**: 1–2 zinnen (max. 200 tekens) voor op de projectkaart. Leeg: dan staat de intro op de kaart.
+   - **Poster / still**: liggend beeld (16:9) voor op de kaart. Bij een video staat de poster erin tot de video speelt. Geen poster en geen beeld: dan is de kaart lichtblauw. Vul de alt-tekst in.
+4. Tab **Content**: bouw de pagina op met blokken (zie §5).
+5. Tab **SEO**: titel en omschrijving voor Google en social media (zie §8).
+6. Controleer in **Presentation** › **Publish**.
 
 Een **doelgroep** (Audience) of **pagina** (Page) maak je op dezelfde manier. Bij Pages kies je ook een **Variant**: Homepage, Audience, Project of Page. Die bepaalt de opmaak van de hero.
 
