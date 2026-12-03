@@ -44,6 +44,8 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Blauwe knoppen (`.black-btn`) zijn nu zwart via tokens `--btn-bg` / `--btn-bg-hover` / `--btn-text`
 
 ### Opgelost
+- Mobiel (iOS): home-titel brak tijdens de letteranimatie af ("Ever / y"); titels nu `white-space: nowrap`
+- Mobiel (iOS): bij de menu-hover was de kopie onder elke link zichtbaar. Safari past `text-box-trim` niet toe, waardoor het masker hoger was dan 1,25em; de afstand (`--roll`) wordt nu bij elk openen gemeten als de hoogte van de link
 - Menu: bij hover sprong het label 0,06em omhoog (de tweede letterlaag stond tegen de padding-rand van het masker in plaats van op de tekst)
 - Carousels: de sleepcirkel verdwijnt boven knoppen, links (behalve de kaart zelf) en video's; daar is de gewone aanwijzer terug, zodat "Video laden" en de play-knop klikbaar ogen
 - Debug-`console.log` van de hero-video uit `HeroProject.astro` (zette een ondertekende Vimeo-URL in de serverlog)
