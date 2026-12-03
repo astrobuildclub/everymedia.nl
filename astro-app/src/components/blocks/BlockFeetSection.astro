@@ -146,14 +146,59 @@ const {
     });
   };
 
+  /*
+   * De grote titel staat op --type-size (23vw) in een halve kolom. "EVERY"
+   * past, maar een lang woord ("LAATSTE") liep de rechterkolom in. Is het
+   * langste woord breder dan de kolom, dan schaalt de lettergrootte omlaag
+   * tot het past; anders blijft --type-size staan.
+   */
+  const fitTitles = () => {
+    document.querySelectorAll<HTMLElement>(".block-feet-section .title-container").forEach((box) => {
+      if (box.dataset.fitReady === "true") return;
+      box.dataset.fitReady = "true";
+      const title = box.querySelector<HTMLElement>(".title");
+      if (!title) return;
+
+      let lastWidth = 0;
+      const fit = (force = false) => {
+        // Alleen bij een andere breedte: de hoogte verandert door fit zelf.
+        if (!force && box.clientWidth === lastWidth) return;
+        lastWidth = box.clientWidth;
+        title.style.removeProperty("font-size");
+        const ratio = box.clientWidth / title.scrollWidth;
+        if (ratio < 1) {
+          const size = parseFloat(getComputedStyle(title).fontSize);
+          title.style.fontSize = `${Math.floor(size * ratio)}px`;
+        }
+      };
+      const observer = new ResizeObserver(() => fit());
+      observer.observe(box);
+      // Het lettertype (Kontes) kan later binnenkomen dan de eerste meting.
+      document.fonts?.ready.then(() => fit(true));
+      onPageLeave(() => observer.disconnect());
+    });
+  };
+
   // Ook na navigatie met <ClientRouter /> (guard voorkomt dubbel starten).
-  document.addEventListener("astro:page-load", init);
+  document.addEventListener("astro:page-load", () => {
+    init();
+    fitTitles();
+  });
 </script>
 
 <style>
-  section {
-    margin-top: calc(-1 * var(--type-pos));
+  /*
+   * Alleen op de home: het blok schuift onder de hero door (de grote titel
+   * loopt door in de hero-titel). Elders trok deze negatieve marge het blok
+   * over het vorige blok heen (bv. /audience/tv-streaming).
+   */
+  @media (min-width: 768px) {
+    :global(main:has([data-hero-reveal])) section {
+      margin-top: calc(-1 * var(--type-pos));
+    }
+  }
 
+  section {
     .block-feet-section {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -337,8 +382,6 @@ const {
 
   @media (max-width: 767px) {
     section {
-      margin-top: 0;
-
       .block-feet-section {
         grid-template-columns: 1fr;
         gap: var(--space-xs);
