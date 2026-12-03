@@ -458,12 +458,15 @@ const MenuClass = (heroVariants: HeroVariantType) => {
             }
 
             /*
-             * Hover: een kopie van elke letter staat 1,25em eronder als
-             * text-shadow (buiten het masker). Schuiven de letters 1,25em
-             * omhoog, dan staat die kopie precies op de oude plek.
+             * Hover: een kopie van elke letter staat precies één maskerhoogte
+             * eronder als text-shadow, dus buiten beeld. Schuiven de letters
+             * die afstand omhoog, dan staat de kopie op de oude plek.
+             * --roll = hoogte van de link, gemeten in het script: die
+             * verschilt per browser (Safari op iOS past text-box-trim niet
+             * toe en had een hoger masker, waardoor de kopie zichtbaar was).
              */
             :global(.label-text .split-char) {
-              text-shadow: 0 1.25em currentColor;
+              text-shadow: 0 var(--roll, 1.25em) currentColor;
             }
 
             /*
@@ -516,10 +519,10 @@ const MenuClass = (heroVariants: HeroVariantType) => {
    * boven (clip-path terug naar 100% onderaan).
    *
    * Hover (naar codepen.io/thingbynemanja/pen/azOxPWm): de tekst is in
-   * letters gesplitst (SplitText), elke letter heeft een kopie 1,25em
-   * eronder (text-shadow, zie CSS). De link is het masker. Bij hover
-   * schuiven alle letters 1,25em omhoog: de letter gaat uit beeld, de kopie
-   * komt op zijn plek. 0,735 s, 6,7 ms tussen de letters (bijna één golf),
+   * letters gesplitst (SplitText), elke letter heeft een kopie één
+   * maskerhoogte eronder (text-shadow, zie CSS). De link is het masker. Bij
+   * hover schuiven alle letters die hoogte omhoog: de letter gaat uit beeld,
+   * de kopie komt op zijn plek. 0,735 s, 6,7 ms tussen de letters (bijna één golf),
    * scherpe ease (0.65, 0.05, 0, 1). Verlaten: dezelfde timeline in reverse.
    *
    * "Beperk beweging": geen animaties, menu verschijnt en verdwijnt direct;
@@ -573,6 +576,7 @@ const MenuClass = (heroVariants: HeroVariantType) => {
 
     const linkLetters: Element[][] = [];
     const hovers: gsap.core.Timeline[] = [];
+    const measures: (() => void)[] = [];
     let current: gsap.core.Timeline | undefined;
     let isOpen = false;
     let canHover = false;
@@ -600,12 +604,17 @@ const MenuClass = (heroVariants: HeroVariantType) => {
         // y (in em) staat los van de yPercent van de intro: ze zitten elkaar
         // niet in de weg.
         const hover = gsap.timeline({ paused: true }).to(split.chars, {
-          y: "-1.25em",
+          y: () => -link.offsetHeight,
           duration: 0.735,
           stagger: 0.0067,
           ease: HOVER_EASE,
         });
         hovers.push(hover);
+        // Opnieuw meten bij elk openen (venstermaat of lettertype kan anders zijn).
+        measures.push(() => {
+          link.style.setProperty("--roll", `${link.offsetHeight}px`);
+          hover.invalidate();
+        });
 
         // Hover pas als de intro klaar is: tijdens het openen animeren de
         // intro en de hover dezelfde letters, en bleven ze halverwege of
@@ -630,6 +639,7 @@ const MenuClass = (heroVariants: HeroVariantType) => {
       hovers.forEach((hover) => hover.pause(0));
 
       menu.classList.remove("hidden");
+      measures.forEach((measure) => measure());
       openButton.classList.add("hidden");
       closeButton.classList.remove("hidden");
       closeButton.focus();

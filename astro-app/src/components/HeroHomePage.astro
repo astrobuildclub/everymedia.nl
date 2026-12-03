@@ -174,6 +174,16 @@ const select = stegaClean(Select || "");
     }
   }
 
+  /*
+   * Eén woord per titel: nooit afbreken. Als losse letters (inline-block)
+   * mocht de browser tussen elke letter afbreken; op mobiel werd "Every"
+   * tijdens de animatie "Ever / y".
+   */
+  [data-hero-reveal],
+  :global([data-hero-echo]) {
+    white-space: nowrap;
+  }
+
   /* SplitText-spans (letter + masker) moeten inline-block zijn voor transform. */
   [data-hero-reveal] :global(.hero-char),
   [data-hero-reveal] :global(.hero-char-mask),
