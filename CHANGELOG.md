@@ -38,6 +38,9 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 
 ### Opgelost
 - Audience-pagina's: het blok met de grote titel (o.a. "De laatste zomer" op /audience/tv-streaming) schoof 23vw over het vorige blok; die negatieve marge geldt nu alleen onder de home-hero. Een lang woord in de titel schaalt omlaag tot het in de kolom past
+- Menu: letters bleven onder het masker of halverwege hangen als de muis tijdens het openen over een link ging (intro en hover animeerden dezelfde letters); hover start nu pas na de intro
+- Menu: valt niet meer boven en onder buiten beeld als het hoger is dan het venster (scrollt vanaf boven), lettergrootte begrensd door de vensterhoogte, ronde letters niet meer afgesneden; lege menu-items worden niet getoond
+- Interne links (o.a. Film en Microdrama in het menu) openen niet meer in een nieuw venster; *nieuw venster* geldt alleen voor externe links
 - Sitemap en `robots.txt` wezen naar `http://localhost:4321` en een oud Vercel-domein (`VITE_SITE_URL` stond niet op Netlify); ze gebruiken nu het domein van het verzoek, of `VITE_SITE_URL` als die gezet is
 - Studio: `sanity-plugin-note-field` vast op 3.0.0; 3.1.x vereist Sanity 5 en React 19 en hoort bij de Sanity-upgrade
 - Home: ondertitel "MEDIA" in het blok onder de hero was rood (testwaarde); nu `--charcoal-gray`, gelijk aan "EVERY"

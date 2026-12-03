@@ -48,7 +48,14 @@ const { href, class: className, target } = Astro.props || {};
     } else {
       return (
         <Link
-          link={href as any}
+          link={
+            // Interne links openen nooit in een nieuw venster: dat breekt de
+            // paginatransities en verrast bezoekers. "Nieuw venster" geldt
+            // alleen voor externe links.
+            ((href as any)?.type === "internal"
+              ? { ...(href as any), blank: false }
+              : href) as any
+          }
           hrefResolver={({ internalLink }) =>
             resolveLink({
               type: internalLink?._type,
