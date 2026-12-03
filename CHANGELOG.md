@@ -33,6 +33,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Blauwe knoppen (`.black-btn`) zijn nu zwart via tokens `--btn-bg` / `--btn-bg-hover` / `--btn-text`
 
 ### Opgelost
+- Sitemap en `robots.txt` wezen naar `http://localhost:4321` en een oud Vercel-domein (`VITE_SITE_URL` stond niet op Netlify); ze gebruiken nu het domein van het verzoek, of `VITE_SITE_URL` als die gezet is
 - Studio: `sanity-plugin-note-field` vast op 3.0.0; 3.1.x vereist Sanity 5 en React 19 en hoort bij de Sanity-upgrade
 - Home: ondertitel "MEDIA" in het blok onder de hero was rood (testwaarde); nu `--charcoal-gray`, gelijk aan "EVERY"
 - Audience-pagina's: Cards- en Work Selection-blok stonden in een kolom van 1px; `grid-template-columns: 1` (ongeldig) werd door lightningcss sinds Astro 7 omgezet naar `1px`

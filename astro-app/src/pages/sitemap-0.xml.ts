@@ -1,4 +1,5 @@
-import { localizePath, supportedLocales } from "../lib/helperFunctions";
+import type { APIRoute } from "astro";
+import { localizePath, siteOrigin, supportedLocales } from "../lib/helperFunctions";
 import { loadQuery } from "../lib/load-query";
 import { sitemapQuery } from "../utils";
 
@@ -24,9 +25,7 @@ export interface SanityData {
   imageUrl?: string;
 }
 
-const siteUrl = import.meta.env.VITE_SITE_URL || "http://localhost:4321";
-
-const defaultSitemapEntries: SitemapEntry[] = supportedLocales?.map(
+const defaultSitemapEntries = (siteUrl: string): SitemapEntry[] => supportedLocales.map(
   (locale) => {
     return {
       url: `${siteUrl}${localizePath(locale, "/")}`,
@@ -65,7 +64,8 @@ export const generateSitemapXml = (entries: SitemapEntry[]) => {
     `;
 };
 
-export async function GET() {
+export const GET: APIRoute = async ({ url }) => {
+  const siteUrl = siteOrigin(url);
   const { data: sanityData } = await loadQuery<SanityData[]>({
     query: sitemapQuery.query.groqQuery,
   });
@@ -84,7 +84,7 @@ export async function GET() {
     }
   );
 
-  const sitemapEntries = [...defaultSitemapEntries, ...dynamicEntries];
+  const sitemapEntries = [...defaultSitemapEntries(siteUrl), ...dynamicEntries];
   const sitemapXml = generateSitemapXml(sitemapEntries);
 
   return new Response(sitemapXml, {
@@ -92,4 +92,4 @@ export async function GET() {
       "Content-Type": "application/xml",
     },
   });
-}
+};

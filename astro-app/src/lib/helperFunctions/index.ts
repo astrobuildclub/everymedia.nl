@@ -30,6 +30,16 @@ export function localizePath(language: string | undefined, path = "/") {
   return clean === "/" ? `/${language}` : `/${language}${clean}`;
 }
 
+/**
+ * Domein voor absolute URL's (sitemap, robots.txt). VITE_SITE_URL als die
+ * gezet is, anders het domein van het verzoek: klopt dan vanzelf op
+ * productie, deploy previews en localhost.
+ */
+export function siteOrigin(url: URL) {
+  const fromEnv = import.meta.env.VITE_SITE_URL as string | undefined;
+  return (fromEnv || url.origin).replace(/\/$/, "");
+}
+
 export function getLangFromUrl(url: URL) {
   const [, lang] = url.pathname.split('/');
   const isSupported = supportedLanguages?.some((l) => l?.id === lang);
