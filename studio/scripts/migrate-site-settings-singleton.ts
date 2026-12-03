@@ -62,7 +62,31 @@ async function main() {
       analytics: doc.analytics ?? {dienst: 'geen'},
     }
 
-    const draft = await client.getDocument(`drafts.${_id}`)
+    // Een openstaande draft gaat mee naar drafts.<nieuwe ID>, zodat niet-gepubliceerde
+    // wijzigingen niet verloren gaan. Draai met een token dat drafts kan lezen
+    // (`--with-user-token` als editor of administrator), anders zie je ze niet.
+    const draft = await client.getDocument<SiteSettings>(`drafts.${_id}`)
+    const nieuweDraft = draft
+      ? (() => {
+          const {
+            _id: _d,
+            _rev: _r,
+            _createdAt: _c,
+            _updatedAt: _u,
+            googleAnalytics: _ga,
+            googleTagManager: _gtm,
+            facebookPixel: _fb,
+            ...draftVelden
+          } = draft
+          return {
+            ...draftVelden,
+            _id: `drafts.${nieuwId}`,
+            _type: 'siteSettings',
+            language,
+            analytics: draft.analytics ?? {dienst: 'geen'},
+          }
+        })()
+      : null
     const metadata = await client.fetch<string[]>(
       `*[_type == "translation.metadata" && references($id)]._id`,
       {id: _id},
@@ -70,13 +94,14 @@ async function main() {
 
     console.log(`${_id} → ${nieuwId} (${language})`)
     console.log(`  weg: googleAnalytics=${googleAnalytics ?? '-'}, googleTagManager=${googleTagManager ?? '-'}, facebookPixel=${facebookPixel ?? '-'}`)
+    if (nieuweDraft) console.log(`  draft: ${draft?._id} → ${nieuweDraft._id}`)
     console.log(`  verwijderen: ${[_id, draft?._id, ...metadata].filter(Boolean).join(', ')}`)
-    if (draft) console.warn('  Let op: er is een draft; die wordt NIET overgenomen. Publiceer of verwerp hem eerst.')
 
     if (!apply) continue
 
     // Eén transactie: metadata (sterke referentie) en oud document gaan samen weg.
     const tx = client.transaction().createIfNotExists(nieuw)
+    if (nieuweDraft) tx.createIfNotExists(nieuweDraft)
     for (const id of metadata) tx.delete(id)
     if (draft) tx.delete(draft._id)
     tx.delete(_id)
