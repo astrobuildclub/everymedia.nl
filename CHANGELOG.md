@@ -33,6 +33,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Site-instellingen: velden Google Analytics, Google Tag Manager en Facebook Pixel (bevatten placeholder-ID's die zonder toestemming scripts van Google en Meta laadden)
 
 ### Gewijzigd
+- Blok *Cards* (o.a. de vijf fasen op Rijksoverheid en Audience) als losse kaarten volgens Figma: lichtblauw vlak, blauwe tekst, titel in kapitalen, 6px ertussen; geen kaders en geen vaste hoogte meer. Kolommen volgen het Studio-veld (desktop), 2 op tablet, 1 op mobiel
 - Studio: blok *Feat Projects* heet nu *Home: Feat Projects* en mag alleen op de homepage, één keer (validatie op `pagebuilder`); niet meer beschikbaar op doelgroepen en projecten. *Work Selection* heet nu *Selected Projects*. Migratiescript `studio/scripts/migrate-feat-projects.ts` (dry-run standaard) zet bestaande blokken om
 - Paginatransities: rustigere fade (0,4 s, Astro `fade()` op `<html>`); de laadbalk (3px) staat nu ook bij de eerste load, tot de video bovenaan speelt of de pagina geladen is (max 5 s)
 - URL's zonder taal zolang de site alleen NL is: `/contact` i.p.v. `/nl/contact`; `/nl/...` geeft een 301 naar `/...`. Astro-i18n-routing vervangen door de middleware; links, sitemap en Presentation (`resolve.ts`) volgen `localizePath()`
