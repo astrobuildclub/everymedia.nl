@@ -1,4 +1,4 @@
-import { supportedLocales } from "../lib/helperFunctions";
+import { localizePath, supportedLocales } from "../lib/helperFunctions";
 import { loadQuery } from "../lib/load-query";
 import { sitemapQuery } from "../utils";
 
@@ -18,7 +18,8 @@ export interface SitemapEntry {
 }
 
 export interface SanityData {
-  locUrl: string;
+  language: string;
+  path: string;
   _updatedAt: string;
   imageUrl?: string;
 }
@@ -28,7 +29,7 @@ const siteUrl = import.meta.env.VITE_SITE_URL || "http://localhost:4321";
 const defaultSitemapEntries: SitemapEntry[] = supportedLocales?.map(
   (locale) => {
     return {
-      url: `${siteUrl}/${locale}`,
+      url: `${siteUrl}${localizePath(locale, "/")}`,
       priority: 1,
       lastModified: new Date().toISOString(),
       changeFrequency: "daily",
@@ -69,10 +70,13 @@ export async function GET() {
     query: sitemapQuery.query.groqQuery,
   });
 
-  const dynamicEntries: SitemapEntry[] = sanityData?.map(
-    (route: SanityData) => {
+  // Alleen talen die op de site staan (supportedLanguages); een EN-document
+  // zonder EN-site zou anders een 404 in de sitemap zijn.
+  const dynamicEntries: SitemapEntry[] = (sanityData ?? [])
+    .filter((route) => supportedLocales.includes(route?.language))
+    .map((route: SanityData) => {
       return {
-        url: `${siteUrl}/${route?.locUrl}`,
+        url: `${siteUrl}${localizePath(route?.language, route?.path)}`,
         lastModified: new Date(route._updatedAt).toISOString(),
         priority: 0.5,
         imageUrl: route?.imageUrl,

@@ -19,6 +19,17 @@ export const supportedLanguages = [
 
 export const supportedLocales = supportedLanguages.map((item) => item.id);
 
+/**
+ * URL voor een pad in een taal. De standaardtaal (NL) staat zonder prefix
+ * (/over-ons), andere talen met (/en/about). Een taal bestaat pas op de site
+ * als hij in supportedLanguages staat; zie src/middleware.ts.
+ */
+export function localizePath(language: string | undefined, path = "/") {
+  const clean = path.startsWith("/") ? path : `/${path}`;
+  if (!language || language === defaultLanguage.id) return clean;
+  return clean === "/" ? `/${language}` : `/${language}${clean}`;
+}
+
 export function getLangFromUrl(url: URL) {
   const [, lang] = url.pathname.split('/');
   const isSupported = supportedLanguages?.some((l) => l?.id === lang);

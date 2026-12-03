@@ -1,7 +1,6 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
-import { defaultLanguage, supportedLocales } from "./src/lib/helperFunctions";
 import sanityIntegration from "@sanity/astro";
 import {
   apiVersion,
@@ -13,9 +12,9 @@ import {
 import netlify from "@astrojs/netlify";
 import icon from "astro-icon";
 
-const defaultLocale = defaultLanguage.id;
-
 // https://astro.build/config
+// Talen: geen Astro-i18n-routing. NL staat zonder prefix, andere talen met
+// (/en/...); dat regelt src/middleware.ts op basis van supportedLanguages.
 export default defineConfig({
   output: "server",
   adapter: netlify(),
@@ -49,13 +48,5 @@ export default defineConfig({
         hostname: "cdn.sanity.io",
       },
     ],
-  },
-  i18n: {
-    locales: supportedLocales,
-    defaultLocale: defaultLocale,
-    routing: {
-      // App-links en Sanity gebruiken /nl/...; zonder prefix faalt Astro op die URLs.
-      prefixDefaultLocale: true,
-    },
   },
 });
