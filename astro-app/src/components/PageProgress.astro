@@ -3,17 +3,54 @@
   Zet direct na <body> in je BaseLayout: <PageProgress />
   Vereist <ClientRouter /> in de head. Dunne balk bovenin tijdens paginawissels
   die langer duren dan 150 ms. Geen dependency; kleur via --progress-color.
+  Every Media: ook bij de eerste load, tot de video bovenaan speelt (home-hero)
+  of de pagina geladen is; nooit langer dan 5 s. Het script staat inline,
+  zodat de balk er vóór de eerste paint is.
   Script: src/lib/page-transitions.ts (zie TRANSITIONS.md).
 */
 ---
 <div class="page-progress" aria-hidden="true" transition:persist="page-progress"></div>
+
+<script is:inline>
+  (() => {
+    // Alleen bij de eerste load; paginawissels doet page-transitions.ts.
+    if (window.everymediaProgress) return;
+    window.everymediaProgress = true;
+    const root = document.documentElement;
+    root.setAttribute("data-progress", "loading");
+
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      root.setAttribute("data-progress", "done");
+      setTimeout(() => {
+        if (root.getAttribute("data-progress") === "done") root.removeAttribute("data-progress");
+      }, 400);
+    };
+    setTimeout(finish, 5000);
+
+    const ready = () => {
+      const video = document.querySelector("main video");
+      // HAVE_FUTURE_DATA: de video kan spelen.
+      if (video && video.readyState < 3) {
+        for (const type of ["playing", "canplay", "error"])
+          video.addEventListener(type, finish, { once: true });
+      } else if (document.readyState === "complete") finish();
+      else addEventListener("load", finish, { once: true });
+    };
+    if (document.readyState === "loading")
+      document.addEventListener("DOMContentLoaded", ready, { once: true });
+    else ready();
+  })();
+</script>
 
 <style is:global>
   .page-progress {
     position: fixed;
     inset: 0 0 auto;
     z-index: 1000;
-    block-size: 2px;
+    block-size: 3px;
     background: var(--progress-color, currentColor);
     transform: scaleX(0);
     transform-origin: left;

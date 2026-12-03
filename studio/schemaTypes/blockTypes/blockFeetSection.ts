@@ -4,7 +4,9 @@ import {ComponentIcon} from '@sanity/icons'
 
 export const blockFeetSection = defineType({
   name: 'blockFeetSection',
-  title: 'Feat Projects',
+  title: 'Home: Feat Projects',
+  description:
+    'Alleen voor de homepage (één keer). Op andere pagina\'s gebruik je Selected Projects.',
   icon:ComponentIcon,
   type: 'object',
   fields: [
