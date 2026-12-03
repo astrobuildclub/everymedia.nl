@@ -1,0 +1,45 @@
+---
+// Container voor iframemanager: de dienst, het ID en de poster staan in data-attributen;
+// consent.ts maakt er een melding met "Video laden" / "Altijd toestaan" van en plaatst de
+// iframe pas na toestemming. Afspelen en "één tegelijk": src/lib/video-player.ts.
+import { stegaClean } from "@sanity/client/stega";
+
+interface Props {
+  service: "youtube" | "vimeo";
+  id: string;
+  title?: string;
+  poster?: string;
+  className?: string;
+}
+
+const { service, id, title, poster, className } = Astro.props;
+// iframemanager zet data-title als HTML in de melding: zonder < en > kan er geen element
+// ontstaan. Niet escapen: dezelfde waarde wordt ook het title-attribuut van de iframe.
+const titel = stegaClean(title || "").replace(/[<>]/g, "").trim();
+const label = service === "youtube" ? "YouTube" : "Vimeo";
+const url =
+  service === "youtube"
+    ? `https://www.youtube.com/watch?v=${id}`
+    : `https://vimeo.com/${id}`;
+---
+
+<div class:list={["embed-video", className]}>
+  <div
+    data-service={service}
+    data-id={id}
+    data-title={titel || undefined}
+    data-thumbnail={poster || undefined}
+    data-autoscale
+  >
+  </div>
+  <noscript>
+    <a href={url}>{titel || "Video"} bekijken op {label}</a>
+  </noscript>
+</div>
+
+<style>
+  .embed-video {
+    inline-size: 100%;
+    max-inline-size: 100%;
+  }
+</style>

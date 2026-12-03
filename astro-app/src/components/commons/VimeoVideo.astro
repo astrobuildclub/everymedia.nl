@@ -1,5 +1,9 @@
 ---
-import { Vimeo } from "astro-embed";
+// Vimeo via iframemanager (src/lib/consent.ts): niets van Vimeo laden tot de bezoeker
+// toestemming geeft. Poster = eigen beeld, anders de thumbnail via onze eigen server
+// (/api/video-thumbnail). Zie _standards/CONSENT.md.
+import { stegaClean } from "@sanity/client/stega";
+import EmbedVideo from "./EmbedVideo.astro";
 
 interface Props {
   vimeoId: string;
@@ -9,20 +13,17 @@ interface Props {
 }
 
 const { className, vimeoId, title, poster } = Astro.props || {};
+const id = stegaClean(vimeoId || "").trim();
 ---
 
 {
-  (() => {
-    return (
-      vimeoId && (
-        <Vimeo
-          id={vimeoId}
-          class={className}
-          title={title}
-          poster={poster}
-          aria-label={title}
-        />
-      )
-    );
-  })()
+  /^\d{1,12}$/.test(id) && (
+    <EmbedVideo
+      service="vimeo"
+      id={id}
+      title={title}
+      poster={poster}
+      className={className}
+    />
+  )
 }

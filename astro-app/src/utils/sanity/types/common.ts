@@ -64,9 +64,12 @@ export interface WebsiteType {
 }
 
 export interface AnalyticsType {
-  googleAnalytics: string;
-  googleTagManager: string;
-  facebookPixel: string;
+  dienst: "geen" | "umami" | "plausible" | "google";
+  umamiId?: string;
+  umamiScript?: string;
+  plausibleDomein?: string;
+  plausibleScript?: string;
+  googleId?: string;
 }
 
 export interface DefaultSeoType {

@@ -178,10 +178,14 @@ timezone,
     /* Analytics */
 }
 
+// Site-instellingen → Statistiek (object `analytics`), zie _standards/CONSENT.md.
 export const analyticsFields = /* groq */ `
-googleAnalytics,
-googleTagManager,
-facebookPixel,
+"dienst": coalesce(analytics.dienst, "geen"),
+"umamiId": analytics.umamiId,
+"umamiScript": analytics.umamiScript,
+"plausibleDomein": analytics.plausibleDomein,
+"plausibleScript": analytics.plausibleScript,
+"googleId": analytics.googleId,
 `;
 
 {

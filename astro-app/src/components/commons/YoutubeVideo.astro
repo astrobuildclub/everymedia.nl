@@ -1,5 +1,9 @@
 ---
-import { YouTube } from "astro-embed";
+// YouTube (youtube-nocookie) via iframemanager (src/lib/consent.ts): niets van YouTube
+// laden tot de bezoeker toestemming geeft. Poster = eigen beeld, anders de thumbnail via
+// onze eigen server (/api/video-thumbnail). Zie _standards/CONSENT.md.
+import { stegaClean } from "@sanity/client/stega";
+import EmbedVideo from "./EmbedVideo.astro";
 
 interface Props {
   videoId: string;
@@ -9,20 +13,17 @@ interface Props {
 }
 
 const { className, videoId, title, poster } = Astro.props || {};
+const id = stegaClean(videoId || "").trim();
 ---
 
 {
-  (() => {
-    return (
-      videoId && (
-        <YouTube
-          id={videoId}
-          poster={poster}
-          title={title}
-          class={className}
-          aria-label={title}
-        />
-      )
-    );
-  })()
+  /^[\w-]{11}$/.test(id) && (
+    <EmbedVideo
+      service="youtube"
+      id={id}
+      title={title}
+      poster={poster}
+      className={className}
+    />
+  )
 }

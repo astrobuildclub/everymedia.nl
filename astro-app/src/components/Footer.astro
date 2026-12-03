@@ -54,6 +54,12 @@ const { footerLinks = [], title } = Astro.props?.footer || {};
               })}
             </div>
           )}
+          {/* Keuze voor video's (en statistiek) wijzigen of intrekken; zie src/lib/consent.ts. */}
+          <div class="footer-meta">
+            <button type="button" class="footer-cookie-btn" data-cc="show-preferencesModal">
+              Cookie-instellingen
+            </button>
+          </div>
         </div>
       </footer>
     );
@@ -160,6 +166,36 @@ const { footerLinks = [], title } = Astro.props?.footer || {};
                 opacity: 0.5;
               }
             }
+          }
+        }
+      }
+      .footer-meta {
+        display: flex;
+        justify-content: flex-end;
+        padding-block-start: var(--space-s);
+
+        .footer-cookie-btn {
+          font-family: var(--font-body);
+          font-size: var(--fs--2);
+          font-weight: 400;
+          line-height: 150%;
+          color: white;
+          background: none;
+          border: 0;
+          padding: 0;
+          cursor: pointer;
+          text-decoration: underline;
+          text-underline-offset: 0.2em;
+          opacity: 0.8;
+          transition: opacity 0.3s;
+
+          &:hover {
+            opacity: 1;
+          }
+
+          &:focus-visible {
+            outline: 2px solid white;
+            outline-offset: 3px;
           }
         }
       }
