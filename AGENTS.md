@@ -25,7 +25,7 @@ Lees eerst `README.md` voor context en `CHANGELOG.md` voor recente wijzigingen.
 - Moderne CSS: custom properties, logical properties; bestaand design behouden.
 - Toegankelijkheid: WCAG 2.2 AA. Semantische HTML, focus-states, `prefers-reduced-motion` respecteren.
 - AVG: cookie consent via `vanilla-cookieconsent`; geen tracking zonder consent.
-- i18n: routes onder `[locale]`; Sanity document-internationalization.
+- i18n: routes onder `[locale]`; Sanity document-internationalization. **Geen taal in de URL zolang er één taal is** (bewuste afwijking van `SANITY.md` §4): NL zonder prefix, extra talen met (`/en/...`); `/nl/...` → 301. Links via `localizePath()`/`resolveLink()`. Redirects: `docs/REDIRECTS.md`.
 
 ## Projectspecifiek
 - Sanity project ID: `mqkdg673`, dataset: `production`.

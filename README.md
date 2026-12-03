@@ -54,7 +54,7 @@ npm run build:studio    # Sanity Studio
 | `PUBLIC_SANITY_STUDIO_DATASET` | Dataset (`production`) | sanity.io/manage |
 | `SANITY_API_READ_TOKEN` | Visual Editing: drafts + ondertekende preview-cookie (server-only, rol Viewer) | sanity.io/manage → API → Tokens |
 | `PUBLIC_SANITY_STUDIO_URL` | Studio-URL voor stega en de `/admin`-redirect | lokaal of https://every-media.sanity.studio |
-| `VITE_SITE_URL` | Site-URL (sitemap / preview) | Netlify URL of localhost |
+| `VITE_SITE_URL` | Optioneel: vast domein voor sitemap, robots.txt en canonical. Leeg = domein van het verzoek | leeg, of het productiedomein |
 | `SANITY_STUDIO_PREVIEW_URL` | Site-URL voor de Presentation tool (Studio) | standaard `https://everymedia.netlify.app` bij `sanity deploy`, lokaal `http://localhost:4321` |
 
 Waarden staan nooit in git. Productiewaarden staan in Netlify → Site configuration → Environment variables.

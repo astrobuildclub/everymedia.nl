@@ -5,18 +5,21 @@ const normalPage = /* groq */ `*[_type in ["page","audience","project"] && defin
 
 (_type == "page") => {
 _updatedAt,
-"locUrl": language + "/" + slug.current,
+language,
+"path": "/" + slug.current,
 },
 
 (_type == "audience") => {
 _updatedAt,
-"locUrl": language + "/" + "audience/" + slug.current,
+language,
+"path": "/audience/" + slug.current,
 "imageUrl":heroImage.asset->url,
 },
 
 (_type == "project") => {
 _updatedAt,
-"locUrl": language + "/" + "projects/" + slug.current,
+language,
+"path": "/projects/" + slug.current,
 "imageUrl":heroImage.asset->url,
 },
 

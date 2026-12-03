@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-
-Host: https://every-media-dev.vercel.app
-
-Sitemap: https://every-media-dev.vercel.app/sitemap.xml

@@ -8,6 +8,9 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 ## [Unreleased]
 
 ### Toegevoegd
+- 301-redirects: tabel `astro-app/src/lib/redirects.ts` met de URL's van de oude www.everymedia.nl, uitleg in `docs/REDIRECTS.md`, testscript `scripts/check-redirects.mjs`
+- 404-pagina met header en footer; onbekende pagina's geven een echte 404 in plaats van een lege pagina
+- Studio: paginaslugs die een vaste route of taalcode zijn (`api`, `admin`, `studio`, `404`, `nl`, `en`, …) worden geweigerd
 - Site-instellingen als singleton met vaste ID (`siteSettings`, per extra taal `siteSettings-<taal>`): niet te verwijderen of dupliceren, direct te openen in de Studio; migratiescript `studio/scripts/migrate-site-settings-singleton.ts` (dry-run standaard)
 - Site-instellingen: tab *Statistiek* (geen / Umami / Plausible / Google Analytics) volgens `_standards/CONSENT.md`; nog niet gekoppeld aan de site
 - `docs/HANDLEIDING.md`: redactiehandleiding voor Every Media (Studio, blokken, Vimeo-videolinks, afbeeldingen, SEO)
@@ -26,9 +29,11 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Site-instellingen: velden Google Analytics, Google Tag Manager en Facebook Pixel (bevatten placeholder-ID's die zonder toestemming scripts van Google en Meta laadden)
 
 ### Gewijzigd
+- URL's zonder taal zolang de site alleen NL is: `/contact` i.p.v. `/nl/contact`; `/nl/...` geeft een 301 naar `/...`. Astro-i18n-routing vervangen door de middleware; links, sitemap en Presentation (`resolve.ts`) volgen `localizePath()`
 - Blauwe knoppen (`.black-btn`) zijn nu zwart via tokens `--btn-bg` / `--btn-bg-hover` / `--btn-text`
 
 ### Opgelost
+- Sitemap en `robots.txt` wezen naar `http://localhost:4321` en een oud Vercel-domein (`VITE_SITE_URL` stond niet op Netlify); ze gebruiken nu het domein van het verzoek, of `VITE_SITE_URL` als die gezet is
 - Studio: `sanity-plugin-note-field` vast op 3.0.0; 3.1.x vereist Sanity 5 en React 19 en hoort bij de Sanity-upgrade
 - Home: ondertitel "MEDIA" in het blok onder de hero was rood (testwaarde); nu `--charcoal-gray`, gelijk aan "EVERY"
 - Audience-pagina's: Cards- en Work Selection-blok stonden in een kolom van 1px; `grid-template-columns: 1` (ongeldig) werd door lightningcss sinds Astro 7 omgezet naar `1px`

@@ -1,5 +1,17 @@
 import {defineLocations} from 'sanity/presentation'
 import type {PresentationPluginOptions} from 'sanity/presentation'
+import {defaultLanguage} from '../schemaTypes/utils/supportedLanguage'
+
+// Zelfde regels als astro-app/src/lib/resolveLink: NL (standaardtaal) zonder
+// prefix, andere talen met (/en/...).
+const localizePath = (language: string | undefined, path: string) =>
+  !language || language === defaultLanguage.id
+    ? path
+    : path === '/'
+      ? `/${language}`
+      : `/${language}${path}`
+
+const prefixes: Record<string, string> = {project: '/projects', audience: '/audience'}
 
 export const resolveLink = ({
   slug,
@@ -10,21 +22,8 @@ export const resolveLink = ({
   type: string | undefined
   language: string
 }) => {
-  switch (type) {
-    case 'page':
-      const isRoot = slug === '/'
-      if (isRoot) {
-        return `/${language}/`
-      } else {
-        return `/${language}/${slug}`
-      }
-    case 'project':
-      return `/${language}/projects/${slug}`
-    case 'audience':
-      return `/${language}/audience/${slug}`
-    default:
-      return `/${language}/${slug}`
-  }
+  if (!slug || slug === '/') return localizePath(language, '/')
+  return localizePath(language, `${prefixes[type ?? ''] ?? ''}/${slug}`)
 }
 
 export const resolve: PresentationPluginOptions['resolve'] = {
