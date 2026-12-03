@@ -74,6 +74,7 @@ const select = stegaClean(Select || "");
    * gewone tekst terug, zodat er niets gesplitst blijft staan.
    *
    * De titel is tot dan verborgen (CSS), zodat je hem niet eerst heel ziet.
+   * Bij de eerste load start de animatie pas als de preloader wegschuift.
    * Vangnet: zonder JS verschijnt hij na 2,5 s alsnog (CSS-animatie).
    * Bij "beperk beweging" geen verbergen en geen animatie.
    */
@@ -129,6 +130,9 @@ const select = stegaClean(Select || "");
     const splits = [...titles, ...echoes].map(split);
     gsap.set(splits.flatMap((s) => s.chars), { yPercent: 100 });
     show([...titles, ...echoes]);
+
+    // Bij de eerste load: wachten tot de preloader wegschuift (PageProgress).
+    await (window as Window & { everymediaReady?: Promise<void> }).everymediaReady;
 
     // Eén doorlopende stagger over alle titels; een echo start op hetzelfde
     // moment als zijn titel en loopt in hetzelfde tempo mee.
