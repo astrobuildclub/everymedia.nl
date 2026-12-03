@@ -1,6 +1,16 @@
 import { defineField, defineType } from 'sanity'
 import { CogIcon } from '@sanity/icons'
-import { supportedLanguages } from '../utils/supportedLanguage';
+import { defaultLanguage, supportedLanguages } from '../utils/supportedLanguage';
+
+/**
+ * Site-instellingen zijn een singleton per taal met een vaste ID:
+ * `siteSettings` (NL) en `siteSettings-<taal>` voor andere talen.
+ * Zie deskStructure en sanity.config.ts (acties en templates).
+ */
+export const siteSettingsId = (language: string) =>
+  language === defaultLanguage.id ? 'siteSettings' : `siteSettings-${language}`
+
+export const siteSettingsIds = supportedLanguages.map((language) => siteSettingsId(language.id))
 
 export const siteSettingsType = defineType({
   name: 'siteSettings',
@@ -9,7 +19,7 @@ export const siteSettingsType = defineType({
   title: 'Site Settings',
   groups: [
     { name: 'website', title: 'Website' },
-    { name: 'analytics', title: 'Analytics' },
+    { name: 'statistiek', title: 'Statistiek' },
     { name: 'seo', title: 'SEO & HTML Schema Options' },
     { name: 'social', title: 'Social' },
     { name: 'contact', title: 'Contact' },
@@ -23,6 +33,8 @@ export const siteSettingsType = defineType({
       readOnly: true,
       hidden: true,
       group: "website",
+      // Gezet via de template in sanity.config.ts (per taal).
+      initialValue: defaultLanguage.id,
     }),
     defineField({
       name: 'pageTitle',
@@ -119,31 +131,79 @@ export const siteSettingsType = defineType({
       ],
     }),
 
-    // Analytics Group
+    // Statistiek (~/Code/_standards/CONSENT.md §2). Cookieloos (Umami,
+    // Plausible) laadt zonder banner; Google Analytics pas na toestemming.
     defineField({
-      name: 'googleAnalytics',
-      type: 'string',
-      title: 'Google Analytics',
-      description: 'Add your Google Analytics here (UA-12345678-1)',
-      initialValue: 'UA-12345678-1', // Example Google Analytics ID
-      group: 'analytics',
-    }),
-    defineField({
-      name: 'googleTagManager',
-      type: 'string',
-      title: 'Google Tag Manager',
-      description: 'Add your Google Tag Manager ID here (GTM-XXXXXXX)',
-      initialValue: 'GTM-XXXXXXX',
-      group: 'analytics',
-      readOnly: true, // Disable editing
-    }),
-    defineField({
-      name: 'facebookPixel',
-      type: 'string',
-      title: 'Facebook Pixel',
-      initialValue: 'XXXXXXXX',
-      group: 'analytics',
-      readOnly: true, // Disable editing
+      name: 'analytics',
+      title: 'Statistiek',
+      type: 'object',
+      group: 'statistiek',
+      options: { collapsible: false },
+      fields: [
+        defineField({
+          name: 'dienst',
+          title: 'Dienst',
+          type: 'string',
+          initialValue: 'geen',
+          options: {
+            layout: 'radio',
+            list: [
+              { title: 'Geen', value: 'geen' },
+              { title: 'Umami (cookieloos, geen banner)', value: 'umami' },
+              { title: 'Plausible (cookieloos, geen banner)', value: 'plausible' },
+              { title: 'Google Analytics (met cookiebanner)', value: 'google' },
+            ],
+          },
+        }),
+        defineField({
+          name: 'umamiId',
+          title: 'Umami website-ID',
+          type: 'string',
+          hidden: ({ parent }) => parent?.dienst !== 'umami',
+          validation: (Rule) =>
+            Rule.custom((value, { parent }) =>
+              (parent as { dienst?: string })?.dienst === 'umami' && !value ? 'Verplicht bij Umami' : true,
+            ),
+        }),
+        defineField({
+          name: 'umamiScript',
+          title: 'Umami-script',
+          description: 'Leeg = Umami Cloud (https://cloud.umami.is/script.js)',
+          type: 'url',
+          hidden: ({ parent }) => parent?.dienst !== 'umami',
+        }),
+        defineField({
+          name: 'plausibleDomein',
+          title: 'Plausible-domein',
+          description: 'Bijvoorbeeld everymedia.nl',
+          type: 'string',
+          hidden: ({ parent }) => parent?.dienst !== 'plausible',
+          validation: (Rule) =>
+            Rule.custom((value, { parent }) =>
+              (parent as { dienst?: string })?.dienst === 'plausible' && !value ? 'Verplicht bij Plausible' : true,
+            ),
+        }),
+        defineField({
+          name: 'plausibleScript',
+          title: 'Plausible-script',
+          description: 'Leeg = https://plausible.io/js/script.js',
+          type: 'url',
+          hidden: ({ parent }) => parent?.dienst !== 'plausible',
+        }),
+        defineField({
+          name: 'googleId',
+          title: 'GA4 meet-ID',
+          description: 'Begint met G-. Laadt pas nadat de bezoeker toestemming geeft.',
+          type: 'string',
+          hidden: ({ parent }) => parent?.dienst !== 'google',
+          validation: (Rule) =>
+            Rule.custom((value, { parent }) => {
+              if ((parent as { dienst?: string })?.dienst !== 'google') return true
+              if (!value) return 'Verplicht bij Google Analytics'
+              return /^G-[A-Z0-9]+$/.test(value) ? true : 'Een GA4-ID begint met G- (bijv. G-ABC123XYZ)'
+            }),
+        }),
+      ],
     }),
 
     // SEO & HTML Schema Options Group

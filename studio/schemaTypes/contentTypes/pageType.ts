@@ -4,6 +4,19 @@ import {DocumentIcon} from '@sanity/icons'
 import {isUniqueWithinLocale} from '../utils/IsUniqueWithinLocale'
 import {supportedLanguages} from '../utils/supportedLanguage'
 
+const RESERVED_SLUGS = [
+  'projects',
+  'audience',
+  'api',
+  'admin',
+  'studio',
+  '404',
+  'nl',
+  'en',
+  'de',
+  'fr',
+]
+
 export const pageType = defineType({
   name: 'page',
   type: 'document',
@@ -36,6 +49,16 @@ export const pageType = defineType({
         maxLength: 200,
         isUnique: isUniqueWithinLocale,
       },
+      // Vaste routes en taalcodes (/en) kunnen geen paginaslug zijn: die URL's
+      // zijn al van iets anders (astro-app/src/middleware.ts).
+      validation: (Rule) =>
+        Rule.custom((slug) => {
+          const value = slug?.current
+          if (!value) return true
+          return RESERVED_SLUGS.includes(value)
+            ? `"${value}" is een vaste route of taalcode; kies een andere slug.`
+            : true
+        }),
       group: 'hero',
     }),
     defineField({

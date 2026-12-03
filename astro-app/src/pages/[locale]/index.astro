@@ -1,6 +1,7 @@
 ---
 export const prerender = false;
 
+import { localizePath } from "../../lib/helperFunctions";
 import HeroView from "../../components/HeroView.astro";
 import Layout from "../../layouts/Layout.astro";
 import { type HeroViewType, type PageType } from "../../utils";
@@ -10,6 +11,9 @@ import Section from "../../components/commons/Section.astro";
 const { locale } = Astro.params;
 
 const pageData = await getPage<PageType>("/", locale as string);
+
+// Onbekende pagina (of taal): echte 404, geen lege pagina met status 200.
+if (!pageData) return Astro.rewrite("/404");
 
 const {
   pagebuilder,
@@ -45,7 +49,7 @@ const heroPage: HeroViewType = {
   layoutProps={layoutProps}
   defaultSeoProps={defaultSeoProps}
   heroVariants={variants}
-  currentPath={`/${locale}`}
+  currentPath={localizePath(locale, "/")}
 >
   <HeroView data={heroPage} heroVariants={variants} />
   {
