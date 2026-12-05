@@ -22,13 +22,12 @@ import site from './docs/handleiding.md?raw'
 const singletonIds = new Set(siteSettingsIds)
 const singletonActions = new Set(['publish', 'discardChanges', 'restore'])
 
-// De Studio draait los van de site (every-media.sanity.studio), dus de site-URL
-// komt uit de env, met de Netlify-URL als standaard voor `sanity deploy`.
+// Ingebouwd op /admin is de site dezelfde origin (ook in deploy previews).
+// Los gestart met `sanity dev` (poort 3333) valt hij terug op de dev-server.
 const previewOrigin =
-  process.env.SANITY_STUDIO_PREVIEW_URL ||
-  (process.env.NODE_ENV === 'production'
-    ? 'https://everymedia.netlify.app'
-    : 'http://localhost:4321')
+  typeof location !== 'undefined' && location.pathname.startsWith('/admin')
+    ? location.origin
+    : 'http://localhost:4321'
 
 export default defineConfig({
   name: 'default',
