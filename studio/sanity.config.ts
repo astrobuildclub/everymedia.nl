@@ -8,6 +8,7 @@ import {noteField} from 'sanity-plugin-note-field'
 import {linkableSchemaTypes} from './schemaTypes/contentTypes'
 import {deskStructure} from './deskStructure/deskStructure'
 import {assist} from '@sanity/assist'
+import {nlNLLocale} from '@sanity/locale-nl-nl'
 import {presentationTool} from 'sanity/presentation'
 import {resolve} from './presentation/resolve'
 import {siteSettingsIds} from './schemaTypes/contentTypes/siteSettings'
@@ -37,6 +38,8 @@ export default defineConfig({
   dataset: 'production',
 
   plugins: [
+    // Studio-interface in het Nederlands.
+    nlNLLocale(),
     structureTool({
       structure: deskStructure,
     }),
@@ -57,7 +60,7 @@ export default defineConfig({
         },
       },
     }),
-    seoMetaFields(),
+    seoMetaFields({}),
     noteField(),
     assist({}),
   ],

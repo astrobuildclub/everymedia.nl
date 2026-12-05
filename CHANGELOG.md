@@ -8,6 +8,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 ## [Unreleased]
 
 ### Toegevoegd
+- Studio-interface in het Nederlands (`@sanity/locale-nl-nl`)
 - Pagina's: veld *Poster / still* bij een hero-video (`heroPoster`). Op de home ligt het als beeld onder de video, bij de andere hero's (pagina, doelgroep, project) is het de poster van de video; projecten gebruiken hun kaartposter. Zonder poster een donkerblauw vlak (`--blue-950`)
 - Home: de hero-video fadet in zodra het blauwe vlak wegschuift en de video speelt
 - Tabblad **Handleiding** in de Studio: de Every Media-handleiding (`studio/docs/handleiding.md`) met daaronder de algemene uitleg uit `_standards` (SANITY.md §7). Zichtbaar na `npx sanity deploy` vanuit `studio/`
@@ -73,6 +74,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Netlify: productiebuild na release `staging → main` werd overgeslagen (`ignore` vergeleek met de site-brede `$CACHED_COMMIT_REF` = de deploy preview van dezelfde code); vergelijkt nu ook met de vorige commit
 
 ### Onderhoud
+- Sanity 3.99 → 5.31 en React 18 → 19.2 (Studio en site). Plugins: `@sanity/assist` 6.3, `sanity-plugin-link-field` 2.1, `sanity-plugin-note-field` 3.1, `@sanity/ui` 3; `sanity-plugin-seo` 1.4.6 blijft (werkt t/m Sanity 5). Root-overrides voor React 18 en undici 6 en de `react/compiler-runtime`-aliassen zijn weg; lockfile opnieuw opgebouwd
 - `studio/.env.example`: alleen nog `SANITY_STUDIO_PREVIEW_URL` (project-ID, dataset en host staan vast in de config)
 
 ## [2026-11-11]
