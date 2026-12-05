@@ -112,6 +112,7 @@ Geen `npm audit fix --force`. `@sanity/document-internationalization` (bron van 
 
 - Sinds nov 2026 weer actief: Every Media vult content; plan van aanpak in Notion (project Every Media).
 - Repo is public (nodig voor Netlify CD op het huidige plan).
+- **Sanity-plan: Free.** Wij bouwen op Free (tot 20 seats, 2 rollen, 2 publieke datasets, Visual Editing). Functies uit Growth ($15 per seat per maand) zitten er niet in: AI Assist, Comments en Tasks, Scheduled drafts, private datasets, meer rollen. Wil Every Media die, dan neemt en betaalt de klant Growth en zetten we ze daarna aan. Zie `~/Code/_standards/SANITY.md` (Sanity-plan) en https://www.sanity.io/pricing.
 - Blijft op Sanity 5: `sanity-plugin-seo` 1.4.6 werkt t/m Sanity 5. Naar Sanity 6 pas als die plugin vervangen is.
 - De gehoste Studio (every-media.sanity.studio) draait nog Sanity 3 tot de overstap; daarna alleen `/admin`.
 - In de dataset staan nog 10 `translation.metadata`-documenten uit de oude meertaligheid, met harde verwijzingen naar pagina's. Zolang ze er zijn, kan zo'n pagina niet verwijderd worden. Opruimen apart en alleen na een export.

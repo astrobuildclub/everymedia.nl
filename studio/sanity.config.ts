@@ -7,7 +7,6 @@ import {seoMetaFields} from 'sanity-plugin-seo'
 import {noteField} from 'sanity-plugin-note-field'
 import {linkableSchemaTypes} from './schemaTypes/contentTypes'
 import {deskStructure} from './deskStructure/deskStructure'
-import {assist} from '@sanity/assist'
 import {nlNLLocale} from '@sanity/locale-nl-nl'
 import {presentationTool} from 'sanity/presentation'
 import {resolve} from './presentation/resolve'
@@ -59,9 +58,9 @@ export default defineConfig({
         },
       },
     }),
-    seoMetaFields({}),
+    // Alleen de SEO-velden; geen tabbladen SEO Health/Optimizer/Workflow.
+    seoMetaFields({dashboard: false}),
     noteField(),
-    assist({}),
   ],
 
   schema: {
@@ -78,6 +77,12 @@ export default defineConfig({
       },
     ],
   },
+
+  // Vision (GROQ-zoekgereedschap) alleen voor beheerders; de redactie ziet hem niet.
+  tools: (prev, {currentUser}) =>
+    currentUser?.roles.some((role) => role.name === 'administrator')
+      ? prev
+      : prev.filter((tool) => tool.name !== 'vision'),
 
   document: {
     actions: (prev, {schemaType, documentId}) =>

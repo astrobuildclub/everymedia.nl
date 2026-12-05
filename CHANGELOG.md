@@ -34,11 +34,13 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Menu-animatie met GSAP: blauw vlak schuift open van boven (clip-path) met stagger-reveal van de links, sluit terug naar boven; hover laat de letters omhoog uit- en van onder inrollen (SplitText). Escape sluit, focus naar Close/Menu, pagina erachter `inert`; geen animatie bij "beperk beweging"; menuwoorden bijgesneden tot hoofdletterhoogte (`text-box: trim-both cap alphabetic`) en strak gestapeld
 
 ### Verwijderd
+- `@sanity/assist` (AI Assist): een functie van het betaalde Growth-plan; Every Media zit op Free. Opnieuw aanzetten als de klant Growth neemt
 - `astro-embed` en de oude cookiebanner (`components/cookieconsent/*`, lorem ipsum)
 - Ongecontroleerde scripts van Google Analytics, Google Tag Manager (incl. `<noscript>`) en Facebook Pixel uit `Layout.astro`
 - Site-instellingen: velden Google Analytics, Google Tag Manager en Facebook Pixel (bevatten placeholder-ID's die zonder toestemming scripts van Google en Meta laadden)
 
 ### Gewijzigd
+- Studio: Vision alleen voor beheerders; de tabbladen *SEO Health*, *SEO Optimizer* en *SEO Workflow* van `sanity-plugin-seo` zijn uit (`dashboard: false`), de SEO-velden blijven
 - Docs: README, AGENTS.md, handleidingen (`/admin`, NL-knoppen, geen indeling per taal), `.env.example`'s en `netlify.toml` bijgewerkt voor de ingebouwde Studio en Sanity 5
 - Studio ingebouwd in de site op `/admin` (`@sanity/astro`, `studioBasePath`); `astro-app/sanity.config.ts` geeft de config uit `studio/` door. `/studio` → 301 naar `/admin`. Stega en overlays openen de Studio op dezelfde origin; de Presentation tool gebruikt `location.origin` (ook in deploy previews). `PUBLIC_SANITY_STUDIO_URL` is niet meer nodig
 - Site-instellingen: *Schema Markup* is een lokaal type met dezelfde namen (vervangt `@operationnation/sanity-plugin-schema-markup`, alleen Sanity 3). Alleen-lezen en verouderd: de site gebruikt het niet; de data blijft staan
@@ -52,6 +54,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Blauwe knoppen (`.black-btn`) zijn nu zwart via tokens `--btn-bg` / `--btn-bg-hover` / `--btn-text`
 
 ### Opgelost
+- Studio-handleiding: lettertype en codeletter uit het Studio-thema; ingebouwd op `/admin` viel de tekst terug op de standaardletter van de browser
 - Home: bij de eerste load was de hero-titel soms even heel te zien, verdween en startte dan pas de animatie. De animatie en de autoplay hingen aan `astro:page-load`, dat bij de eerste load op `window.load` wacht. Nu splitst de hero direct, wacht de preloader op het signaal `everymedia:hero-armed` (max 5 s), en start de video meteen. Het CSS-vangnet gaat van 2,5 naar 7 s
 - Doelgroepen-carousel (home): klik op *Lees meer* van een kaart die half in beeld stond liet de pagina verspringen in plaats van te navigeren (pas de tweede klik werkte). Het scrollen naar een kaart bij focus gebeurt nu alleen bij toetsenbordfocus (`:focus-visible`)
 - Mobiel (iOS): home-titel brak tijdens de letteranimatie af ("Ever / y"); titels nu `white-space: nowrap`
@@ -76,7 +79,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Netlify: productiebuild na release `staging → main` werd overgeslagen (`ignore` vergeleek met de site-brede `$CACHED_COMMIT_REF` = de deploy preview van dezelfde code); vergelijkt nu ook met de vorige commit
 
 ### Onderhoud
-- Sanity 3.99 → 5.31 en React 18 → 19.2 (Studio en site). Plugins: `@sanity/assist` 6.3, `sanity-plugin-link-field` 2.1, `sanity-plugin-note-field` 3.1, `@sanity/ui` 3; `sanity-plugin-seo` 1.4.6 blijft (werkt t/m Sanity 5). Root-overrides voor React 18 en undici 6 en de `react/compiler-runtime`-aliassen zijn weg; lockfile opnieuw opgebouwd
+- Sanity 3.99 → 5.31 en React 18 → 19.2 (Studio en site). Plugins: `sanity-plugin-link-field` 2.1, `sanity-plugin-note-field` 3.1, `@sanity/ui` 3; `sanity-plugin-seo` 1.4.6 blijft (werkt t/m Sanity 5). Root-overrides voor React 18 en undici 6 en de `react/compiler-runtime`-aliassen zijn weg; lockfile opnieuw opgebouwd
 - `studio/.env.example`: alleen nog `SANITY_STUDIO_PREVIEW_URL` (project-ID, dataset en host staan vast in de config)
 
 ## [2026-11-11]

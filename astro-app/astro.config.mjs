@@ -47,7 +47,6 @@ export default defineConfig({
         "sanity/structure",
         "sanity/presentation",
         "@sanity/vision",
-        "@sanity/assist",
         "@sanity/locale-nl-nl",
         "@sanity/icons",
         "@sanity/ui",

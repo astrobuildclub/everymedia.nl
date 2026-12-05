@@ -26,7 +26,7 @@ Bovenin staan drie tabbladen:
 |---|---|
 | **Structure** | Alle content in lijsten: pagina's, projecten, doelgroepen, enz. Hier werk je meestal. |
 | **Presentation** | De website met de Studio ernaast. Klik op een tekst of beeld op de site en het juiste veld opent. Ideaal om te controleren hoe iets eruitziet vóór je publiceert. |
-| **Vision** | Technisch zoekgereedschap. Niet nodig voor redactie. |
+| **Handleiding** | Deze uitleg, ook in de Studio zelf. |
 
 Links in **Structure** staat de content:
 

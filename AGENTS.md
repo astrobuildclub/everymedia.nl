@@ -28,7 +28,7 @@ Lees eerst `README.md` voor context en `CHANGELOG.md` voor recente wijzigingen.
 - i18n: één taal (NL). Geen i18n-plugin in de Studio; het verborgen `language`-veld (standaard `nl`) blijft, want de queries filteren erop. Routes onder `[locale]`. **Geen taal in de URL zolang er één taal is** (bewuste afwijking van `SANITY.md` §4): NL zonder prefix, extra talen met (`/en/...`); `/nl/...` → 301. Links via `localizePath()`/`resolveLink()`. Redirects: `docs/REDIRECTS.md`.
 
 ## Projectspecifiek
-- Sanity project ID: `mqkdg673`, dataset: `production`.
+- Sanity project ID: `mqkdg673`, dataset: `production`. **Plan: Free.** Geen functies uit Growth (AI Assist, Comments/Tasks, Scheduled drafts, private datasets) zonder akkoord van de klant over het betaalde plan.
 - Netlify SSR (`output: "server"`, `@astrojs/netlify`).
 - Studio presentation/preview: `studio/presentation/resolve.ts`.
 - Visual Editing volgens `~/Code/_standards/SANITY.md` §3; content altijd via `loadQuery()`. Nooit een URL-parameter of env-vlag die drafts aanzet.
