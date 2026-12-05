@@ -8,7 +8,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 ## [Unreleased]
 
 ### Toegevoegd
-- Pagina's: veld *Poster / still* bij een hero-video (`heroPoster`). Op de home ligt het als beeld onder de video, op andere pagina's is het de poster van de video. Zonder poster een donkerblauw vlak (`--blue-950`)
+- Pagina's: veld *Poster / still* bij een hero-video (`heroPoster`). Op de home ligt het als beeld onder de video, bij de andere hero's (pagina, doelgroep, project) is het de poster van de video; projecten gebruiken hun kaartposter. Zonder poster een donkerblauw vlak (`--blue-950`)
 - Home: de hero-video fadet in zodra het blauwe vlak wegschuift en de video speelt
 - Preloader bij de eerste load: blauw vlak (`--clr-primary`) met witte laadbalk; als de pagina klaar is (hero-video speelt of pagina geladen, max 5 s) schuift het omhoog weg en start pas dan de letteranimatie van de home-hero (`window.everymediaReady`). Zonder JavaScript geen vlak; bij *beperk beweging* een korte fade
 - Projecten: tab *Kaart* met *Excerpt* (korte tekst op projectkaarten, leeg = intro) en *Poster / still* (beeld op kaarten en poster van de video). Kaarten zonder beeld zijn lichtblauw (`--blue-100`), ook tijdens het laden van een video. Gedeelde component `ProjectCardMedia.astro`

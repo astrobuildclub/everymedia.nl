@@ -5,6 +5,7 @@ import SanityImage from "./commons/SanityImage.astro";
 import DownArrow from "./icons/downArrow";
 import SimpleVideo from "./commons/SimpleVideo.astro";
 import { stegaClean } from "@sanity/client/stega";
+import { useSanityImage } from "../lib/sanity";
 
 interface Props {
   data: HeroViewType;
@@ -12,6 +13,7 @@ interface Props {
 const {
   title,
   heroVideo,
+  heroPoster,
   subtitle,
   heroImage,
   select: Select,
@@ -20,6 +22,7 @@ const {
   documentType,
 } = Astro.props.data || {};
 const select = stegaClean(Select || "");
+const posterUrl = heroPoster?.asset ? useSanityImage(heroPoster)?.src : undefined;
 ---
 
 {
@@ -50,6 +53,7 @@ const select = stegaClean(Select || "");
                 loop={true}
                 className=""
                 videoUrl={heroVideo}
+                poster={posterUrl ? `${posterUrl}&w=1920` : undefined}
                 documentId={documentId}
                 documentType={documentType}
                 sanityFieldName="heroVideo"
