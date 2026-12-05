@@ -30,6 +30,8 @@ export interface ProjectType extends SanityDocument {
   poster?: SanityImageType | null;
   select: "heroVideo" | "heroImage";
   heroVideo: string;
+  /** Alleen in de projectquery: de kaartposter als poster van de hero-video. */
+  heroPoster?: SanityImageType | null;
   heroImage: SanityImageType;
   tag: string;
   client: string;
