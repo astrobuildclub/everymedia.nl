@@ -3,14 +3,14 @@
 Voor iedereen bij Every Media die content op de website zet. Je hebt geen technische kennis nodig.
 
 - **Website (testomgeving):** https://everymedia.netlify.app. Hier staat de nieuwe site tot hij op everymedia.nl live gaat.
-- **CMS (Sanity Studio):** https://every-media.sanity.studio. Kort: ga naar `/admin` op de website.
+- **CMS (Sanity Studio):** https://everymedia.netlify.app/admin (op de website zelf, onder `/admin`).
 - **Vragen:** All This (zie de mail met contactgegevens).
 
 ---
 
 ## 1. Inloggen
 
-1. Ga naar https://every-media.sanity.studio.
+1. Ga naar https://everymedia.netlify.app/admin.
 2. Log in met het account waarvoor je een uitnodiging van Sanity hebt gekregen (Google, GitHub of e-mail + wachtwoord).
 3. Geen uitnodiging gehad, of zie je "no access"? Vraag All This om je toe te voegen aan het project **Every Media**.
 
@@ -28,7 +28,7 @@ Bovenin staan drie tabbladen:
 | **Presentation** | De website met de Studio ernaast. Klik op een tekst of beeld op de site en het juiste veld opent. Ideaal om te controleren hoe iets eruitziet vóór je publiceert. |
 | **Vision** | Technisch zoekgereedschap. Niet nodig voor redactie. |
 
-Links in **Structure** staat de content, telkens per taal (nu alleen **NL**):
+Links in **Structure** staat de content:
 
 | Onderdeel | Wat is het | Waar op de site |
 |---|---|---|
@@ -46,20 +46,20 @@ Links in **Structure** staat de content, telkens per taal (nu alleen **NL**):
 1. Open een document (bijv. een project).
 2. Pas velden aan. Sanity slaat automatisch op als **concept (draft)**. Bezoekers zien dit nog niet.
 3. Controleer via **Presentation** hoe het eruitziet. Daar zie je je concept op de echte site.
-4. Klik rechtsonder op **Publish**. Binnen een paar seconden staat het live.
+4. Klik rechtsonder op **Publiceren**. Binnen een paar seconden staat het live.
 
 Handig om te weten:
 
 - **Terugdraaien:** via het klokje (History) rechtsboven kun je een eerdere versie terugzetten.
-- **Concept weggooien:** menu (⋯) naast Publish › *Discard changes*.
-- **Offline halen:** menu (⋯) › *Unpublish*. De pagina is dan niet meer bereikbaar, de inhoud blijft bewaard.
-- **Verwijderen** kan niet ongedaan worden gemaakt. Kies bij twijfel *Unpublish*.
+- **Concept weggooien:** menu (⋯) naast Publiceren › *Wijzigingen verwijderen*.
+- **Offline halen:** menu (⋯) › *Depubliceren*. De pagina is dan niet meer bereikbaar, de inhoud blijft bewaard.
+- **Verwijderen** kan niet ongedaan worden gemaakt. Kies bij twijfel *Depubliceren*.
 
 ---
 
 ## 4. Een nieuw project toevoegen
 
-1. **Structure › Project › NL** › rechtsboven het potlood/plus (*Create new*).
+1. **Structure › Project** › rechtsboven het plusje (nieuw document).
 2. Tab **Hero**:
    - **Page Title**: interne naam, alleen zichtbaar in de Studio.
    - **Slug**: het webadres, bijv. `anne-frank-video-dagboek`. Klik *Generate* om hem uit de titel te maken. Gebruik kleine letters en streepjes, geen spaties.
@@ -73,7 +73,7 @@ Handig om te weten:
    - **Poster / still**: liggend beeld (16:9) voor op de kaart. Bij een video staat de poster erin tot de video speelt. Geen poster en geen beeld: dan is de kaart lichtblauw. Vul de alt-tekst in.
 4. Tab **Content**: bouw de pagina op met blokken (zie §5).
 5. Tab **SEO**: titel en omschrijving voor Google en social media (zie §8).
-6. Controleer in **Presentation** › **Publish**.
+6. Controleer in **Presentation** › **Publiceren**.
 
 Een **doelgroep** (Audience) of **pagina** (Page) maak je op dezelfde manier. Bij Pages kies je ook een **Variant**: Homepage, Audience, Project of Page. Die bepaalt de opmaak van de hero.
 
@@ -180,7 +180,7 @@ De site is nu alleen **Nederlands**. Engelse pagina's (`/en/…`) bestaan nog ni
 
 ## 10. Header, footer en navigatie
 
-**Site Settings › NL**:
+**Site-instellingen**:
 
 - **Header:** menu-items en de knop rechtsboven.
 - **Footer:** links, adres, social media.
@@ -194,7 +194,7 @@ Wijzigingen hier gelden voor de hele site. Controleer na publiceren een paar pag
 
 | Probleem | Oplossing |
 |---|---|
-| Wijziging niet zichtbaar op de site | Is er op **Publish** geklikt? Ververs de pagina (Cmd/Ctrl + Shift + R). |
+| Wijziging niet zichtbaar op de site | Is er op **Publiceren** geklikt? Ververs de pagina (Cmd/Ctrl + Shift + R). |
 | Video speelt niet | Is het een directe `…/file.mp4`-link (§7)? Is het bestand H.264? Open de link los in de browser: speelt hij daar? |
 | Pagina geeft "404" | Klopt de **slug**? Is het document gepubliceerd (niet alleen concept)? |
 | Rode melding bij een veld | Lees de melding. Vaak een verplicht veld of een verkeerde videolink. |

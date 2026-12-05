@@ -39,6 +39,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Site-instellingen: velden Google Analytics, Google Tag Manager en Facebook Pixel (bevatten placeholder-ID's die zonder toestemming scripts van Google en Meta laadden)
 
 ### Gewijzigd
+- Docs: README, AGENTS.md, handleidingen (`/admin`, NL-knoppen, geen indeling per taal), `.env.example`'s en `netlify.toml` bijgewerkt voor de ingebouwde Studio en Sanity 5
 - Studio ingebouwd in de site op `/admin` (`@sanity/astro`, `studioBasePath`); `astro-app/sanity.config.ts` geeft de config uit `studio/` door. `/studio` → 301 naar `/admin`. Stega en overlays openen de Studio op dezelfde origin; de Presentation tool gebruikt `location.origin` (ook in deploy previews). `PUBLIC_SANITY_STUDIO_URL` is niet meer nodig
 - Site-instellingen: *Schema Markup* is een lokaal type met dezelfde namen (vervangt `@operationnation/sanity-plugin-schema-markup`, alleen Sanity 3). Alleen-lezen en verouderd: de site gebruikt het niet; de data blijft staan
 - Studio is één taal (NL): `@sanity/document-internationalization` en het vertalen met Assist zijn eruit. Het verborgen veld `language` blijft en krijgt standaard `nl`, zodat de site-queries ongewijzigd werken. De structuur toont per type direct de lijst. Geen datawijziging; de 10 oude `translation.metadata`-documenten blijven voorlopig staan

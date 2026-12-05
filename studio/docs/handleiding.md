@@ -1,19 +1,19 @@
 # Handleiding Every Media
 
-Hier beheer je de website van Every Media: de pagina's, doelgroepen, projecten, FAQ's en het team. De Studio is Engelstalig; knoppen en velden staan hieronder met hun Engelse naam. Eerst wat specifiek is voor deze site, daarna hoe de Studio in het algemeen werkt.
+Hier beheer je de website van Every Media: de pagina's, doelgroepen, projecten, FAQ's en het team. De knoppen van de Studio zijn Nederlands (*Publiceren*, *Depubliceren*); de onderdelen en velden hebben nog een Engelse naam en staan hieronder zo genoemd. Eerst wat specifiek is voor deze site, daarna hoe de Studio in het algemeen werkt.
 
 ## Inloggen
 
 | | Adres |
 |---|---|
-| **Studio** | `every-media.sanity.studio` (of `/admin` op de site, dat stuurt je door) |
+| **Studio** | `/admin` op de site: `everymedia.netlify.app/admin` |
 | **Website** | `everymedia.netlify.app` (straks everymedia.nl) |
 
 Log steeds in op dezelfde manier als waarmee je de uitnodiging hebt geaccepteerd. Geen toegang? Vraag je contactpersoon bij All This om je toe te voegen.
 
 ## Waar staat wat
 
-Links in de Studio staan de onderdelen, per taal gegroepeerd (nu alleen NL).
+Links in de Studio staan de onderdelen.
 
 | Onderdeel | Wat staat erin |
 |---|---|
