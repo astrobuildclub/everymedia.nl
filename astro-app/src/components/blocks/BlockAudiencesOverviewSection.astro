@@ -58,7 +58,7 @@ const headingId = `audiences-${_key || "title"}`;
 <script>
   /**
    * Bij de horizontale scroll-animatie staan kaarten buiten beeld. Krijgt een
-   * link in zo'n kaart toetsenbordfocus, dan scrollen we de pagina naar het
+   * link in zo'n kaart toetsenbordfocus (niet bij een muisklik), dan scrollen we de pagina naar het
    * punt waarop die kaart in beeld staat (WCAG 2.4.11 Focus Not Obscured).
    */
   const isAnimated = (section: HTMLElement) => {
@@ -80,6 +80,10 @@ const headingId = `audiences-${_key || "title"}`;
 
         section.addEventListener("focusin", (event) => {
           if (!isAnimated(section)) return;
+          // Alleen bij toetsenbordfocus. Een muisklik geeft ook focus: dan
+          // sprong de pagina bij mousedown en ging de klik op "Lees meer"
+          // verloren (pas de tweede klik werkte).
+          if (!(event.target as HTMLElement).matches(":focus-visible")) return;
           const item = (event.target as HTMLElement).closest<HTMLElement>(
             ".audiences-item"
           );
