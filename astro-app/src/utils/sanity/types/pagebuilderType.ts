@@ -345,6 +345,7 @@ export interface HeroViewType {
   pageTitle: string | undefined;
   subtitle: string | undefined;
   heroVideo: string | undefined;
+  heroPoster?: SanityImageType | null;
   heroImage: SanityImageType | undefined;
   select: "heroVideo" | "heroImage" | undefined;
   intro: RichTextSimpleType | undefined;

@@ -23,5 +23,6 @@ export interface PageType extends SanityDocument {
     intro: RichTextSimpleType
     select: "heroVideo" | "heroImage"
     heroVideo: string
+    heroPoster?: SanityImageType | null
     heroImage: SanityImageType
 }

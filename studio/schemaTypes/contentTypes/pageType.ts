@@ -117,6 +117,15 @@ export const pageType = defineType({
       validation: directVideoUrlValidation,
     }),
     defineField({
+      name: 'heroPoster',
+      title: 'Poster / still',
+      type: 'sanityImage',
+      group: 'hero',
+      hidden: ({parent}) => parent?.select !== 'heroVideo',
+      description:
+        'Stilstaand beeld uit de video (bij voorkeur het eerste frame), liggend en minstens 1920 px breed. Je ziet het tot de video speelt, en in plaats van de video bij "beperk beweging" of als autoplay geblokkeerd is.',
+    }),
+    defineField({
       name: 'heroImage',
       type: 'sanityImage',
       group: 'hero',

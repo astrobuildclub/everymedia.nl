@@ -231,6 +231,9 @@ ${richTextSimpleFields}
 select,
 (@.select=="heroVideo") => { 
 heroVideo,
+heroPoster{
+${imageFields}
+},
 },
 (@.select=="heroImage") => { 
 heroImage{

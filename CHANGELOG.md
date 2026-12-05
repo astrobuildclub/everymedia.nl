@@ -8,6 +8,8 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 ## [Unreleased]
 
 ### Toegevoegd
+- Pagina's: veld *Poster / still* bij een hero-video (`heroPoster`). Op de home ligt het als beeld onder de video, op andere pagina's is het de poster van de video. Zonder poster een donkerblauw vlak (`--blue-950`)
+- Home: de hero-video fadet in zodra het blauwe vlak wegschuift en de video speelt
 - Preloader bij de eerste load: blauw vlak (`--clr-primary`) met witte laadbalk; als de pagina klaar is (hero-video speelt of pagina geladen, max 5 s) schuift het omhoog weg en start pas dan de letteranimatie van de home-hero (`window.everymediaReady`). Zonder JavaScript geen vlak; bij *beperk beweging* een korte fade
 - Projecten: tab *Kaart* met *Excerpt* (korte tekst op projectkaarten, leeg = intro) en *Poster / still* (beeld op kaarten en poster van de video). Kaarten zonder beeld zijn lichtblauw (`--blue-100`), ook tijdens het laden van een video. Gedeelde component `ProjectCardMedia.astro`
 - 301-redirects: tabel `astro-app/src/lib/redirects.ts` met de URL's van de oude www.everymedia.nl, uitleg in `docs/REDIRECTS.md`, testscript `scripts/check-redirects.mjs`
@@ -44,6 +46,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Blauwe knoppen (`.black-btn`) zijn nu zwart via tokens `--btn-bg` / `--btn-bg-hover` / `--btn-text`
 
 ### Opgelost
+- Home: bij de eerste load was de hero-titel soms even heel te zien, verdween en startte dan pas de animatie. De animatie en de autoplay hingen aan `astro:page-load`, dat bij de eerste load op `window.load` wacht. Nu splitst de hero direct, wacht de preloader op het signaal `everymedia:hero-armed` (max 5 s), en start de video meteen. Het CSS-vangnet gaat van 2,5 naar 7 s
 - Doelgroepen-carousel (home): klik op *Lees meer* van een kaart die half in beeld stond liet de pagina verspringen in plaats van te navigeren (pas de tweede klik werkte). Het scrollen naar een kaart bij focus gebeurt nu alleen bij toetsenbordfocus (`:focus-visible`)
 - Mobiel (iOS): home-titel brak tijdens de letteranimatie af ("Ever / y"); titels nu `white-space: nowrap`
 - Mobiel (iOS): bij de menu-hover was de kopie onder elke link zichtbaar. Safari past `text-box-trim` niet toe, waardoor het masker hoger was dan 1,25em; de afstand (`--roll`) wordt nu bij elk openen gemeten als de hoogte van de link
