@@ -14,6 +14,10 @@ import {assist} from '@sanity/assist'
 import {presentationTool} from 'sanity/presentation'
 import {resolve} from './presentation/resolve'
 import {siteSettingsIds} from './schemaTypes/contentTypes/siteSettings'
+// Tabblad Handleiding (~/Code/_standards/SANITY.md §7): eerst de Every Media-tekst, dan de algemene uitleg.
+import {handleiding} from './handleiding/handleiding'
+import algemeen from './handleiding/algemeen.md?raw'
+import site from './docs/handleiding.md?raw'
 
 // Singletons op document-ID (~/Code/_standards/SANITY.md §0): niet te
 // verwijderen, dupliceren of opnieuw aan te maken.
@@ -45,6 +49,7 @@ export default defineConfig({
     structureTool({
       structure: deskStructure,
     }),
+    handleiding({inhoud: [site, algemeen]}),
     visionTool(),
     linkField({
       linkableSchemaTypes: linkableSchemaTypes,
