@@ -38,6 +38,8 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Site-instellingen: velden Google Analytics, Google Tag Manager en Facebook Pixel (bevatten placeholder-ID's die zonder toestemming scripts van Google en Meta laadden)
 
 ### Gewijzigd
+- Site-instellingen: *Schema Markup* is een lokaal type met dezelfde namen (vervangt `@operationnation/sanity-plugin-schema-markup`, alleen Sanity 3). Alleen-lezen en verouderd: de site gebruikt het niet; de data blijft staan
+- Studio is één taal (NL): `@sanity/document-internationalization` en het vertalen met Assist zijn eruit. Het verborgen veld `language` blijft en krijgt standaard `nl`, zodat de site-queries ongewijzigd werken. De structuur toont per type direct de lijst. Geen datawijziging; de 10 oude `translation.metadata`-documenten blijven voorlopig staan
 - Menu-hover naar codepen.io/thingbynemanja/pen/azOxPWm: één letterlaag met een kopie als `text-shadow` 1,25em eronder; letters schuiven 1,25em omhoog in 0,735 s, 6,7 ms stagger, ease `0.65, 0.05, 0, 1` (GSAP CustomEase). De tweede letterlaag (`.label-clone`) is weg
 - Projectkaarten: bij hover en toetsenbordfocus wordt alle tekst blauw, zonder onderstreping van de titel; kleine zoom (3%) op het beeld, ook bij focus (token `--clr-hover`, standaard `--clr-primary`); op de donkere carousels `--blue-400` voor voldoende contrast
 - Blok *Cards* (o.a. de vijf fasen op Rijksoverheid en Audience) als losse kaarten volgens Figma: lichtblauw vlak, blauwe tekst, titel in kapitalen, 6px ertussen; geen kaders en geen vaste hoogte meer. Kolommen volgen het Studio-veld (desktop), 2 op tablet, 1 op mobiel

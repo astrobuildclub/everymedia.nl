@@ -239,7 +239,9 @@ export const siteSettingsType = defineType({
       type: 'schemaMarkup',
       title: 'Schema Markup',
       group: 'seo',
-      description: 'Add your schema markup here.',
+      // De site gebruikt dit veld niet. Bewaard zodat de data blijft staan.
+      readOnly: true,
+      deprecated: {reason: 'Wordt niet op de site gebruikt. Structured data komt uit de code.'},
     }),
 
     // Social Group

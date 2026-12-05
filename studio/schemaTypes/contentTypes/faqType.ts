@@ -1,7 +1,7 @@
 import { defineType, defineField } from 'sanity'
 import { CaseIcon } from '@sanity/icons'
 import { richTextSimple } from '../options/richTextOptions'
-import { supportedLanguages } from '../utils/supportedLanguage'
+import {defaultLanguage, supportedLanguages} from '../utils/supportedLanguage'
 
 
 export const faqType = defineType({
@@ -13,6 +13,8 @@ export const faqType = defineType({
     defineField({
       name: 'language',
       type: 'string',
+      // Eén taal (NL): de site filtert op language, dus nieuwe documenten krijgen 'nl'.
+      initialValue: defaultLanguage.id,
       readOnly: true,
       hidden: true,
     }),

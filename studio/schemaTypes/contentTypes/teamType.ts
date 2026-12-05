@@ -1,7 +1,7 @@
 import { defineType, defineField } from 'sanity'
 import { UserIcon } from '@sanity/icons'
 import { isUniqueWithinLocale } from '../utils/IsUniqueWithinLocale'
-import { supportedLanguages } from '../utils/supportedLanguage'
+import {defaultLanguage, supportedLanguages} from '../utils/supportedLanguage'
 import { richTextSimple } from '../options/richTextOptions'
 
 export const teamType = defineType({
@@ -13,6 +13,8 @@ export const teamType = defineType({
     defineField({
       name: 'language',
       type: 'string',
+      // Eén taal (NL): de site filtert op language, dus nieuwe documenten krijgen 'nl'.
+      initialValue: defaultLanguage.id,
       readOnly: true,
       hidden: true,
     }),

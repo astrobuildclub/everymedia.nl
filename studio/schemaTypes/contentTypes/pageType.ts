@@ -3,7 +3,7 @@ import {directVideoUrlDescription, directVideoUrlValidation} from '../options/vi
 import {richTextSimple} from '../options/richTextOptions'
 import {DocumentIcon} from '@sanity/icons'
 import {isUniqueWithinLocale} from '../utils/IsUniqueWithinLocale'
-import {supportedLanguages} from '../utils/supportedLanguage'
+import {defaultLanguage, supportedLanguages} from '../utils/supportedLanguage'
 
 // Niet 'projects' en 'audience': dat zijn de overzichtspagina's (/projects);
 // projecten en doelgroepen zelf staan een niveau dieper (/projects/<slug>).
@@ -32,6 +32,8 @@ export const pageType = defineType({
     defineField({
       name: 'language',
       type: 'string',
+      // Eén taal (NL): de site filtert op language, dus nieuwe documenten krijgen 'nl'.
+      initialValue: defaultLanguage.id,
       readOnly: true,
       hidden: true,
       group: 'hero',
