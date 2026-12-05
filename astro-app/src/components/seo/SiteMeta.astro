@@ -1,4 +1,5 @@
 ---
+import { siteOrigin } from "../../lib/helperFunctions";
 import type { DefaultSeoPropsType } from "../../utils";
 import type { SeoType } from "../../utils/sanity/types/seoType";
 
@@ -12,83 +13,91 @@ const { currentPath, seo, defaultSeoProps } = Astro.props || {};
 
 const {
   additionalMetaTags = [],
+  hreflang = [],
   metaDescription,
   metaTitle,
   nofollowAttributes,
   openGraph,
+  robotsMeta = [],
   seoKeywords,
   twitter,
 } = seo || {};
 const { defaultSeo, website } = defaultSeoProps || {};
 const { metaTags = [] } = website || {};
 
-const resolveUrl = (slug: string) => {
-  if (import.meta.env.VITE_SITE_URL) {
-    return (
-      (import.meta.env.VITE_SITE_URL ?? "") +
-      (slug?.startsWith("/") ? slug : `/${slug}`)
-    );
-  } else {
-    const defaultUrl = typeof window !== "undefined" ? Astro.url.href : "";
-    return defaultUrl;
-  }
-};
+// Absolute URL: VITE_SITE_URL, anders het domein van het verzoek (zie siteOrigin).
+const path = currentPath?.startsWith("/") ? currentPath : `/${currentPath || ""}`;
+const canonicalUrl = `${siteOrigin(Astro.url)}${path}`;
 
-const canonicalUrl = resolveUrl(currentPath);
+// "Noindex"-vinkje uit de plugin plus de losse robots-opties, zonder dubbelen.
+const robots = [
+  ...new Set([
+    ...(nofollowAttributes ? ["noindex", "nofollow"] : []),
+    ...(robotsMeta || []),
+  ]),
+];
+const noindex = robots.includes("noindex");
+
 const title = metaTitle || defaultSeo?.defaultPageTitle || "";
 const description = metaDescription || defaultSeo?.defaultPageDescription || "";
-const openGraphTitle = openGraph?.title || defaultSeo?.defaultPageTitle || "";
-const openGraphDescription =
-  openGraph?.description || defaultSeo?.defaultPageDescription || "";
-const openGraphImage =
+const shareImage =
   openGraph?.image?.asset?.url || defaultSeo?.shareImage?.asset?.url || "";
-const twitterTitle = metaTitle || defaultSeo?.defaultPageTitle || "";
-const twitterDescription =
-  metaDescription || defaultSeo?.defaultPageDescription || "";
-const twitterImage =
-  openGraph?.image?.asset?.url || defaultSeo?.shareImage?.asset?.url || "";
+const openGraphTitle = openGraph?.title || title;
+const openGraphDescription = openGraph?.description || description;
+const siteName = openGraph?.siteName || website?.title || "";
+// X verwacht een geldig kaarttype en @gebruikersnamen; al het andere laten we weg.
+const cardTypes = ["summary", "summary_large_image", "app", "player"];
+const twitterCard = cardTypes.includes(twitter?.cardType || "")
+  ? twitter?.cardType
+  : "summary_large_image";
+const asHandle = (value?: string) => (value?.trim().startsWith("@") ? value.trim() : "");
+const twitterSite = asHandle(twitter?.site) || asHandle(twitter?.handle);
+const twitterCreator = asHandle(twitter?.creator);
+const alternates = (hreflang || []).filter((entry) => entry?.locale && entry?.url);
 ---
 
-<title>{title}</title>
-<meta name="description" content={description} />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title}</title>
+{description && <meta name="description" content={description} />}
 
-<!-- Canonical URL -->
-<link rel="canonical" href={canonicalUrl} />
+<!-- Robots -->
+{robots.length > 0 && <meta name="robots" content={robots.join(", ")} />}
 
-<!-- Open Graph Meta Tags -->
-<meta property="og:title" content={openGraphTitle} />
-<meta property="og:description" content={openGraphDescription} />
-<meta property="og:image" content={openGraphImage} />
-<meta property="og:site_name" content={openGraph?.siteName || ""} />
+<!-- Canonical (niet bij noindex: die twee spreken elkaar tegen) -->
+{!noindex && <link rel="canonical" href={canonicalUrl} />}
+
+<!-- Taalversies (hreflang uit de SEO-velden) -->
+{
+  alternates.map((entry) => (
+    <link rel="alternate" hreflang={entry.locale} href={entry.url} />
+  ))
+}
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
 <meta property="og:url" content={canonicalUrl} />
+{openGraphTitle && <meta property="og:title" content={openGraphTitle} />}
+{
+  openGraphDescription && (
+    <meta property="og:description" content={openGraphDescription} />
+  )
+}
+{shareImage && <meta property="og:image" content={shareImage} />}
+{siteName && <meta property="og:site_name" content={siteName} />}
 
-<!-- Twitter Meta Tags -->
-<meta
-  name="twitter:card"
-  content={twitter?.cardType || "summary_large_image"}
-/>
-<meta name="twitter:creator" content={twitter?.creator || ""} />
-<meta name="twitter:site" content={twitter?.site || ""} />
-<meta name="twitter:title" content={twitterTitle} />
-<meta name="twitter:description" content={twitterDescription} />
-<meta name="twitter:image" content={twitterImage} />
+<!-- Twitter / X -->
+<meta name="twitter:card" content={twitterCard} />
+{twitterSite && <meta name="twitter:site" content={twitterSite} />}
+{twitterCreator && <meta name="twitter:creator" content={twitterCreator} />}
+{title && <meta name="twitter:title" content={title} />}
+{description && <meta name="twitter:description" content={description} />}
+{shareImage && <meta name="twitter:image" content={shareImage} />}
 
 <!-- Keywords -->
 {
   seoKeywords && seoKeywords?.length > 0 && (
     <meta name="keywords" content={seoKeywords?.join(", ")} />
-  )
-}
-
-<!-- Nofollow Attributes -->
-{
-  nofollowAttributes && (
-    <meta
-      name="robots"
-      content={nofollowAttributes ? "noindex, nofollow" : "index, follow"}
-    />
   )
 }
 

@@ -1,7 +1,8 @@
 import groq from "groq";
 
 const normalPage = /* groq */ `*[_type in ["page","audience","project"] && defined(slug.current) 
-&& !(_id in path("drafts.**")) && ! (slug.current in ["/","404"])]{
+&& !(_id in path("drafts.**")) && ! (slug.current in ["/","404"])
+&& seo.nofollowAttributes != true && !("noindex" in coalesce(seo.robotsMeta, []))]{
 
 (_type == "page") => {
 _updatedAt,

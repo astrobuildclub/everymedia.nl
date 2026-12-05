@@ -44,6 +44,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Blauwe knoppen (`.black-btn`) zijn nu zwart via tokens `--btn-bg` / `--btn-bg-hover` / `--btn-text`
 
 ### Opgelost
+- SEO-meta (`SiteMeta.astro`): canonical en `og:url` zijn altijd absoluut (via `siteOrigin`, ook zonder `VITE_SITE_URL`); lege tags (`og:image`, `og:site_name`, `twitter:*`, description) worden niet meer leeg uitgestuurd; `og:site_name` valt terug op de sitenaam; `charset` staat bovenaan; `og:type` toegevoegd. Robots-opties en hreflang uit `sanity-plugin-seo` worden nu gebruikt, canonical vervalt bij noindex. Ongeldige X-waarden (kaarttype, site/creator zonder `@`) worden genegeerd. Noindex-pagina's staan niet meer in de sitemap
 - Doelgroepen-carousel (home): klik op *Lees meer* van een kaart die half in beeld stond liet de pagina verspringen in plaats van te navigeren (pas de tweede klik werkte). Het scrollen naar een kaart bij focus gebeurt nu alleen bij toetsenbordfocus (`:focus-visible`)
 - Mobiel (iOS): home-titel brak tijdens de letteranimatie af ("Ever / y"); titels nu `white-space: nowrap`
 - Mobiel (iOS): bij de menu-hover was de kopie onder elke link zichtbaar. Safari past `text-box-trim` niet toe, waardoor het masker hoger was dan 1,25em; de afstand (`--roll`) wordt nu bij elk openen gemeten als de hoogte van de link
