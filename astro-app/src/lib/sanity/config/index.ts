@@ -10,4 +10,6 @@ export const readToken = import.meta.env.SANITY_API_READ_TOKEN || "";
 
 export const VITE_SITE_URL = import.meta.env.VITE_SITE_URL || "";
 
-export const sanityStudioUrl = import.meta.env.PUBLIC_SANITY_STUDIO_URL || "https://every-media.sanity.studio";
+// De Studio is ingebouwd in de site (@sanity/astro, studioBasePath). Vast pad,
+// geen env: stega en overlays openen altijd de Studio op dezelfde origin.
+export const sanityStudioUrl = "/admin";

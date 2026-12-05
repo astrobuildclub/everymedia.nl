@@ -25,11 +25,3 @@ export const linkableSchemaTypes = [
     "audience",
     "project"
 ]
-export const translateLanguagesSchema = [
-    "page",
-    "audience",
-    "faq",
-    "project",
-    "projectCategory",
-    "team",
-]

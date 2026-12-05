@@ -1,10 +1,8 @@
-import { StructureBuilder, StructureResolverContext } from 'sanity/structure'
+import { StructureBuilder } from 'sanity/structure'
 import { CaseIcon, CogIcon, DocumentIcon, TagIcon, UserIcon, UsersIcon } from '@sanity/icons'
 import { supportedLanguages } from '../schemaTypes/utils/supportedLanguage';
 import { siteSettingsId } from '../schemaTypes/contentTypes/siteSettings';
 
-
-const docTypes = ['translation.metadata']
 
 // Site-instellingen: één document per taal met een vaste ID (singleton). Met
 // één taal direct het document, met meer talen een lijstje per taal.
@@ -35,150 +33,30 @@ const siteSettingsItem = (S: StructureBuilder) => {
   )
 }
 
-export const deskStructure = (S: StructureBuilder, context: StructureResolverContext) => {
+// Eén taal (NL): per type direct de lijst, zonder tussenlaag per taal.
+// De vertaalmetadata (translation.metadata) uit de oude meertaligheid staat
+// nog in de dataset, maar hoort niet meer in de structuur.
+const typeList = (S: StructureBuilder, type: string, title: string, icon: typeof DocumentIcon) =>
+  S.listItem()
+    .id(type)
+    .title(title)
+    .icon(icon)
+    .schemaType(type)
+    .child(S.documentTypeList(type).title(title))
+
+export const deskStructure = (S: StructureBuilder) => {
   return S.list()
     .title('Content')
     .items([
-      S.listItem()
-        .title("Pages")
-        .icon(DocumentIcon)
-        .child(
-          S.list()
-            .title('Pages')
-            .items([
-              ...supportedLanguages.map((language) =>
-                S.listItem()
-                  .title(`${language.title.toLocaleUpperCase()}`)
-                  .icon(DocumentIcon)
-                  .schemaType("page")
-                  .child(
-                    S.documentList()
-                      .schemaType("page")
-                      .title(`Page (${language.title})`)
-                      .filter('_type == "page" && language == $language')
-                      .params({ language: language.id })
-                  )
-              ),
-            ])
-        ),
+      typeList(S, 'page', 'Pages', DocumentIcon),
       S.divider(),
-      S.listItem()
-        .title("Audience")
-        .icon(UsersIcon)
-        .child(
-          S.list()
-            .title('Audience')
-            .items([
-              ...supportedLanguages.map((language) =>
-                S.listItem()
-                  .title(`${language.title.toLocaleUpperCase()}`)
-                  .icon(UsersIcon)
-                  .schemaType("audience")
-                  .child(
-                    S.documentList()
-                      .schemaType("audience")
-                      .title(`Audience (${language.title})`)
-                      .filter('_type == "audience" && language == $language')
-                      .params({language: language.id}),
-                  ),
-              ),
-            ]),
-        ),
-      S.listItem()
-        .title("Project")
-        .icon(CaseIcon)
-        .child(
-          S.list()
-            .title('Project')
-            .items([
-              ...supportedLanguages.map((language) =>
-                S.listItem()
-                  .title(`${language.title.toLocaleUpperCase()}`)
-                  .icon(CaseIcon)
-                  .schemaType("project")
-                  .child(
-                    S.documentList()
-                      .schemaType("project")
-                      .title(`Project (${language.title})`)
-                      .filter('_type == "project" && language == $language')
-                      .params({language: language.id}),
-                  ),
-              ),
-            ]),
-        ),
-      S.listItem()
-        .title("Project types")
-        .icon(TagIcon)
-        .child(
-          S.list()
-            .title('Project types')
-            .items([
-              ...supportedLanguages.map((language) =>
-                S.listItem()
-                  .title(`${language.title.toLocaleUpperCase()}`)
-                  .icon(TagIcon)
-                  .schemaType("projectCategory")
-                  .child(
-                    S.documentList()
-                      .schemaType("projectCategory")
-                      .title(`Project types (${language.title})`)
-                      .filter('_type == "projectCategory" && language == $language')
-                      .params({language: language.id}),
-                  ),
-              ),
-            ]),
-        ),
+      typeList(S, 'audience', 'Audience', UsersIcon),
+      typeList(S, 'project', 'Project', CaseIcon),
+      typeList(S, 'projectCategory', 'Project types', TagIcon),
       S.divider(),
-      S.listItem()
-        .title('Frequently Asked Question')
-        .icon(CaseIcon)
-        .child(
-          S.list()
-            .title('Frequently Asked Question')
-            .items([
-              ...supportedLanguages.map((language) =>
-                S.listItem()
-                  .title(`${language.title.toLocaleUpperCase()}`)
-                  .icon(CaseIcon)
-                  .schemaType('faq')
-                  .child(
-                    S.documentList()
-                      .schemaType('faq')
-                      .title(`Frequently Asked Question (${language.title})`)
-                      .filter('_type == "faq" && language == $language')
-                      .params({language: language.id}),
-                  ),
-              ),
-            ]),
-        ),
-      S.listItem()
-        .title("Team")
-        .icon(UserIcon)
-        .child(
-          S.list()
-            .title('Team')
-            .items([
-              ...supportedLanguages.map((language) =>
-                S.listItem()
-                  .title(`${language.title.toLocaleUpperCase()}`)
-                  .icon(UserIcon)
-                  .schemaType("team")
-                  .child(
-                    S.documentList()
-                      .schemaType("team")
-                      .title(`Team (${language.title})`)
-                      .filter('_type == "team" && language == $language')
-                      .params({ language: language.id })
-                  )
-              ),
-            ])
-        ),
+      typeList(S, 'faq', 'Frequently Asked Question', CaseIcon),
+      typeList(S, 'team', 'Team', UserIcon),
       S.divider(),
       siteSettingsItem(S),
-      S.divider(),
-      ...S.documentTypeListItems().filter((item) => {
-        return docTypes.includes(item.getId() ?? '')
-      }
-      ),
-    ]);
+    ])
 }

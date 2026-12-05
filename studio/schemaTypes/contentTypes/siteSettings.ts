@@ -239,7 +239,9 @@ export const siteSettingsType = defineType({
       type: 'schemaMarkup',
       title: 'Schema Markup',
       group: 'seo',
-      description: 'Add your schema markup here.',
+      // De site gebruikt dit veld niet. Bewaard zodat de data blijft staan.
+      readOnly: true,
+      deprecated: {reason: 'Wordt niet op de site gebruikt. Structured data komt uit de code.'},
     }),
 
     // Social Group
@@ -304,16 +306,7 @@ export const siteSettingsType = defineType({
     }),
   ],
   preview: {
-    select: {
-      title: "pageTitle",
-      language: "language"
-    },
-    prepare({ title, language }) {
-      const baseLanguage = supportedLanguages?.find((lan) => lan?.id === language)?.title || "Unknown"
-      return {
-        title: title || "Site Settings",
-        subtitle: `${baseLanguage} Language`,
-      };
-    },
+    select: {title: 'pageTitle'},
+    prepare: ({title}) => ({title: title || 'Site Settings'}),
   },
 })

@@ -7,7 +7,7 @@
 //   import algemeen from './src/lib/sanity/handleiding/algemeen.md?raw';
 //   import site from './docs/handleiding.md?raw';
 //   plugins: [..., handleiding({ inhoud: [site, algemeen] })]
-import { Card } from '@sanity/ui';
+import { Card, type Theme } from '@sanity/ui';
 import { Marked } from 'marked';
 import { useEffect, useMemo, type MouseEvent } from 'react';
 import { definePlugin } from 'sanity';
@@ -127,7 +127,7 @@ function Handleiding({ inhoud, titel }: { inhoud: string; titel: string }) {
   );
 }
 
-// Kleuren uit het Studio-thema (licht en donker), lettertype van de Studio.
+// Kleuren en lettertypes uit het Studio-thema (licht en donker).
 const Opmaak = styled.div`
   --tekst: var(--card-fg-color);
   --stil: var(--card-muted-fg-color);
@@ -141,6 +141,9 @@ const Opmaak = styled.div`
   gap: 3rem;
   padding: clamp(1.25rem, 4vw, 3rem);
   color: var(--tekst);
+  /* Expliciet het Studio-lettertype: ingebouwd op /admin erft de pagina het
+     niet (anders valt de tekst terug op de standaardletter van de browser). */
+  font-family: ${({theme}) => (theme as Theme).sanity.fonts.text.family};
   font-size: 0.9375rem;
   line-height: 1.6;
 
@@ -254,6 +257,7 @@ const Opmaak = styled.div`
   }
 
   code {
+    font-family: ${({theme}) => (theme as Theme).sanity.fonts.code.family};
     padding: 0.1em 0.35em;
     border-radius: 4px;
     background: var(--vlak);

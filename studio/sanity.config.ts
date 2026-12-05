@@ -1,16 +1,13 @@
 import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
-import {documentInternationalization} from '@sanity/document-internationalization'
 import {visionTool} from '@sanity/vision'
 import {schemaTypes} from './schemaTypes'
 import {linkField} from 'sanity-plugin-link-field'
-import {schemaMarkup} from '@operationnation/sanity-plugin-schema-markup'
 import {seoMetaFields} from 'sanity-plugin-seo'
 import {noteField} from 'sanity-plugin-note-field'
-import {linkableSchemaTypes, translateLanguagesSchema} from './schemaTypes/contentTypes'
+import {linkableSchemaTypes} from './schemaTypes/contentTypes'
 import {deskStructure} from './deskStructure/deskStructure'
-import {supportedLanguages} from './schemaTypes/utils/supportedLanguage'
-import {assist} from '@sanity/assist'
+import {nlNLLocale} from '@sanity/locale-nl-nl'
 import {presentationTool} from 'sanity/presentation'
 import {resolve} from './presentation/resolve'
 import {siteSettingsIds} from './schemaTypes/contentTypes/siteSettings'
@@ -24,13 +21,12 @@ import site from './docs/handleiding.md?raw'
 const singletonIds = new Set(siteSettingsIds)
 const singletonActions = new Set(['publish', 'discardChanges', 'restore'])
 
-// De Studio draait los van de site (every-media.sanity.studio), dus de site-URL
-// komt uit de env, met de Netlify-URL als standaard voor `sanity deploy`.
+// Ingebouwd op /admin is de site dezelfde origin (ook in deploy previews).
+// Los gestart met `sanity dev` (poort 3333) valt hij terug op de dev-server.
 const previewOrigin =
-  process.env.SANITY_STUDIO_PREVIEW_URL ||
-  (process.env.NODE_ENV === 'production'
-    ? 'https://everymedia.netlify.app'
-    : 'http://localhost:4321')
+  typeof location !== 'undefined' && location.pathname.startsWith('/admin')
+    ? location.origin
+    : 'http://localhost:4321'
 
 export default defineConfig({
   name: 'default',
@@ -40,12 +36,8 @@ export default defineConfig({
   dataset: 'production',
 
   plugins: [
-    documentInternationalization({
-      supportedLanguages: supportedLanguages,
-      schemaTypes: translateLanguagesSchema,
-      weakReferences: false,
-      languageField: 'language',
-    }),
+    // Studio-interface in het Nederlands.
+    nlNLLocale(),
     structureTool({
       structure: deskStructure,
     }),
@@ -66,26 +58,15 @@ export default defineConfig({
         },
       },
     }),
-    schemaMarkup(),
-    seoMetaFields(),
+    // Alleen de SEO-velden; geen tabbladen SEO Health/Optimizer/Workflow.
+    seoMetaFields({dashboard: false}),
     noteField(),
-    assist({
-      translate: {
-        document: {
-          documentTypes: translateLanguagesSchema,
-          languageField: 'language',
-        },
-      },
-    }),
   ],
 
   schema: {
     types: schemaTypes,
     templates: (prev) => [
-      ...prev.filter(
-        (template) =>
-          !translateLanguagesSchema.includes(template.id) && template.schemaType !== 'siteSettings',
-      ),
+      ...prev.filter((template) => template.schemaType !== 'siteSettings'),
       // Alleen voor de singleton in de structuur: zet de taal van het document.
       {
         id: 'siteSettings-language',
@@ -96,6 +77,12 @@ export default defineConfig({
       },
     ],
   },
+
+  // Vision (GROQ-zoekgereedschap) alleen voor beheerders; de redactie ziet hem niet.
+  tools: (prev, {currentUser}) =>
+    currentUser?.roles.some((role) => role.name === 'administrator')
+      ? prev
+      : prev.filter((tool) => tool.name !== 'vision'),
 
   document: {
     actions: (prev, {schemaType, documentId}) =>
