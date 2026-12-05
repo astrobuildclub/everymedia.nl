@@ -3,7 +3,7 @@ import {directVideoUrlDescription, directVideoUrlValidation} from '../options/vi
 import {richTextSimple} from '../options/richTextOptions'
 import {DocumentIcon} from '@sanity/icons'
 import {isUniqueWithinLocale} from '../utils/IsUniqueWithinLocale'
-import {defaultLanguage, supportedLanguages} from '../utils/supportedLanguage'
+import {defaultLanguage} from '../utils/supportedLanguage'
 
 // Niet 'projects' en 'audience': dat zijn de overzichtspagina's (/projects);
 // projecten en doelgroepen zelf staan een niveau dieper (/projects/<slug>).
@@ -194,17 +194,7 @@ export const pageType = defineType({
     }),
   ],
   preview: {
-    select: {
-      title: 'pageTitle',
-      language: 'language',
-    },
-    prepare({title, language}) {
-      const baseLanguage =
-        supportedLanguages?.find((lan) => lan?.id === language)?.title || 'Unknown'
-      return {
-        title: title || 'Page',
-        subtitle: `${baseLanguage} Language`,
-      }
-    },
+    select: {title: 'pageTitle'},
+    prepare: ({title}) => ({title: title || 'Page'}),
   },
 })

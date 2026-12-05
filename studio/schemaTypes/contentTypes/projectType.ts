@@ -3,7 +3,7 @@ import {directVideoUrlDescription, directVideoUrlValidation} from '../options/vi
 import {CaseIcon} from '@sanity/icons'
 import {richTextSimple} from '../options/richTextOptions'
 import {isUniqueWithinLocale} from '../utils/IsUniqueWithinLocale'
-import {defaultLanguage, supportedLanguages} from '../utils/supportedLanguage'
+import {defaultLanguage} from '../utils/supportedLanguage'
 
 export const projectType = defineType({
   name: 'project',
@@ -194,17 +194,7 @@ export const projectType = defineType({
     }),
   ],
   preview: {
-    select: {
-      title: 'pageTitle',
-      language: 'language',
-    },
-    prepare({title, language}) {
-      const baseLanguage =
-        supportedLanguages?.find((lan) => lan?.id === language)?.title || 'Unknown'
-      return {
-        title: title || 'Project',
-        subtitle: `${baseLanguage} Language`,
-      }
-    },
+    select: {title: 'pageTitle'},
+    prepare: ({title}) => ({title: title || 'Project'}),
   },
 })

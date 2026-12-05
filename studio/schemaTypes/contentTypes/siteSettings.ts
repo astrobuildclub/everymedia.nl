@@ -306,16 +306,7 @@ export const siteSettingsType = defineType({
     }),
   ],
   preview: {
-    select: {
-      title: "pageTitle",
-      language: "language"
-    },
-    prepare({ title, language }) {
-      const baseLanguage = supportedLanguages?.find((lan) => lan?.id === language)?.title || "Unknown"
-      return {
-        title: title || "Site Settings",
-        subtitle: `${baseLanguage} Language`,
-      };
-    },
+    select: {title: 'pageTitle'},
+    prepare: ({title}) => ({title: title || 'Site Settings'}),
   },
 })

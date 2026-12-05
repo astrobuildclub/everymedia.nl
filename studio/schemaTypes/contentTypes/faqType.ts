@@ -1,7 +1,7 @@
 import { defineType, defineField } from 'sanity'
 import { CaseIcon } from '@sanity/icons'
 import { richTextSimple } from '../options/richTextOptions'
-import {defaultLanguage, supportedLanguages} from '../utils/supportedLanguage'
+import {defaultLanguage} from '../utils/supportedLanguage'
 
 
 export const faqType = defineType({
@@ -28,16 +28,7 @@ export const faqType = defineType({
     }),
   ],
   preview: {
-    select: {
-      title: "question",
-      language: "language"
-    },
-    prepare({ title, language }) {
-      const baseLanguage = supportedLanguages?.find((lan) => lan?.id === language)?.title || "Unknown"
-      return {
-        title: title || "FAQ",
-        subtitle: `${baseLanguage} Language`,
-      };
-    },
+    select: {title: 'question'},
+    prepare: ({title}) => ({title: title || 'FAQ'}),
   },
 })

@@ -1,7 +1,7 @@
 import { defineType, defineField } from 'sanity'
 import { UserIcon } from '@sanity/icons'
 import { isUniqueWithinLocale } from '../utils/IsUniqueWithinLocale'
-import {defaultLanguage, supportedLanguages} from '../utils/supportedLanguage'
+import {defaultLanguage} from '../utils/supportedLanguage'
 import { richTextSimple } from '../options/richTextOptions'
 
 export const teamType = defineType({
@@ -68,16 +68,7 @@ export const teamType = defineType({
     }),
   ],
   preview: {
-    select: {
-      title: "pageTitle",
-      language: "language"
-    },
-    prepare({ title, language }) {
-      const baseLanguage = supportedLanguages?.find((lan) => lan?.id === language)?.title || "Unknown"
-      return {
-        title: title || "Team",
-        subtitle: `${baseLanguage} Language`,
-      };
-    },
+    select: {title: 'pageTitle'},
+    prepare: ({title}) => ({title: title || 'Team'}),
   },
 })
