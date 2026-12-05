@@ -94,7 +94,10 @@ const decorative = autoplay && !controls;
       });
   };
 
-  // astro:page-load: ook na navigatie met <ClientRouter />.
+  // Direct starten: astro:page-load komt bij de eerste load pas na
+  // window.load (alle afbeeldingen), en de hero-video moet er eerder zijn.
+  // astro:page-load blijft nodig voor navigatie met <ClientRouter />.
+  syncAutoplay();
   document.addEventListener("astro:page-load", syncAutoplay);
   motionQuery.addEventListener("change", syncAutoplay);
 </script>

@@ -3,6 +3,7 @@ import { stegaClean } from "@sanity/client/stega";
 import type { HeroViewType } from "../utils";
 import SanityImage from "./commons/SanityImage.astro";
 import SimpleVideo from "./commons/SimpleVideo.astro";
+import { useSanityImage } from "../lib/sanity";
 
 interface Props {
   data: HeroViewType;
@@ -10,6 +11,7 @@ interface Props {
 const {
   title,
   heroVideo,
+  heroPoster,
   subtitle,
   heroImage,
   select: Select,
@@ -17,6 +19,10 @@ const {
   documentType,
 } = Astro.props.data || {};
 const select = stegaClean(Select || "");
+const posterUrl = heroPoster?.asset ? useSanityImage(heroPoster)?.src : undefined;
+const posterSrcset = posterUrl
+  ? [800, 1280, 1920, 2560].map((w) => `${posterUrl}&w=${w} ${w}w`).join(", ")
+  : undefined;
 ---
 
 {
@@ -36,12 +42,24 @@ const select = stegaClean(Select || "");
           )}
         </div>
         {select === "heroVideo" && heroVideo && (
-          <div class="video__wrapper ">
+          <div class="video__wrapper" data-hero-media>
+            {posterUrl && (
+              <img
+                class="hero-poster"
+                src={`${posterUrl}&w=1920`}
+                srcset={posterSrcset}
+                sizes="100vw"
+                alt=""
+                fetchpriority="high"
+                decoding="async"
+              />
+            )}
             <SimpleVideo
               autoplay={true}
               loop={true}
-              className=""
+              className="hero-video"
               videoUrl={heroVideo}
+              poster={posterUrl ? `${posterUrl}&w=1920` : undefined}
               documentId={documentId}
               documentType={documentType}
               sanityFieldName="heroVideo"
@@ -74,16 +92,60 @@ const select = stegaClean(Select || "");
    * gewone tekst terug, zodat er niets gesplitst blijft staan.
    *
    * De titel is tot dan verborgen (CSS), zodat je hem niet eerst heel ziet.
-   * Bij de eerste load start de animatie pas als de preloader wegschuift.
-   * Vangnet: zonder JS verschijnt hij na 2,5 s alsnog (CSS-animatie).
-   * Bij "beperk beweging" geen verbergen en geen animatie.
+   *
+   * Volgorde bij de eerste load:
+   * 1. Dit script draait direct (niet pas op astro:page-load, dat bij de
+   *    eerste load op window.load wacht). Het splitst de titels en zet de
+   *    letters onder hun masker; daarna meldt het "everymedia:hero-armed".
+   * 2. De preloader (PageProgress) wacht op dat signaal én op de video,
+   *    en schuift dan weg (max. 5 s).
+   * 3. Halverwege het wegschuiven lost window.everymediaReady op: de
+   *    letters komen omhoog en de video fadet in.
+   *
+   * Vangnet zonder (werkend) JS: titel en video verschijnen na 7 s alsnog
+   * (CSS-animatie), ruim na de 5 s van de preloader. Bij "beperk beweging"
+   * geen verbergen, geen animatie en geen fade.
    */
   import { gsap } from "gsap";
   import { SplitText } from "gsap/SplitText";
 
   gsap.registerPlugin(SplitText);
 
+  type EverymediaWindow = Window & {
+    everymediaReady?: Promise<void>;
+    everymediaHeroArmed?: boolean;
+  };
+  const win = window as EverymediaWindow;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Meldt de preloader dat de titel klaarstaat (alleen relevant bij de eerste load).
+  const arm = () => {
+    win.everymediaHeroArmed = true;
+    document.dispatchEvent(new Event("everymedia:hero-armed"));
+  };
+
+  /*
+   * Video infaden: de video staat op opacity 0 (CSS) boven de poster of een
+   * donkerblauw vlak. Pas als de preloader wegschuift én de video speelt,
+   * zet data-video-shown hem met een CSS-transitie op 1. Speelt hij niet
+   * (autoplay geblokkeerd, bijv. energiebesparing), dan na 2,5 s alsnog het
+   * eerste frame tonen zodra dat er is.
+   */
+  const revealVideo = async () => {
+    const media = document.querySelector<HTMLElement>(".hero-section [data-hero-media]");
+    const video = media?.querySelector("video");
+    if (!media || !video || media.dataset.videoArmed === "true") return;
+    media.dataset.videoArmed = "true";
+
+    await win.everymediaReady;
+    const show = () => media.setAttribute("data-video-shown", "");
+    if (reducedMotion.matches || (!video.paused && video.readyState >= 3)) return show();
+    video.addEventListener("playing", show, { once: true });
+    setTimeout(() => {
+      if (video.readyState >= 2) show();
+      else video.addEventListener("loadeddata", show, { once: true });
+    }, 2500);
+  };
 
   const show = (titles: HTMLElement[]) =>
     titles.forEach((title) => {
@@ -105,6 +167,7 @@ const select = stegaClean(Select || "");
    *   dubbele tekst zolang de witte letters nog onderweg zijn.
    */
   const init = async () => {
+    revealVideo();
     const titles = [
       ...document.querySelectorAll<HTMLElement>(".hero-section [data-hero-reveal]"),
     ].filter((title) => title.dataset.heroReady !== "true");
@@ -114,11 +177,20 @@ const select = stegaClean(Select || "");
 
     if (reducedMotion.matches) {
       show([...titles, ...echoes]);
+      arm();
       return;
     }
 
     // Letters pas meten als het lettertype er is (anders verspringen ze).
     await document.fonts.ready;
+
+    // Te laat (vangnet al afgegaan): de titel staat er al, niet opnieuw
+    // verbergen en animeren.
+    if (getComputedStyle(titles[0]).visibility === "visible") {
+      show([...titles, ...echoes]);
+      arm();
+      return;
+    }
 
     const split = (el: HTMLElement) =>
       SplitText.create(el, {
@@ -130,9 +202,10 @@ const select = stegaClean(Select || "");
     const splits = [...titles, ...echoes].map(split);
     gsap.set(splits.flatMap((s) => s.chars), { yPercent: 100 });
     show([...titles, ...echoes]);
+    arm();
 
     // Bij de eerste load: wachten tot de preloader wegschuift (PageProgress).
-    await (window as Window & { everymediaReady?: Promise<void> }).everymediaReady;
+    await win.everymediaReady;
 
     // Eén doorlopende stagger over alle titels; een echo start op hetzelfde
     // moment als zijn titel en loopt in hetzelfde tempo mee.
@@ -154,23 +227,45 @@ const select = stegaClean(Select || "");
     });
   };
 
-  // Ook na navigatie met <ClientRouter /> (guard voorkomt dubbel starten).
+  // Direct bij de eerste load, en na navigatie met <ClientRouter />
+  // (de guards voorkomen dubbel starten).
+  init();
   document.addEventListener("astro:page-load", init);
 </script>
 
 <style>
-  /* Verborgen tot de letter-animatie start; vangnet na 2,5 s. */
+  /*
+   * Verborgen tot de letter-animatie start, de video tot hij speelt.
+   * Vangnet na 7 s (preloader max. 5 s + wegschuiven).
+   */
   @media (prefers-reduced-motion: no-preference) {
     [data-hero-reveal],
     :global(body:has([data-hero-reveal]) [data-hero-echo]) {
       visibility: hidden;
-      animation: hero-reveal-fallback 0s 2.5s forwards;
+      animation: hero-reveal-fallback 0s 7s forwards;
+    }
+
+    [data-hero-media] :global(video) {
+      opacity: 0;
+      animation: hero-video-fallback 0.6s 7s forwards;
+    }
+
+    [data-hero-media][data-video-shown] :global(video) {
+      opacity: 1;
+      animation: none;
+      transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1);
     }
   }
 
   @keyframes hero-reveal-fallback {
     to {
       visibility: visible;
+    }
+  }
+
+  @keyframes hero-video-fallback {
+    to {
+      opacity: 1;
     }
   }
 
@@ -229,9 +324,22 @@ const select = stegaClean(Select || "");
       top: 0;
       width: 100%;
       height: 100%;
+      /* Zonder poster: donkerblauw tot de video infadet. */
+      background-color: var(--blue-950);
 
-      video,
+      .hero-poster {
+        position: absolute;
+        inset: 0;
+      }
+
+      :global(video) {
+        position: relative;
+      }
+
+      .hero-poster,
+      :global(video),
       .sanity-image {
+        display: block;
         width: 100%;
         height: 100%;
         object-fit: cover;

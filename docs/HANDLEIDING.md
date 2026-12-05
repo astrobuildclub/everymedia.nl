@@ -77,6 +77,8 @@ Handig om te weten:
 
 Een **doelgroep** (Audience) of **pagina** (Page) maak je op dezelfde manier. Bij Pages kies je ook een **Variant**: Homepage, Audience, Project of Page. Die bepaalt de opmaak van de hero.
 
+Kies je bij een pagina *Video* in de hero, vul dan ook **Poster / still** in: een stilstaand beeld uit de video (liefst het eerste frame), liggend en minstens 1920 px breed. Dat beeld staat er tot de video speelt, en blijft staan als de video niet automatisch mag spelen. Zonder poster zie je eerst een donkerblauw vlak.
+
 ---
 
 ## 5. Pagina's opbouwen met blokken
@@ -146,7 +148,7 @@ De Studio geeft bij zo'n link een rode foutmelding.
 
 - Exporteer loops als **H.264 MP4**. HEVC/H.265 speelt niet in alle browsers (o.a. Firefox).
 - Houd loops kort (10–30 s) en licht (bij voorkeur < 15 MB). Dan laadt de pagina snel.
-- Bezoekers die "beperk beweging" aan hebben staan, zien het eerste beeld in plaats van een bewegende video.
+- Bezoekers die "beperk beweging" aan hebben staan, zien de poster (of het eerste beeld) in plaats van een bewegende video.
 
 ### b. Video met player (Video-blok met type *Embed*, of *MP4* zonder autoplay)
 

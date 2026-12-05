@@ -33,6 +33,7 @@ Pagina's, doelgroepen en projecten hebben de tabbladen **Hero**, **Content** en 
 - **Page title** is alleen voor de Studio, om de pagina terug te vinden. Bezoekers zien **Title**, **Subtitle** en **Intro**.
 - **Variants** (alleen bij Pages): *Homepage*, *Audience*, *Project* of *Page*. Bepaalt hoe de bovenkant eruitziet.
 - **Select**: kies *Video* of *Image* voor de hero, en vul dat veld daaronder in.
+- **Poster / still** (bij *Video*, alleen bij Pages): een stilstaand beeld uit de video, liefst het eerste frame, liggend en minstens 1920 px breed. Je ziet het tot de video speelt, en in plaats van de video als die niet automatisch mag spelen. Zonder poster is het eerst donkerblauw.
 
 **Content**: de **Pagebuilder**, opgebouwd uit blokken (zie [Blokken](#blokken)).
 
@@ -41,7 +42,7 @@ Pagina's, doelgroepen en projecten hebben de tabbladen **Hero**, **Content** en 
 ## Projecten
 
 - **Hero**: titel, intro, video of beeld, **Client**, **Award** en het **Project type** (voor het filter op het overzicht; de opties beheer je onder *Project types*).
-- **Kaart**: **Excerpt** en **Poster / still**, voor de projectkaart in overzichten.
+- **Kaart**: **Excerpt** en **Poster / still**, voor de projectkaart in overzichten. De poster is ook het beeld van de hero-video tot die speelt.
 - **Audiences**: bij welke doelgroepen het project hoort.
 
 ## Blokken
