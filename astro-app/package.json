@@ -40,7 +40,7 @@
     "vanilla-cookieconsent": "^3.3.0"
   },
   "devDependencies": {
-    "@portabletext/types": "2.0.13",
+    "@portabletext/types": "4.0.3",
     "@sanity/types": "3.48.1",
     "@types/node": "^22.20.7",
     "eslint": "9.20.1",
