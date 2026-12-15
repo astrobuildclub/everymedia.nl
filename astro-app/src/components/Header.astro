@@ -1,21 +1,27 @@
 ---
 import { stegaClean } from "@sanity/client/stega";
+import { Icon } from "astro-icon/components";
 import { cn } from "../lib/helperFunctions";
 import { routes } from "../lib/router";
+import { getSocialLinks } from "../lib/socials";
 import type {
   HeaderType,
   HeroVariantType,
   NavItemType,
   LabelLinkType,
+  SocialType,
 } from "../utils";
 import SanityLink from "./commons/SanityLink.astro";
 
 interface Props {
   header: HeaderType | undefined;
   heroVariants: HeroVariantType;
+  /** Site-instellingen → Social. */
+  social?: SocialType;
 }
 
-const { header, heroVariants: HeroVariants } = Astro.props || {};
+const { header, heroVariants: HeroVariants, social } = Astro.props || {};
+const socialLinks = getSocialLinks(social);
 const { navItems = [] } = header || {};
 const heroVariants = stegaClean(HeroVariants);
 
@@ -123,14 +129,21 @@ const MenuClass = (heroVariants: HeroVariantType) => {
           </SanityLink>
 
           <div class="menu-container">
-            <div class="social-buttons">
-              <button
-                class={cn("button", ButtonClass(heroVariants))}
-              >{`IG`}</button>
-              <button
-                class={cn("button", ButtonClass(heroVariants))}
-              >{`LI`}</button>
-            </div>
+            {socialLinks.length > 0 && (
+              <div class="social-buttons">
+                {socialLinks.map(({ name, url, icon }) => (
+                  <a
+                    class={cn("button", ButtonClass(heroVariants))}
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Icon name={icon} class="social-icon" aria-hidden="true" />
+                    <span class="sr-only">{name}</span>
+                  </a>
+                ))}
+              </div>
+            )}
             <button
               class={cn(
                 "menu-buttons open-menu open-menu-button",
@@ -270,19 +283,27 @@ const MenuClass = (heroVariants: HeroVariantType) => {
       }
 
       .button {
+        /* .sr-only (absoluut) blijft binnen de knop. */
+        position: relative;
         width: 2.5rem;
         height: 2.5rem;
-        border: none;
-        outline: none;
-        text-transform: uppercase;
         display: flex;
         justify-content: center;
         align-items: center;
         border-radius: 50%;
-        font-size: 0.75rem;
-        font-weight: 500;
-        font-family: var(--font-mono);
-        cursor: pointer;
+        text-decoration: none;
+
+        &:focus-visible {
+          outline: 2px solid currentColor;
+          outline-offset: 3px;
+        }
+
+        /* Zelfde specificiteit als "a svg" (logo) hierboven, dus hier overschrijven. */
+        :global(.social-icon) {
+          width: 1.25rem;
+          height: 1.25rem;
+          max-width: none;
+        }
       }
 
       .laug-cta-homepage {

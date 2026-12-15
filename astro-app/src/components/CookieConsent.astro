@@ -39,7 +39,12 @@ const config: ConsentConfig = {
     JSON.parse(document.getElementById("consent-config")?.textContent || "{}");
   document.addEventListener("astro:page-load", () => {
     initVideoPlayer();
-    initConsent(config());
+    // Pas na alle andere astro:page-load-listeners. Een carousel met weinig slides
+    // maakt daarin kopieën (fillForLoop in carousel.ts). Kom je via een andere pagina
+    // binnen, dan staat deze listener vóór die van de carousel: de kopieën kregen dan
+    // wel de melding mee, maar iframemanager kende ze niet. "Altijd toestaan" sloeg ze
+    // over en hun knoppen deden niets.
+    setTimeout(() => initConsent(config()));
   });
 </script>
 

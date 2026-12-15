@@ -13,6 +13,7 @@ export type {
   EpisodeType,
   DefaultSeoPropsType,
   AnalyticsType,
+  SocialType,
 } from "./sanity/types/common"
 
 export type {

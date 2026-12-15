@@ -40,6 +40,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Site-instellingen: velden Google Analytics, Google Tag Manager en Facebook Pixel (bevatten placeholder-ID's die zonder toestemming scripts van Google en Meta laadden)
 
 ### Gewijzigd
+- Header: de knoppen *IG* en *LI* zijn nu echte links uit Site-instellingen → *Social*, met Phosphor-iconen (`src/lib/socials.ts`). Het icoon volgt uit het domein van de URL (onbekend = wereldbol); de naam is de tekst voor schermlezers; zonder accounts geen knoppen
 - Studio-lijsten: de ondertitel *Dutch Language* is weg (één taal)
 - Studio: Vision alleen voor beheerders; de tabbladen *SEO Health*, *SEO Optimizer* en *SEO Workflow* van `sanity-plugin-seo` zijn uit (`dashboard: false`), de SEO-velden blijven
 - Docs: README, AGENTS.md, handleidingen (`/admin`, NL-knoppen, geen indeling per taal), `.env.example`'s en `netlify.toml` bijgewerkt voor de ingebouwde Studio en Sanity 5
@@ -55,6 +56,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Blauwe knoppen (`.black-btn`) zijn nu zwart via tokens `--btn-bg` / `--btn-bg-hover` / `--btn-text`
 
 ### Opgelost
+- Afleveringen-carousel: na *Altijd toestaan* hielden sommige slides hun overlay, en hun knoppen deden niets. Via een andere pagina binnengekomen koppelde iframemanager de video's vóórdat de carousel zijn loop-kopieën maakte; `initConsent` draait nu na alle `astro:page-load`-listeners. Knoppen en iframes in de (voor schermlezers verborgen) kopieën zitten niet meer in de tabvolgorde
 - Build: `@types/node` expliciet in `astro-app`; kwam eerder ongemerkt mee met een ander pakket, waardoor een schone install (Netlify) faalde op `Buffer`/`node:crypto`
 - Studio-handleiding: lettertype en codeletter uit het Studio-thema; ingebouwd op `/admin` viel de tekst terug op de standaardletter van de browser
 - Home: bij de eerste load was de hero-titel soms even heel te zien, verdween en startte dan pas de animatie. De animatie en de autoplay hingen aan `astro:page-load`, dat bij de eerste load op `window.load` wacht. Nu splitst de hero direct, wacht de preloader op het signaal `everymedia:hero-armed` (max 5 s), en start de video meteen. Het CSS-vangnet gaat van 2,5 naar 7 s
