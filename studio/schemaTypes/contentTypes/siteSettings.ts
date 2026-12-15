@@ -249,6 +249,8 @@ export const siteSettingsType = defineType({
       name: 'socialAccounts',
       type: 'array',
       title: 'Social Accounts',
+      description:
+        'Staan als ronde knoppen naast het menu (desktop), in deze volgorde. Het icoon volgt uit de URL; leeg = geen knoppen.',
       group: 'social',
       of: [
         {

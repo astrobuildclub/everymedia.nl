@@ -27,7 +27,7 @@ interface Props {
 const { seo, layoutProps, heroVariants, currentPath, defaultSeoProps } =
   Astro.props || {};
 const { footer, header } = layoutProps || {};
-const { analytics } = defaultSeoProps || {};
+const { analytics, social } = defaultSeoProps || {};
 const { locale } = Astro.params || {};
 ---
 
@@ -135,7 +135,7 @@ const { locale } = Astro.params || {};
   </head>
   <body>
     <PageProgress />
-    <Header header={header} heroVariants={heroVariants} />
+    <Header header={header} heroVariants={heroVariants} social={social} />
     <main data-page>
       <slot />
     </main>
