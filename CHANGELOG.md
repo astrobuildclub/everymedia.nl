@@ -56,6 +56,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Blauwe knoppen (`.black-btn`) zijn nu zwart via tokens `--btn-bg` / `--btn-bg-hover` / `--btn-text`
 
 ### Opgelost
+- Home: de links onder *Contact* en *Social* waren niet klikbaar. Het blok ligt met `z-index: -1` achter de hero, en daardoor ook achter het titelvak en de wrappers; het blok heeft nu een eigen laag zodra het zichtbaar is. De onthulling wacht tot de hero voorbij de tekst is, ook in een laag venster
 - Afleveringen-carousel: na *Altijd toestaan* hielden sommige slides hun overlay, en hun knoppen deden niets. Via een andere pagina binnengekomen koppelde iframemanager de video's vóórdat de carousel zijn loop-kopieën maakte; `initConsent` draait nu na alle `astro:page-load`-listeners. Knoppen en iframes in de (voor schermlezers verborgen) kopieën zitten niet meer in de tabvolgorde
 - Build: `@types/node` expliciet in `astro-app`; kwam eerder ongemerkt mee met een ander pakket, waardoor een schone install (Netlify) faalde op `Buffer`/`node:crypto`
 - Studio-handleiding: lettertype en codeletter uit het Studio-thema; ingebouwd op `/admin` viel de tekst terug op de standaardletter van de browser

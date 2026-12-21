@@ -118,13 +118,14 @@ const {
   /*
    * "About / Contact / Social" staat sticky onderin het scherm, achter de
    * hero. Zolang de hero-video laadt, is de hero doorzichtig en zie je deze
-   * tekst erdoorheen. Daarom: verborgen tot de hero een kwart weggescrold is,
+   * tekst erdoorheen. Daarom: verborgen tot de hero voorbij deze tekst is
+   * (minstens een kwart weggescrold),
    * daarna komen de kolommen met stagger op (CSS-transition, zie hieronder).
    * Scroll je terug naar boven, dan verdwijnen ze weer achter de hero.
    *
-   * IntersectionObserver met rootMargin "-75% 0px 0px 0px": het meetvak is
-   * het onderste kwart van het venster. Zolang de hero daarin valt, blijft
-   * het blok verborgen.
+   * IntersectionObserver met een negatieve rootMargin boven: het meetvak is
+   * het onderste kwart van het venster, of de hoogte van het blok als dat
+   * hoger is. Zolang de hero daarin valt, blijft het blok verborgen.
    */
   const init = () => {
     document.querySelectorAll<HTMLElement>("[data-connect-reveal]").forEach((section) => {
@@ -137,12 +138,27 @@ const {
         return;
       }
 
-      const observer = new IntersectionObserver(
-        ([entry]) => section.classList.toggle("is-revealed", !entry.isIntersecting),
-        { rootMargin: "-75% 0px 0px 0px" }
-      );
-      observer.observe(hero);
-      onPageLeave(() => observer.disconnect());
+      let observer: IntersectionObserver | undefined;
+      const observe = () => {
+        observer?.disconnect();
+        const zone = Math.max(window.innerHeight / 4, section.offsetHeight);
+        const top = Math.max(0, Math.round(window.innerHeight - zone));
+        observer = new IntersectionObserver(
+          ([entry]) => section.classList.toggle("is-revealed", !entry.isIntersecting),
+          { rootMargin: `-${top}px 0px 0px 0px` }
+        );
+        observer.observe(hero);
+      };
+      observe();
+      // Opnieuw meten als het blok (lettertype, breedte) of het venster verandert.
+      const sizeObserver = new ResizeObserver(observe);
+      sizeObserver.observe(section);
+      window.addEventListener("resize", observe);
+      onPageLeave(() => {
+        observer?.disconnect();
+        sizeObserver.disconnect();
+        window.removeEventListener("resize", observe);
+      });
     });
   };
 
@@ -207,8 +223,20 @@ const {
       padding-bottom: var(--space-2xs);
       gap: 0 var(--gutter);
 
+      /*
+       * .connect-section heeft z-index -1 om achter de hero te schuiven, maar
+       * lag daardoor ook achter dit blok en alle wrappers eromheen: de links
+       * waren niet klikbaar. Is de hero erlangs, dan begrenst een eigen
+       * stacking context de -1 tot dit blok.
+       */
+      &:has(.connect-section.is-revealed) {
+        isolation: isolate;
+      }
+
       .title-container {
         grid-row: span 2;
+        /* Ligt (grotendeels leeg) over de links van .connect-section. */
+        pointer-events: none;
 
         .sticky-title {
           position: sticky;
