@@ -75,7 +75,8 @@ Met de puntjes naast een blok verplaats, dupliceer of verwijder je het. Slepen k
 | **Website** | Titel, tagline, beschrijving en tijdzone |
 | **Statistiek** | Geen, Umami of Plausible (zonder cookies), of Google Analytics (vraagt eerst toestemming) |
 | **SEO & HTML Schema Options** | Gegevens voor zoekmachines |
-| **Social**, **Contact** | Socials en contactgegevens |
+| **Social** | Accounts (naam en URL): de ronde knoppen naast het menu op desktop. Het icoon volgt uit de URL |
+| **Contact** | Contactgegevens |
 | **Header**, **Footer** | Menu en footer |
 
 ## Vragen

@@ -100,7 +100,12 @@ function scanEmbeds(privacyHref?: string) {
   const manager = im();
   // Hard reset: schone facades (ook als dit opnieuw draait).
   manager.reset(true);
+  // Kopieën van carousel-slides zijn aria-hidden: hun iframe en knoppen horen niet in de
+  // tabvolgorde. iframemanager zet data-iframe-* als attribuut op de iframe.
+  const inKopie = '[data-carousel-clone] div[data-service]';
+  document.querySelectorAll<HTMLElement>(inKopie).forEach((div) => (div.dataset.iframeTabindex = '-1'));
   manager.run(iframeConfig(privacyHref));
+  document.querySelectorAll<HTMLButtonElement>(`${inKopie} button`).forEach((knop) => (knop.tabIndex = -1));
   for (const s of MEDIA) {
     if (CookieConsent.acceptedService(s, 'media')) manager.acceptService(s);
   }
