@@ -3,7 +3,7 @@ import {directVideoUrlDescription, directVideoUrlValidation} from '../options/vi
 import {UsersIcon} from '@sanity/icons'
 import {richTextSimple} from '../options/richTextOptions'
 import {isUniqueWithinLocale} from '../utils/IsUniqueWithinLocale'
-import {supportedLanguages} from '../utils/supportedLanguage'
+import {defaultLanguage} from '../utils/supportedLanguage'
 
 export const audienceType = defineType({
   name: 'audience',
@@ -19,6 +19,8 @@ export const audienceType = defineType({
     defineField({
       name: 'language',
       type: 'string',
+      // Eén taal (NL): de site filtert op language, dus nieuwe documenten krijgen 'nl'.
+      initialValue: defaultLanguage.id,
       readOnly: true,
       hidden: true,
       group: 'hero',
@@ -120,17 +122,7 @@ export const audienceType = defineType({
     }),
   ],
   preview: {
-    select: {
-      title: 'pageTitle',
-      language: 'language',
-    },
-    prepare({title, language}) {
-      const baseLanguage =
-        supportedLanguages?.find((lan) => lan?.id === language)?.title || 'Unknown'
-      return {
-        title: title || 'Audience',
-        subtitle: `${baseLanguage} Language`,
-      }
-    },
+    select: {title: 'pageTitle'},
+    prepare: ({title}) => ({title: title || 'Audience'}),
   },
 })

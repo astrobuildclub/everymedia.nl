@@ -1,6 +1,7 @@
 import groq from "groq";
 import { defaultSeoProps, layoutProps, pagebuilder, seo } from "../../helperQueries";
 import { heroViewFields } from "../../helper/commonFields";
+import { imageFields } from "../../helper/imageFields";
 
 const groqQuery = groq`*[_type == "project" && slug.current==$slug && language == $language][0]{
 
@@ -15,6 +16,10 @@ language,
 client,
 tag,
 ${heroViewFields},
+// Projecten hebben geen eigen hero-poster: de kaartposter dient ook als poster van de hero-video.
+"heroPoster": poster{
+${imageFields}
+},
 
 }`;
 

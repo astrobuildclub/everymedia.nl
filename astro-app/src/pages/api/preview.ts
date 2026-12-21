@@ -29,7 +29,8 @@ export const GET: APIRoute = async ({ request, cookies, redirect }) => {
     maxAge: PREVIEW_MAX_AGE,
     httpOnly: true,
     secure: import.meta.env.PROD,
-    // De Studio draait op every-media.sanity.studio (ander domein): in productie 'none'.
+    // In productie 'none' (SANITY.md §3): werkt ook als de Studio op een ander
+    // domein draait, zoals de oude every-media.sanity.studio tijdens de overstap.
     sameSite: import.meta.env.PROD ? "none" : "lax",
   });
 

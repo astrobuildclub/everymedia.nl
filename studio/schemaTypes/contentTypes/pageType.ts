@@ -3,7 +3,7 @@ import {directVideoUrlDescription, directVideoUrlValidation} from '../options/vi
 import {richTextSimple} from '../options/richTextOptions'
 import {DocumentIcon} from '@sanity/icons'
 import {isUniqueWithinLocale} from '../utils/IsUniqueWithinLocale'
-import {supportedLanguages} from '../utils/supportedLanguage'
+import {defaultLanguage} from '../utils/supportedLanguage'
 
 // Niet 'projects' en 'audience': dat zijn de overzichtspagina's (/projects);
 // projecten en doelgroepen zelf staan een niveau dieper (/projects/<slug>).
@@ -32,6 +32,8 @@ export const pageType = defineType({
     defineField({
       name: 'language',
       type: 'string',
+      // Eén taal (NL): de site filtert op language, dus nieuwe documenten krijgen 'nl'.
+      initialValue: defaultLanguage.id,
       readOnly: true,
       hidden: true,
       group: 'hero',
@@ -117,6 +119,15 @@ export const pageType = defineType({
       validation: directVideoUrlValidation,
     }),
     defineField({
+      name: 'heroPoster',
+      title: 'Poster / still',
+      type: 'sanityImage',
+      group: 'hero',
+      hidden: ({parent}) => parent?.select !== 'heroVideo',
+      description:
+        'Stilstaand beeld uit de video (bij voorkeur het eerste frame), liggend en minstens 1920 px breed. Je ziet het tot de video speelt, en in plaats van de video bij "beperk beweging" of als autoplay geblokkeerd is.',
+    }),
+    defineField({
       name: 'heroImage',
       type: 'sanityImage',
       group: 'hero',
@@ -183,17 +194,7 @@ export const pageType = defineType({
     }),
   ],
   preview: {
-    select: {
-      title: 'pageTitle',
-      language: 'language',
-    },
-    prepare({title, language}) {
-      const baseLanguage =
-        supportedLanguages?.find((lan) => lan?.id === language)?.title || 'Unknown'
-      return {
-        title: title || 'Page',
-        subtitle: `${baseLanguage} Language`,
-      }
-    },
+    select: {title: 'pageTitle'},
+    prepare: ({title}) => ({title: title || 'Page'}),
   },
 })

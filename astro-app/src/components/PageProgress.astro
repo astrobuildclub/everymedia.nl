@@ -3,8 +3,9 @@
   Zet direct na <body> in je BaseLayout: <PageProgress />
   Vereist <ClientRouter /> in de head. Dunne balk bovenin tijdens paginawissels
   die langer duren dan 150 ms. Geen dependency; kleur via --progress-color.
-  Every Media: ook bij de eerste load, tot de video bovenaan speelt (home-hero)
-  of de pagina geladen is; nooit langer dan 5 s. Het script staat inline,
+  Every Media: ook bij de eerste load, tot de video bovenaan kan spelen (of de
+  pagina geladen is) én de home-hero zijn letters klaar heeft staan
+  ("everymedia:hero-armed", HeroHomePage); nooit langer dan 5 s. Het script staat inline,
   zodat de balk er vóór de eerste paint is.
   Script: src/lib/page-transitions.ts (zie TRANSITIONS.md).
 
@@ -50,13 +51,26 @@
     setTimeout(finish, 5000);
 
     const ready = () => {
+      // Klaar als alles waarop we wachten binnen is.
+      let waiting = 1;
+      const step = () => --waiting === 0 && finish();
+
+      // Home-hero: wachten tot de letters gesplitst onder hun masker staan,
+      // anders zie je de titel even heel voordat de animatie start.
+      if (document.querySelector("[data-hero-reveal]") && !reduced && !window.everymediaHeroArmed) {
+        waiting++;
+        document.addEventListener("everymedia:hero-armed", step, { once: true });
+      }
+
       const video = document.querySelector("main video");
       // HAVE_FUTURE_DATA: de video kan spelen.
       if (video && video.readyState < 3) {
+        let seen = false;
+        const once = () => !seen && ((seen = true), step());
         for (const type of ["playing", "canplay", "error"])
-          video.addEventListener(type, finish, { once: true });
-      } else if (document.readyState === "complete") finish();
-      else addEventListener("load", finish, { once: true });
+          video.addEventListener(type, once, { once: true });
+      } else if (document.readyState === "complete") step();
+      else addEventListener("load", step, { once: true });
     };
     if (document.readyState === "loading")
       document.addEventListener("DOMContentLoaded", ready, { once: true });

@@ -1,6 +1,6 @@
 import {defineField, defineType} from 'sanity'
 import {TagIcon} from '@sanity/icons'
-import {supportedLanguages} from '../utils/supportedLanguage'
+import {defaultLanguage} from '../utils/supportedLanguage'
 
 /**
  * Projecttype (bijv. Serie, Campagne, Documentaire). Wordt gebruikt voor het
@@ -15,6 +15,8 @@ export const projectCategoryType = defineType({
     defineField({
       name: 'language',
       type: 'string',
+      // Eén taal (NL): de site filtert op language, dus nieuwe documenten krijgen 'nl'.
+      initialValue: defaultLanguage.id,
       readOnly: true,
       hidden: true,
     }),
@@ -35,11 +37,7 @@ export const projectCategoryType = defineType({
     }),
   ],
   preview: {
-    select: {title: 'title', language: 'language'},
-    prepare({title, language}) {
-      const baseLanguage =
-        supportedLanguages?.find((lan) => lan?.id === language)?.title || 'Unknown'
-      return {title: title || 'Project type', subtitle: `${baseLanguage} Language`}
-    },
+    select: {title: 'title'},
+    prepare: ({title}) => ({title: title || 'Project type'}),
   },
 })

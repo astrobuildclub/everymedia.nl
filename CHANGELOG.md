@@ -8,6 +8,10 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 ## [Unreleased]
 
 ### Toegevoegd
+- Studio-interface in het Nederlands (`@sanity/locale-nl-nl`)
+- Pagina's: veld *Poster / still* bij een hero-video (`heroPoster`). Op de home ligt het als beeld onder de video, bij de andere hero's (pagina, doelgroep, project) is het de poster van de video; projecten gebruiken hun kaartposter. Zonder poster een donkerblauw vlak (`--blue-950`)
+- Home: de hero-video fadet in zodra het blauwe vlak wegschuift en de video speelt
+- Tabblad **Handleiding** in de Studio: de Every Media-handleiding (`studio/docs/handleiding.md`) met daaronder de algemene uitleg uit `_standards` (SANITY.md §7). Zichtbaar na `npx sanity deploy` vanuit `studio/`
 - Preloader bij de eerste load: blauw vlak (`--clr-primary`) met witte laadbalk; als de pagina klaar is (hero-video speelt of pagina geladen, max 5 s) schuift het omhoog weg en start pas dan de letteranimatie van de home-hero (`window.everymediaReady`). Zonder JavaScript geen vlak; bij *beperk beweging* een korte fade
 - Projecten: tab *Kaart* met *Excerpt* (korte tekst op projectkaarten, leeg = intro) en *Poster / still* (beeld op kaarten en poster van de video). Kaarten zonder beeld zijn lichtblauw (`--blue-100`), ook tijdens het laden van een video. Gedeelde component `ProjectCardMedia.astro`
 - 301-redirects: tabel `astro-app/src/lib/redirects.ts` met de URL's van de oude www.everymedia.nl, uitleg in `docs/REDIRECTS.md`, testscript `scripts/check-redirects.mjs`
@@ -30,11 +34,19 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Menu-animatie met GSAP: blauw vlak schuift open van boven (clip-path) met stagger-reveal van de links, sluit terug naar boven; hover laat de letters omhoog uit- en van onder inrollen (SplitText). Escape sluit, focus naar Close/Menu, pagina erachter `inert`; geen animatie bij "beperk beweging"; menuwoorden bijgesneden tot hoofdletterhoogte (`text-box: trim-both cap alphabetic`) en strak gestapeld
 
 ### Verwijderd
+- `@sanity/assist` (AI Assist): een functie van het betaalde Growth-plan; Every Media zit op Free. Opnieuw aanzetten als de klant Growth neemt
 - `astro-embed` en de oude cookiebanner (`components/cookieconsent/*`, lorem ipsum)
 - Ongecontroleerde scripts van Google Analytics, Google Tag Manager (incl. `<noscript>`) en Facebook Pixel uit `Layout.astro`
 - Site-instellingen: velden Google Analytics, Google Tag Manager en Facebook Pixel (bevatten placeholder-ID's die zonder toestemming scripts van Google en Meta laadden)
 
 ### Gewijzigd
+- Header: de knoppen *IG* en *LI* zijn nu echte links uit Site-instellingen → *Social*, met Phosphor-iconen (`src/lib/socials.ts`). Het icoon volgt uit het domein van de URL (onbekend = wereldbol); de naam is de tekst voor schermlezers; zonder accounts geen knoppen
+- Studio-lijsten: de ondertitel *Dutch Language* is weg (één taal)
+- Studio: Vision alleen voor beheerders; de tabbladen *SEO Health*, *SEO Optimizer* en *SEO Workflow* van `sanity-plugin-seo` zijn uit (`dashboard: false`), de SEO-velden blijven
+- Docs: README, AGENTS.md, handleidingen (`/admin`, NL-knoppen, geen indeling per taal), `.env.example`'s en `netlify.toml` bijgewerkt voor de ingebouwde Studio en Sanity 5
+- Studio ingebouwd in de site op `/admin` (`@sanity/astro`, `studioBasePath`); `astro-app/sanity.config.ts` geeft de config uit `studio/` door. `/studio` → 301 naar `/admin`. Stega en overlays openen de Studio op dezelfde origin; de Presentation tool gebruikt `location.origin` (ook in deploy previews). `PUBLIC_SANITY_STUDIO_URL` is niet meer nodig
+- Site-instellingen: *Schema Markup* is een lokaal type met dezelfde namen (vervangt `@operationnation/sanity-plugin-schema-markup`, alleen Sanity 3). Alleen-lezen en verouderd: de site gebruikt het niet; de data blijft staan
+- Studio is één taal (NL): `@sanity/document-internationalization` en het vertalen met Assist zijn eruit. Het verborgen veld `language` blijft en krijgt standaard `nl`, zodat de site-queries ongewijzigd werken. De structuur toont per type direct de lijst. Geen datawijziging; de 10 oude `translation.metadata`-documenten blijven voorlopig staan
 - Menu-hover naar codepen.io/thingbynemanja/pen/azOxPWm: één letterlaag met een kopie als `text-shadow` 1,25em eronder; letters schuiven 1,25em omhoog in 0,735 s, 6,7 ms stagger, ease `0.65, 0.05, 0, 1` (GSAP CustomEase). De tweede letterlaag (`.label-clone`) is weg
 - Projectkaarten: bij hover en toetsenbordfocus wordt alle tekst blauw, zonder onderstreping van de titel; kleine zoom (3%) op het beeld, ook bij focus (token `--clr-hover`, standaard `--clr-primary`); op de donkere carousels `--blue-400` voor voldoende contrast
 - Blok *Cards* (o.a. de vijf fasen op Rijksoverheid en Audience) als losse kaarten volgens Figma: lichtblauw vlak, blauwe tekst, titel in kapitalen, 6px ertussen; geen kaders en geen vaste hoogte meer. Kolommen volgen het Studio-veld (desktop), 2 op tablet, 1 op mobiel
@@ -45,6 +57,11 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 
 ### Opgelost
 - SEO-meta (`SiteMeta.astro`): canonical en `og:url` zijn altijd absoluut (via `siteOrigin`, ook zonder `VITE_SITE_URL`); lege tags (`og:image`, `og:site_name`, `twitter:*`, description) worden niet meer leeg uitgestuurd; `og:site_name` valt terug op de sitenaam; `charset` staat bovenaan; `og:type` toegevoegd. Robots-opties en hreflang uit `sanity-plugin-seo` worden nu gebruikt, canonical vervalt bij noindex. Ongeldige X-waarden (kaarttype, site/creator zonder `@`) worden genegeerd. Noindex-pagina's staan niet meer in de sitemap
+- Home: de links onder *Contact* en *Social* waren niet klikbaar. Het blok ligt met `z-index: -1` achter de hero, en daardoor ook achter het titelvak en de wrappers; het blok heeft nu een eigen laag zodra het zichtbaar is. De onthulling wacht tot de hero voorbij de tekst is, ook in een laag venster
+- Afleveringen-carousel: na *Altijd toestaan* hielden sommige slides hun overlay, en hun knoppen deden niets. Via een andere pagina binnengekomen koppelde iframemanager de video's vóórdat de carousel zijn loop-kopieën maakte; `initConsent` draait nu na alle `astro:page-load`-listeners. Knoppen en iframes in de (voor schermlezers verborgen) kopieën zitten niet meer in de tabvolgorde
+- Build: `@types/node` expliciet in `astro-app`; kwam eerder ongemerkt mee met een ander pakket, waardoor een schone install (Netlify) faalde op `Buffer`/`node:crypto`
+- Studio-handleiding: lettertype en codeletter uit het Studio-thema; ingebouwd op `/admin` viel de tekst terug op de standaardletter van de browser
+- Home: bij de eerste load was de hero-titel soms even heel te zien, verdween en startte dan pas de animatie. De animatie en de autoplay hingen aan `astro:page-load`, dat bij de eerste load op `window.load` wacht. Nu splitst de hero direct, wacht de preloader op het signaal `everymedia:hero-armed` (max 5 s), en start de video meteen. Het CSS-vangnet gaat van 2,5 naar 7 s
 - Doelgroepen-carousel (home): klik op *Lees meer* van een kaart die half in beeld stond liet de pagina verspringen in plaats van te navigeren (pas de tweede klik werkte). Het scrollen naar een kaart bij focus gebeurt nu alleen bij toetsenbordfocus (`:focus-visible`)
 - Mobiel (iOS): home-titel brak tijdens de letteranimatie af ("Ever / y"); titels nu `white-space: nowrap`
 - Mobiel (iOS): bij de menu-hover was de kopie onder elke link zichtbaar. Safari past `text-box-trim` niet toe, waardoor het masker hoger was dan 1,25em; de afstand (`--roll`) wordt nu bij elk openen gemeten als de hoogte van de link
@@ -68,6 +85,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Netlify: productiebuild na release `staging → main` werd overgeslagen (`ignore` vergeleek met de site-brede `$CACHED_COMMIT_REF` = de deploy preview van dezelfde code); vergelijkt nu ook met de vorige commit
 
 ### Onderhoud
+- Sanity 3.99 → 5.31 en React 18 → 19.2 (Studio en site). Plugins: `sanity-plugin-link-field` 2.1, `sanity-plugin-note-field` 3.1, `@sanity/ui` 3; `sanity-plugin-seo` 1.4.6 blijft (werkt t/m Sanity 5). Root-overrides voor React 18 en undici 6 en de `react/compiler-runtime`-aliassen zijn weg; lockfile opnieuw opgebouwd
 - `studio/.env.example`: alleen nog `SANITY_STUDIO_PREVIEW_URL` (project-ID, dataset en host staan vast in de config)
 
 ## [2026-11-11]
