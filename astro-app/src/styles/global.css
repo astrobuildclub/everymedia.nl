@@ -317,6 +317,10 @@ pre {
 }
 
 html {
+  /* Vaste lichte pagina: zonder achtergrond kiest de browser zelf, in donkere
+     modus soms zwart. Op html, niet op body: blokken met z-index -1 blijven zichtbaar. */
+  color-scheme: light;
+  background-color: var(--clr-bg);
   scroll-behavior: smooth;
 }
 

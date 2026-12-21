@@ -8,6 +8,8 @@ import type { SanityImageType } from "./global";
 export type SeoType = {
     _type?: "seo";
     nofollowAttributes?: boolean
+    robotsMeta?: string[]
+    hreflang?: HreflangType[]
     seoKeywords?: string[]
     metaDescription?: string;
     additionalMetaTags?: MetaTagType[];
@@ -16,6 +18,13 @@ export type SeoType = {
     twitter?: Twitter;
 };
 
+
+{/* Hreflang (sanity-plugin-seo) */ }
+
+export type HreflangType = {
+    locale?: string;
+    url?: string;
+};
 
 {/* Meta Attribute */ }
 

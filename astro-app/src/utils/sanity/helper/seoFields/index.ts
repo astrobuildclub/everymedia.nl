@@ -41,6 +41,11 @@ handle
 export const seofields = /* groq */ `
 _type,
 nofollowAttributes,
+robotsMeta,
+hreflang[]{
+locale,
+url
+},
 seoKeywords,
 metaTitle,
 metaDescription,
