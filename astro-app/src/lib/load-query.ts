@@ -1,8 +1,7 @@
 import { type QueryParams } from "sanity";
+import { getSecret } from "astro:env/server";
 import { sanityClient } from "sanity:client";
 import { isVisualEditing } from "./sanity/visual-editing";
-
-const token = import.meta.env.SANITY_API_READ_TOKEN;
 
 // Haal alle content via deze functie op. Drafts alleen in de Presentation tool
 // (ondertekende cookie + iframe, zie src/middleware.ts), nooit via een URL-parameter.
@@ -14,6 +13,8 @@ export async function loadQuery<QueryResponse>({
   params?: QueryParams;
 }) {
   const visualEditingEnabled = isVisualEditing();
+  // Niet via import.meta.env: dan komt de waarde in de serverbundel (SANITY.md §3).
+  const token = visualEditingEnabled ? getSecret("SANITY_API_READ_TOKEN") : undefined;
 
   if (visualEditingEnabled && !token) {
     throw new Error(

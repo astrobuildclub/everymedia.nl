@@ -4,7 +4,7 @@ Instructies voor AI-agents (Claude Code, Cursor, Codex) en ontwikkelaars die aan
 Lees eerst `README.md` voor context en `CHANGELOG.md` voor recente wijzigingen.
 
 ## Project
-- Klant: Every Media · Bedrijf: All This · SLA: TODO
+- Klant: Every Media · Bedrijf: MIERAS · SLA: TODO
 - Stack: Astro 7, Sanity 5, React 19, Node 22 (zie `.nvmrc`). Op Sanity 5 tot `sanity-plugin-seo` vervangen is (werkt t/m 5)
 - Monorepo: `astro-app/` (frontend) + `studio/` (Sanity Studio)
 - Status: Actief · Every Media vult content (nov 2026); plan van aanpak in Notion (project Every Media)
@@ -34,7 +34,8 @@ Lees eerst `README.md` voor context en `CHANGELOG.md` voor recente wijzigingen.
 - Visual Editing volgens `~/Code/_standards/SANITY.md` §3; content altijd via `loadQuery()`. Nooit een URL-parameter of env-vlag die drafts aanzet.
 - Studio ingebouwd op `/admin` (`@sanity/astro`); config in `studio/sanity.config.ts`, doorgegeven via `astro-app/sanity.config.ts`. `/studio` → 301 `/admin`. Geen `sanity deploy` meer nodig. De oude gehoste Studio (every-media.sanity.studio) draait Sanity 3 tot de overstap.
 - Dataset: 10 oude `translation.metadata`-documenten met harde verwijzingen; niet verwijderen zonder export en akkoord.
-- Toegang: GitHub-org `astrobuildclub` (Maarten = `allthis-mieras`, Ronny = `ckdt`).
+- Repo: GitHub-account `mieras`. Netlify-site `everymedia`.
+- Geheimen lezen met `getSecret()` uit `astro:env/server` (alleen in servercode), nooit met `import.meta.env`: dan komt de waarde in de serverbundel.
 - Archiefbranch `archive/sanity-preview` bevat oude live-preview-werkzaamheden; niet mergen zonder review.
 - Security-audit: `docs/SECURITY_AUDIT-2025-12.md`.
 - Transities: laag 1 + 2 uit `~/Code/_standards/TRANSITIONS.md` (`<ClientRouter />` met `fade({ duration: "0.4s" })` + `PageProgress`, bij de eerste load als preloader: blauw vlak tot de hero-video speelt, daarna start de hero-animatie). Componentscripts starten op `astro:page-load` (met guard); uitzondering: de home-hero en video-autoplay starten ook direct bij het laden, omdat `astro:page-load` bij de eerste load op `window.load` wacht. De preloader wacht op `everymedia:hero-armed` en ruimen op bij `astro:before-swap` (`onPageLeave` in `src/lib/carousel.ts`).

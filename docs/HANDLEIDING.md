@@ -4,7 +4,7 @@ Voor iedereen bij Every Media die content op de website zet. Je hebt geen techni
 
 - **Website (testomgeving):** https://everymedia.netlify.app. Hier staat de nieuwe site tot hij op everymedia.nl live gaat.
 - **CMS (Sanity Studio):** https://everymedia.netlify.app/admin (op de website zelf, onder `/admin`).
-- **Vragen:** All This (zie de mail met contactgegevens).
+- **Vragen:** MIERAS (zie de mail met contactgegevens).
 
 ---
 
@@ -12,7 +12,7 @@ Voor iedereen bij Every Media die content op de website zet. Je hebt geen techni
 
 1. Ga naar https://everymedia.netlify.app/admin.
 2. Log in met het account waarvoor je een uitnodiging van Sanity hebt gekregen (Google, GitHub of e-mail + wachtwoord).
-3. Geen uitnodiging gehad, of zie je "no access"? Vraag All This om je toe te voegen aan het project **Every Media**.
+3. Geen uitnodiging gehad, of zie je "no access"? Vraag MIERAS om je toe te voegen aan het project **Every Media**.
 
 > Deel je inlog nooit. Iedere collega krijgt een eigen uitnodiging. Zo blijft zichtbaar wie wat heeft aangepast.
 
@@ -174,7 +174,7 @@ Algemene SEO, social-links en contactgegevens staan in **Site Settings**.
 
 ## 9. Talen
 
-De site is nu alleen **Nederlands**. Engelse pagina's (`/en/…`) bestaan nog niet. Wil Every Media later een Engelse versie, dan zet All This die taal aan. Je vertaalt dan per document via het vertaalmenu (met hulp van Sanity AI Assist).
+De site is nu alleen **Nederlands**. Engelse pagina's (`/en/…`) bestaan nog niet. Wil Every Media later een Engelse versie, dan zet MIERAS die taal aan. Je vertaalt dan per document via het vertaalmenu (met hulp van Sanity AI Assist).
 
 ---
 
@@ -198,13 +198,13 @@ Wijzigingen hier gelden voor de hele site. Controleer na publiceren een paar pag
 | Video speelt niet | Is het een directe `…/file.mp4`-link (§7)? Is het bestand H.264? Open de link los in de browser: speelt hij daar? |
 | Pagina geeft "404" | Klopt de **slug**? Is het document gepubliceerd (niet alleen concept)? |
 | Rode melding bij een veld | Lees de melding. Vaak een verplicht veld of een verkeerde videolink. |
-| Presentation laadt niet of toont een andere site | Laat het All This weten. |
+| Presentation laadt niet of toont een andere site | Laat het MIERAS weten. |
 
 ---
 
 ## 12. Testomgeving en live (voor de volledigheid)
 
 - **https://everymedia.netlify.app**: de nieuwe site (productie, nog zonder eigen domein).
-- **https://staging--everymedia.netlify.app**: testomgeving voor nieuwe functies van All This, voordat ze live gaan.
+- **https://staging--everymedia.netlify.app**: testomgeving voor nieuwe functies van MIERAS, voordat ze live gaan.
 - Content (teksten, beelden) is op beide omgevingen **hetzelfde**: alles wat je in de Studio publiceert, staat direct op beide.
 - Het domein **everymedia.nl** wijst nog naar de oude Wix-site, tot de overstap (zie de mail voor de stappen).

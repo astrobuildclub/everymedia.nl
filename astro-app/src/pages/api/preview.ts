@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { getSecret } from "astro:env/server";
 import { sanityClient } from "sanity:client";
 import { validatePreviewUrl } from "@sanity/preview-url-secret";
 import {
@@ -10,7 +11,7 @@ import {
 export const prerender = false;
 
 export const GET: APIRoute = async ({ request, cookies, redirect }) => {
-  const token = import.meta.env.SANITY_API_READ_TOKEN;
+  const token = getSecret("SANITY_API_READ_TOKEN");
   if (!token) {
     return new Response("SANITY_API_READ_TOKEN ontbreekt", { status: 500 });
   }

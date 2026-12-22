@@ -1,5 +1,5 @@
 import { createClient } from '@sanity/client';
-import { apiVersion, dataset, projectId, readToken, useCdn } from '../../config';
+import { apiVersion, dataset, projectId, useCdn } from '../../config';
 
 export const sanityConfig = {
   projectId,
@@ -9,8 +9,3 @@ export const sanityConfig = {
 };
 
 export const client = createClient(sanityConfig)
-
-export const sanityClientWithReadToken= createClient({
-  ...sanityConfig,
-  token: readToken,
-})
