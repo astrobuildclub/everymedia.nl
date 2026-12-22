@@ -9,7 +9,7 @@ Hier beheer je de website van Every Media: de pagina's, doelgroepen, projecten, 
 | **Studio** | `/admin` op de site: `everymedia.netlify.app/admin` |
 | **Website** | `everymedia.netlify.app` (straks everymedia.nl) |
 
-Log steeds in op dezelfde manier als waarmee je de uitnodiging hebt geaccepteerd. Geen toegang? Vraag je contactpersoon bij All This om je toe te voegen.
+Log steeds in op dezelfde manier als waarmee je de uitnodiging hebt geaccepteerd. Geen toegang? Vraag je contactpersoon bij MIERAS om je toe te voegen.
 
 ## Waar staat wat
 
@@ -81,4 +81,4 @@ Met de puntjes naast een blok verplaats, dupliceer of verwijder je het. Slepen k
 
 ## Vragen
 
-Neem contact op met je contactpersoon bij All This.
+Neem contact op met je contactpersoon bij MIERAS.

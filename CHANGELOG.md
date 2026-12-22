@@ -40,6 +40,9 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Site-instellingen: velden Google Analytics, Google Tag Manager en Facebook Pixel (bevatten placeholder-ID's die zonder toestemming scripts van Google en Meta laadden)
 
 ### Gewijzigd
+- Verhuisd van All This naar MIERAS: repo `mieras/everymedia.nl`, README, `AGENTS.md`, handleidingen en de naam in `package.json`
+- Footer: "website by mieras.xyz"
+- `netlify.toml`: `npm ci` vóór de build; opmerking over oude variabelen weg (staan niet meer in Netlify)
 - Header: de knoppen *IG* en *LI* zijn nu echte links uit Site-instellingen → *Social*, met Phosphor-iconen (`src/lib/socials.ts`). Het icoon volgt uit het domein van de URL (onbekend = wereldbol); de naam is de tekst voor schermlezers; zonder accounts geen knoppen
 - Studio-lijsten: de ondertitel *Dutch Language* is weg (één taal)
 - Studio: Vision alleen voor beheerders; de tabbladen *SEO Health*, *SEO Optimizer* en *SEO Workflow* van `sanity-plugin-seo` zijn uit (`dashboard: false`), de SEO-velden blijven
@@ -88,6 +91,9 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 ### Onderhoud
 - Sanity 3.99 → 5.31 en React 18 → 19.2 (Studio en site). Plugins: `sanity-plugin-link-field` 2.1, `sanity-plugin-note-field` 3.1, `@sanity/ui` 3; `sanity-plugin-seo` 1.4.6 blijft (werkt t/m Sanity 5). Root-overrides voor React 18 en undici 6 en de `react/compiler-runtime`-aliassen zijn weg; lockfile opnieuw opgebouwd
 - `studio/.env.example`: alleen nog `SANITY_STUDIO_PREVIEW_URL` (project-ID, dataset en host staan vast in de config)
+
+### Beveiliging
+- `SANITY_API_READ_TOKEN` wordt met `getSecret()` op de server gelezen en staat niet meer in de build. Ongebruikte `sanityClientWithReadToken` en `readToken` verwijderd
 
 ## [2026-11-11]
 

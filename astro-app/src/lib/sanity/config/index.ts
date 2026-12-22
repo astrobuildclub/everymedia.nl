@@ -6,8 +6,6 @@ export const useCdn = false;
 
 export const apiVersion = "2025-03-26";
 
-export const readToken = import.meta.env.SANITY_API_READ_TOKEN || "";
-
 export const VITE_SITE_URL = import.meta.env.VITE_SITE_URL || "";
 
 // De Studio is ingebouwd in de site (@sanity/astro, studioBasePath). Vast pad,

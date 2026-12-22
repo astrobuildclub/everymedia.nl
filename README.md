@@ -5,14 +5,14 @@
 | | |
 |---|---|
 | **Klant** | Every Media |
-| **Bedrijf** | All This |
+| **Bedrijf** | MIERAS |
 | **Status** | Actief · content vullen door Every Media (nov 2026) |
 | **SLA** | TODO |
 | **Live** | https://everymedia.netlify.app (domein everymedia.nl draait nog op Wix) |
 | **Netlify** | site [`everymedia`](https://app.netlify.com/projects/everymedia) · [![Netlify Status](https://api.netlify.com/api/v1/badges/b78e2733-4ead-4934-af45-58a77f2c8158/deploy-status)](https://app.netlify.com/projects/everymedia/deploys) |
 | **CMS** | Studio ingebouwd op `/admin` (https://everymedia.netlify.app/admin) · Sanity project `mqkdg673`, dataset `production` |
-| **Repo** | https://github.com/astrobuildclub/everymedia.nl |
-| **Notion** | [Repo](https://app.notion.com/p/allthis/everymedia-nl-3f3a146292448182b100ceee18bda0da) · [Project](https://app.notion.com/p/allthis/Every-Media-15aa146292448068af77e3b879b56b28) |
+| **Repo** | https://github.com/mieras/everymedia.nl |
+| **Notion** | [Repo-inventaris → everymedia.nl](https://app.notion.com/p/3f037a3a207b81d89306fe67a4034ac1) · [Project](https://app.notion.com/p/allthis/Every-Media-15aa146292448068af77e3b879b56b28) |
 
 ## Stack
 
@@ -98,7 +98,7 @@ Features gaan via een PR naar `staging`. Naar `main` alleen gebundelde releases 
 ### Netlify
 
 - Netlify-site: [`everymedia`](https://app.netlify.com/projects/everymedia) (gekoppeld aan deze repo)
-- Build: `npm run build` + kopie `astro-app/.netlify` → `.netlify`; publish `astro-app/dist` (zie `netlify.toml`)
+- Build: `npm ci && npm run build` + kopie `astro-app/.netlify` → `.netlify`; publish `astro-app/dist` (zie `netlify.toml`)
 - UI: Base directory leeg; Package directory leeg; Publish `astro-app/dist`; géén `@netlify/plugin-astro`
 - Nooit direct pushen naar `main`; nooit force-push
 
@@ -119,4 +119,4 @@ Geen `npm audit fix --force`. `@sanity/document-internationalization` (bron van 
 
 ## Contact
 
-Eigenaar: Maarten Mieras (All This) · Zie `CHANGELOG.md` voor wat er gedaan is.
+Eigenaar: Maarten Mieras (MIERAS) · Zie `CHANGELOG.md` voor wat er gedaan is.

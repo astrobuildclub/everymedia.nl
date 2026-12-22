@@ -1,5 +1,5 @@
 {
-  "name": "every-media",
+  "name": "everymedia.nl",
   "description": "Minimal Astro site with Sanity Studio",
   "scripts": {
     "dev": "concurrently \"npm run dev --workspace=astro-app\" \"npm run dev --workspace=studio\"",

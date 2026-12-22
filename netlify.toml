@@ -1,6 +1,6 @@
 [build]
   # `npm run build` kopieert SSR naar root .netlify (zie package.json).
-  command = "npm run build"
+  command = "npm ci && npm run build"
   publish = "astro-app/dist"
   # exit 0 = build overslaan: alleen .md, .github/ of .vscode/ gewijzigd (zie _standards/DEPLOY.md)
   # Overslaan alleen als zowel t.o.v. de vorige build als t.o.v. de vorige commit
@@ -21,7 +21,6 @@
 #
 # PUBLIC_SANITY_STUDIO_PROJECT_ID - Your Sanity project ID (default: "mqkdg673")
 # PUBLIC_SANITY_STUDIO_DATASET - Your Sanity dataset (default: "production")
-# SANITY_API_READ_TOKEN - Optional: Sanity API read token for authenticated queries
+# SANITY_API_READ_TOKEN - Sanity read token (Viewer) for Visual Editing; read at runtime via getSecret()
 # VITE_SITE_URL - Optional: Site URL for sitemap generation
 # De Studio is ingebouwd op /admin; geen Studio-URL-variabele nodig.
-# Niet meer gebruiken (verwijderen in Netlify): PUBLIC_SANITY_VISUAL_EDITING_ENABLED, PUBLIC_SANITY_STUDIO_URL

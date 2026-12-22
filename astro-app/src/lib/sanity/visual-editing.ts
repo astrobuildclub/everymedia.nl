@@ -4,6 +4,7 @@
 // Zie ~/Code/_standards/SANITY.md §3.
 import { AsyncLocalStorage } from "node:async_hooks";
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { getSecret } from "astro:env/server";
 
 export const PREVIEW_COOKIE = "sanity-preview";
 export const PREVIEW_MAX_AGE = 60 * 60 * 12; // 12 uur, in seconden
@@ -33,7 +34,7 @@ export function createPreviewCookieValue(secret: string) {
 }
 
 export function isValidPreviewCookie(value: string | undefined) {
-  const secret = import.meta.env.SANITY_API_READ_TOKEN;
+  const secret = getSecret("SANITY_API_READ_TOKEN");
   if (!value || !secret) return false;
 
   const [expires, signature] = value.split(".");
