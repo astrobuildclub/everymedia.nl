@@ -1,4 +1,6 @@
 import { stegaClean } from "@sanity/client/stega";
+import type { SanityImageType } from "../utils";
+import { useSanityImage } from "./sanity";
 
 export type VideoSource = {
   src: string;
@@ -51,4 +53,21 @@ export function resolveVideoSource(rawUrl?: string | null): VideoSource | null {
   const extension = url.pathname.split(".").pop()?.toLowerCase() || "";
   // Onbekende extensie: geen type meegeven, de browser bepaalt het zelf.
   return { src: value, type: MIME_BY_EXTENSION[extension] };
+}
+
+/**
+ * Still van een hero-video: de poster uit Sanity, anders de thumbnail van Vimeo
+ * via onze eigen server. Die bestaat alleen voor openbare video's; zonder still
+ * blijft de donkere achtergrond van de hero zichtbaar.
+ */
+export function getHeroPoster(
+  poster?: SanityImageType | null,
+  videoUrl?: string | null,
+): string | undefined {
+  const src = poster?.asset ? useSanityImage(poster)?.src : undefined;
+  if (src) return `${src}&w=1920`;
+  const vimeoId = stegaClean(videoUrl || "").match(
+    /^https:\/\/player\.vimeo\.com\/progressive_redirect\/playback\/(\d{1,12})\//,
+  )?.[1];
+  return vimeoId ? `/api/video-thumbnail/vimeo/${vimeoId}` : undefined;
 }

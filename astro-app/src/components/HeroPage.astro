@@ -4,7 +4,7 @@ import type { HeroViewType } from "../utils";
 import SanityImage from "./commons/SanityImage.astro";
 import SimpleVideo from "./commons/SimpleVideo.astro";
 import { stegaClean } from "@sanity/client/stega";
-import { useSanityImage } from "../lib/sanity";
+import { getHeroPoster } from "../lib/video";
 
 interface Props {
   data: HeroViewType;
@@ -22,9 +22,11 @@ const {
   documentType
 } = Astro.props.data || {};
 const select = stegaClean(Select || "");
-const posterUrl = heroPoster?.asset ? useSanityImage(heroPoster)?.src : undefined;
+const posterUrl = select === "heroVideo" ? getHeroPoster(heroPoster, heroVideo) : undefined;
 ---
 
+{/* Eerst de still, dan pas de video: anders wacht de poster op het videobestand. */}
+{posterUrl && <link rel="preload" as="image" href={posterUrl} fetchpriority="high" />}
 {
   (() => {
     return (
@@ -47,7 +49,7 @@ const posterUrl = heroPoster?.asset ? useSanityImage(heroPoster)?.src : undefine
               loop={true}
               className="page-hero-video"
               videoUrl={heroVideo}
-              poster={posterUrl ? `${posterUrl}&w=1920` : undefined}
+              poster={posterUrl}
               documentId={documentId}
               documentType={documentType}
               sanityFieldName="heroVideo"
@@ -143,6 +145,8 @@ const posterUrl = heroPoster?.asset ? useSanityImage(heroPoster)?.src : undefine
       .page-hero-video {
         border-radius: var(--space-xs);
         object-fit: cover;
+        /* Zichtbaar tot de still of video er is. */
+        background-color: var(--blue-950);
         height: 57.938rem;
         width: 100%;
         @media (max-width: 1279px) {

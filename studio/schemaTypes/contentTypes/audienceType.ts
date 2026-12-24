@@ -80,6 +80,15 @@ export const audienceType = defineType({
       validation: directVideoUrlValidation,
     }),
     defineField({
+      name: 'heroPoster',
+      title: 'Poster / still',
+      type: 'sanityImage',
+      group: 'hero',
+      hidden: ({parent}) => parent?.select !== 'heroVideo',
+      description:
+        'Stilstaand beeld uit de video (bij voorkeur het eerste frame), liggend en minstens 1920 px breed. Je ziet het tot de video speelt. Leeg: de poster van een project met dezelfde video, anders de thumbnail van Vimeo (alleen bij openbare video\'s).',
+    }),
+    defineField({
       name: 'heroImage',
       type: 'sanityImage',
       group: 'hero',
