@@ -66,6 +66,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Blauwe knoppen (`.black-btn`) zijn nu zwart via tokens `--btn-bg` / `--btn-bg-hover` / `--btn-text`
 
 ### Opgelost
+- Hero met video: geen grijs vlak meer tijdens het laden, maar een still op een donkere achtergrond (`--blue-950`). De still is de poster, anders de thumbnail van Vimeo (openbare video's). Doelgroepen hebben nu ook een veld *Poster / still*; leeg valt terug op de poster van een project met dezelfde video
 - Teamnamen zonder spatie ("TimVloothuis"): de harde spatie heeft in enkele Antarctica-bestanden geen breedte; die komt nu uit een ander font. Tussenvoegsels in namen krijgen geen hoofdletter meer
 - Pagina-achtergrond ligt vast op wit (`--clr-bg` en `color-scheme: light` op `html`); zonder achtergrondkleur kon de pagina donker zijn met zwarte tekst als de browser in donkere modus staat
 - SEO-meta (`SiteMeta.astro`): canonical en `og:url` zijn altijd absoluut (via `siteOrigin`, ook zonder `VITE_SITE_URL`); lege tags (`og:image`, `og:site_name`, `twitter:*`, description) worden niet meer leeg uitgestuurd; `og:site_name` valt terug op de sitenaam; `charset` staat bovenaan; `og:type` toegevoegd. Robots-opties en hreflang uit `sanity-plugin-seo` worden nu gebruikt, canonical vervalt bij noindex. Ongeldige X-waarden (kaarttype, site/creator zonder `@`) worden genegeerd. Noindex-pagina's staan niet meer in de sitemap

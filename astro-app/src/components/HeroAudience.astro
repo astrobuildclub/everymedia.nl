@@ -5,7 +5,7 @@ import SanityImage from "./commons/SanityImage.astro";
 import DownArrow from "./icons/downArrow";
 import SimpleVideo from "./commons/SimpleVideo.astro";
 import { stegaClean } from "@sanity/client/stega";
-import { useSanityImage } from "../lib/sanity";
+import { getHeroPoster } from "../lib/video";
 
 interface Props {
   data: HeroViewType;
@@ -22,9 +22,11 @@ const {
   documentType,
 } = Astro.props.data || {};
 const select = stegaClean(Select || "");
-const posterUrl = heroPoster?.asset ? useSanityImage(heroPoster)?.src : undefined;
+const posterUrl = select === "heroVideo" ? getHeroPoster(heroPoster, heroVideo) : undefined;
 ---
 
+{/* Eerst de still, dan pas de video: anders wacht de poster op het videobestand. */}
+{posterUrl && <link rel="preload" as="image" href={posterUrl} fetchpriority="high" />}
 {
   (() => {
     return (
@@ -53,7 +55,7 @@ const posterUrl = heroPoster?.asset ? useSanityImage(heroPoster)?.src : undefine
                 loop={true}
                 className=""
                 videoUrl={heroVideo}
-                poster={posterUrl ? `${posterUrl}&w=1920` : undefined}
+                poster={posterUrl}
                 documentId={documentId}
                 documentType={documentType}
                 sanityFieldName="heroVideo"
@@ -171,6 +173,8 @@ const posterUrl = heroPoster?.asset ? useSanityImage(heroPoster)?.src : undefine
       .audience-bg {
         position: absolute;
         z-index: -1;
+        /* Zichtbaar tot de still of video er is. */
+        background-color: var(--blue-950);
         left: 0;
         top: calc(var(--spacing) * 0);
         width: 100%;
@@ -194,8 +198,7 @@ const posterUrl = heroPoster?.asset ? useSanityImage(heroPoster)?.src : undefine
               190deg,
               rgba(0, 0, 0, 0.05) 49.15%,
               rgba(0, 0, 0, 0.95) 92.46%
-            ),
-            lightgray 0% 0% / 25px 25px repeat;
+            );
           background-blend-mode: normal;
         }
       }
@@ -231,8 +234,7 @@ const posterUrl = heroPoster?.asset ? useSanityImage(heroPoster)?.src : undefine
               190deg,
               rgba(0, 0, 0, 0.05) 49.15%,
               rgba(0, 0, 0, 0.95) 92.46%
-            ),
-            lightgray 0% 0% / 25px 25px repeat;
+            );
           background-blend-mode: normal;
         }
       }
