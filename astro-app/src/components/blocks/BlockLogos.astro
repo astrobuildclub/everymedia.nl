@@ -1,81 +1,132 @@
 ---
+import { stegaClean } from "@sanity/client/stega";
 import type { BlockLogosType, SanityImageType } from "../../utils";
-import SanityImage from "../commons/SanityImage.astro";
+import { useSanityImage } from "../../lib/sanity";
 
 interface Props {
   data: BlockLogosType;
 }
 
 const { title, logos } = Astro.props.data || {};
+
+/** Verhouding (breedte / hoogte) van het logo, na een eventuele crop in de Studio. */
+const getRatio = (logo: SanityImageType) => {
+  const { width, height } = logo?.asset?.metadata?.dimensions || {};
+  if (!width || !height) return 1;
+  // SVG's worden zonder crop geladen, zie getSrc.
+  if (logo.asset?.extension === "svg") return width / height;
+  const { left = 0, right = 0, top = 0, bottom = 0 } = logo.crop || {};
+  return (width * (1 - left - right)) / (height * (1 - top - bottom));
+};
+
+/*
+ * Optisch even groot: elk logo krijgt ongeveer dezelfde oppervlakte in zijn
+ * vierkant (breedte ~ √verhouding), met een maximum zodat er altijd lucht
+ * omheen blijft. Een breed woordmerk wordt zo laag, een beeldmerk niet te groot.
+ */
+const AREA = 50;
+const MAX = 76;
+const getWidth = (ratio: number) =>
+  Math.min(AREA * Math.sqrt(ratio), MAX, MAX * ratio).toFixed(1);
+
+// SVG's rechtstreeks laden: via de beeldbewerking worden ze een (onscherpe) bitmap.
+const getSrc = (logo: SanityImageType) => {
+  // De eigen route maakt wit donker (automatisch of op verzoek), zie lib/logo-svg.ts.
+  if (logo.asset?.extension === "svg") {
+    const mode = stegaClean(logo.logoColor) || "auto";
+    const id = logo.asset.url?.match(/([a-f0-9]{40}-\d+x\d+)\.svg/)?.[1];
+    return mode === "keep" || !id ? logo.asset.url : `/api/logo/${mode}/${id}`;
+  }
+  const src = useSanityImage(logo)?.src;
+  return src ? `${src}&w=480` : undefined;
+};
+
+const items = (logos || []).flatMap((logo) => {
+  const src = logo?.asset ? getSrc(logo) : undefined;
+  if (!src) return [];
+  return [{ src, alt: stegaClean(logo.alt || ""), width: getWidth(getRatio(logo)) }];
+});
+
+/** Aantal kolommen dat de laatste rij zo vol mogelijk maakt (liefst veel kolommen). */
+const getColumns = (min: number, max: number) => {
+  if (items.length <= max) return Math.max(items.length, min);
+  let best = max;
+  const empty = (cols: number) => (cols - (items.length % cols)) % cols;
+  for (let cols = max - 1; cols >= min; cols--) {
+    if (empty(cols) < empty(best)) best = cols;
+  }
+  return best;
+};
+const columns = `--cols-s: ${getColumns(2, 3)}; --cols-m: ${getColumns(3, 4)}; --cols-l: ${getColumns(4, 6)}`;
 ---
 
 {
-  (() => {
-    return (
-      <section class="logos-section">
-        {title && <h2 class="logos-title">{title}</h2>}
-        {logos?.length > 0 && (
-          <ul class="logos-list">
-            {logos?.map((item: SanityImageType) => {
-              return (
-                <li class="logos-box">
-                  <SanityImage src={item} className="logos-image" />
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </section>
-    );
-  })()
+  items.length > 0 && (
+    <section class="logos-section">
+      {title && <h2 class="logos-title">{title}</h2>}
+      <ul class="logos-grid" role="list" style={columns}>
+        {items.map(({ src, alt, width }) => (
+          <li class="logos-cell">
+            <img
+              src={src}
+              alt={alt}
+              loading="lazy"
+              decoding="async"
+              style={`inline-size: ${width}%`}
+            />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
 }
 
 <style>
   .logos-section {
     padding: var(--space-2xl) var(--space-s);
-    @media (max-width: 639px) {
-       padding-left: 0;
-       padding-right: 0;
+  }
+
+  .logos-title {
+    margin-block-end: var(--space-s);
+    color: var(--gray-700);
+    font-weight: 500;
+    font-size: 0.75rem;
+    font-family: var(--font-mono);
+    line-height: 150%;
+    letter-spacing: 0.36px;
+    text-transform: uppercase;
+  }
+
+  .logos-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols-s), minmax(0, 1fr));
+    gap: var(--space-2xs);
+    /* Ook buiten cases geen reuzenvakken op brede schermen. */
+    max-inline-size: var(--content-max);
+    margin: 0;
+    padding: 0;
+
+    @media (min-width: 640px) {
+      grid-template-columns: repeat(var(--cols-m), minmax(0, 1fr));
     }
 
-    .logos-title {
-      color: var(--gray-700);
-      font-weight: 500;
-      font-size: 0.75rem;
-      font-family: var(--font-mono);
-      line-height: 150%;
-      letter-spacing: 0.36px;
-      text-transform: uppercase;
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(var(--cols-l), minmax(0, 1fr));
     }
-    .logos-list{
-       display: flex;
-       justify-content: center;
-       align-items: center;
-       gap: 2.5rem;
-       margin: 0;
-       padding-left: 0;
-       overflow-x: auto;
-       width: auto;
-       margin: 0 auto;
+  }
 
-      &::-webkit-scrollbar{
-         display: none;
-      }
+  .logos-cell {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: 0.313rem;
+    background: var(--gray-100);
 
-       @media (max-width: 767px) {
-        justify-content: space-between;
+    img {
+      display: block;
+      block-size: auto;
+      /* Logo's met een witte achtergrond vallen weg in het vlak. */
+      mix-blend-mode: multiply;
     }
-        
-        .logos-box{
-             figure{
-              aspect-ratio: 16 / 9;
-                .logos-image{
-                  width: 10rem;
-                  height: 5.625rem;
-                }
-             }
-        }
-    }
-
   }
 </style>

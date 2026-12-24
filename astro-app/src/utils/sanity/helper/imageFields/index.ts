@@ -1,6 +1,7 @@
 export const imageFields = /* groq */ `
 _type,
 alt,
+logoColor,
 hasCaption,
 hasCaption == true =>{
 caption

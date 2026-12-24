@@ -13,6 +13,8 @@ export type SanityImageType = {
   alt?: string;
   hasCaption: boolean
   caption: string
+  /** Alleen SVG's in een Logo grid; leeg = auto. */
+  logoColor?: "auto" | "dark" | "keep";
 };
 
 {/* Sanity Image Crop */ }
