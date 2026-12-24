@@ -106,7 +106,7 @@ const gridStyle = {
     height: fit-content;
   }
   .block-text-section.two-column.grid-two-fr {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: var(--block-text-cols, 1fr 1fr);
     @media (max-width: 767px) {
       grid-template-columns: 1fr;
     }

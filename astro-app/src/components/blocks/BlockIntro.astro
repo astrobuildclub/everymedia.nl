@@ -14,7 +14,7 @@ const { title, content } = Astro.props.data || {};
       <section class="blockIntro-section">
         {title && <h2 class="blockIntro-title">{title}</h2>}
         {content && (
-          <div class="blockIntro-desc">
+          <div class="blockIntro-desc text-flow">
             <PortableText value={content} />
           </div>
         )}

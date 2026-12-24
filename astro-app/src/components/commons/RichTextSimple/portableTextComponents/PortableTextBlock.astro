@@ -109,4 +109,10 @@ const styleIs = (style: string) => style === node.style;
     font-family: var(--font-primary);
     margin-bottom: 6px;
   }
+  .regular-text + .regular-text {
+    margin-top: 1em;
+  }
+  .regular-text:empty {
+    display: none;
+  }
 </style>

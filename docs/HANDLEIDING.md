@@ -104,7 +104,7 @@ In het veld **Pagebuilder / Content** voeg je blokken toe met **+ Add item**. Sl
 | **Cards** | Kaarten in 2–4 kolommen | Voor diensten of USP's. |
 | **Multi Column Block** | Meerdere kolommen tekst/media | De titel is alleen voor de Studio. |
 | **Testimonial** | Quote met naam, rol, bedrijf en foto | De titel is alleen voor de Studio. |
-| **Logo** | Rij met klantlogo's | Gebruik logo's met transparante achtergrond (PNG/SVG). |
+| **Logo grid** | Logo's in een raster van gelijke vierkanten, optisch even groot | Gebruik donkere logo's met transparante achtergrond (SVG/PNG), strak bijgesneden. Sleep meerdere bestanden tegelijk in het vak of gebruik *Kies bestanden* (SVG, PNG, JPG, WebP of AVIF, maximaal 2 MB). De naam bij *Alt* komt uit de bestandsnaam: controleer die. Een helemaal wit SVG-logo wordt op de site vanzelf donker; bij wit naast kleur kies je per logo *Wit wordt donker*. PNG/JPG: lever de donkere versie aan. |
 | **Team Members** | Teamleden uit *Team* | Kies personen. Volgorde = volgorde in de lijst. |
 | **FAQs** | Vragen uit *Frequently Asked Question* | |
 | **Contact** | Contactblok met afbeelding en knop | |
@@ -182,7 +182,7 @@ De site is nu alleen **Nederlands**. Engelse pagina's (`/en/…`) bestaan nog ni
 
 **Site-instellingen**:
 
-- **Header:** menu-items en de knop rechtsboven.
+- **Header › Menu:** één lijst, van boven naar beneden zoals op de site. *Link* is een menu-item, *Kopje* is de kleine tekst boven een groep links. Onder elke link staat waar hij heen gaat; ⚠ betekent dat er nog geen doel is gekozen. Slepen verandert de volgorde.
 - **Footer:** links, adres, social media.
 - **Contact:** e-mail en telefoon die op de site terugkomen.
 

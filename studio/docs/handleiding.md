@@ -60,7 +60,7 @@ Pagina's, doelgroepen en projecten hebben de tabbladen **Hero**, **Content** en 
 | **Cards** | Kaarten met tekst en knop |
 | **Image**, **Block Image Gallery**, **Media Gallery**, **Video** | Beeld, galerij en video |
 | **Testimonial** | Citaat van een klant |
-| **Logo** | Logo's van klanten |
+| **Logo grid** | Logo's in gelijke vierkanten, vanzelf optisch even groot. Gebruik SVG of PNG, transparant en strak bijgesneden. Je kunt meerdere bestanden tegelijk in het vak slepen (maximaal 2 MB per stuk). De naam bij *Alt* komt uit de bestandsnaam: controleer die. Een helemaal wit SVG-logo wordt op de site vanzelf donker; bij wit naast kleur kies je per logo *Wit wordt donker*. PNG/JPG: lever de donkere versie aan |
 | **Block Team Members** | Teamleden, met een voetnoot |
 | **FAQs** | Vragen uit *Frequently Asked Question* |
 | **Episodes** | Afleveringen van een serie |
@@ -77,7 +77,8 @@ Met de puntjes naast een blok verplaats, dupliceer of verwijder je het. Slepen k
 | **SEO & HTML Schema Options** | Gegevens voor zoekmachines |
 | **Social** | Accounts (naam en URL): de ronde knoppen naast het menu op desktop. Het icoon volgt uit de URL |
 | **Contact** | Contactgegevens |
-| **Header**, **Footer** | Menu en footer |
+| **Header** | Het menu als één lijst: een *Link* is een menu-item, een *Kopje* de kleine tekst boven de links eronder. Sleep om de volgorde te wijzigen |
+| **Footer** | Tekst en links onderaan de site |
 
 ## Vragen
 
