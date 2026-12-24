@@ -10,8 +10,17 @@ import type {
 
 export interface NavItemType {
   _type: "navItem";
-  headline: string;
+  headline?: string;
   labelLinks: LabelLinkType[];
+}
+
+{
+  /* Menu: platte lijst van links en kopjes */
+}
+
+export interface MenuHeadingType {
+  _type: "menuHeading";
+  title?: string;
 }
 
 {
@@ -22,6 +31,8 @@ export interface HeaderType {
   _type?: "header";
   _id?: string;
   logo?: SanityImageType;
+  menu?: (LabelLinkType | MenuHeadingType)[];
+  /** Oude opzet; terugval zolang `menu` leeg is. */
   navItems?: NavItemType[];
 }
 

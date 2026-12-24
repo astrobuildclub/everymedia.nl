@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { TagIcon } from "@sanity/icons";
 
 export const headerType = defineType({
     name: "header",
@@ -17,8 +18,42 @@ export const headerType = defineType({
             type: "sanityImage",
         }),
         defineField({
+            name: "menu",
+            title: "Menu",
+            description:
+                "Van boven naar beneden, precies zoals op de site. Een kopje geldt voor alle links eronder, tot het volgende kopje. Sleep om de volgorde te wijzigen.",
+            type: "array",
+            of: [
+                { type: "labelLink", title: "Link" },
+                {
+                    name: "menuHeading",
+                    title: "Kopje",
+                    type: "object",
+                    icon: TagIcon,
+                    fields: [
+                        defineField({
+                            name: "title",
+                            title: "Tekst",
+                            type: "string",
+                            validation: (Rule) => Rule.required(),
+                        }),
+                    ],
+                    preview: {
+                        select: { title: "title" },
+                        prepare: ({ title }) => ({
+                            title: (title || "Leeg kopje").toUpperCase(),
+                            subtitle: "Kopje",
+                        }),
+                    },
+                },
+            ],
+        }),
+        // Oude opzet (groepen met links). De site valt hierop terug zolang `menu`
+        // leeg is; weg zodra productie op `menu` draait.
+        defineField({
             name: "navItems",
-            title: "Nav Items",
+            title: "Nav Items (oud)",
+            hidden: true,
             type: 'array',
             of: [
                 ({
