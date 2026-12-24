@@ -8,6 +8,9 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 ## [Unreleased]
 
 ### Toegevoegd
+- *Logo grid*: witte SVG-logo's worden donker op het lichte vlak (`/api/logo/[mode]/[id]`, `src/lib/logo-svg.ts`), met keuze per logo in de Studio (*Automatisch*, *Wit wordt donker*, *Niet aanpassen*). In de Studio staan logo's op een licht vlak
+- Studio, *Logo grid*: meerdere logo's tegelijk slepen of kiezen, met controle op bestandstype (SVG, PNG, JPG, WebP, AVIF) en grootte (max. 2 MB); alt-tekst wordt voorgesteld uit de bestandsnaam
+- Blok *Logo grid* (was *Logo*): logo's in gelijke vierkanten, optisch even groot op basis van hun verhouding, met een kolomaantal dat de laatste rij zo vol mogelijk maakt; SVG's worden scherp geladen
 - Studio-interface in het Nederlands (`@sanity/locale-nl-nl`)
 - Pagina's: veld *Poster / still* bij een hero-video (`heroPoster`). Op de home ligt het als beeld onder de video, bij de andere hero's (pagina, doelgroep, project) is het de poster van de video; projecten gebruiken hun kaartposter. Zonder poster een donkerblauw vlak (`--blue-950`)
 - Home: de hero-video fadet in zodra het blauwe vlak wegschuift en de video speelt
@@ -40,6 +43,10 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Site-instellingen: velden Google Analytics, Google Tag Manager en Facebook Pixel (bevatten placeholder-ID's die zonder toestemming scripts van Google en Meta laadden)
 
 ### Gewijzigd
+- Studio: het menu is één platte lijst van links en kopjes (`header.menu`) in plaats van groepen met links; links tonen hun doel in de lijst. De site valt terug op het oude `navItems` zolang `menu` leeg is. Migratiescript `studio/scripts/migrate-header-menu.ts` (dry-run standaard)
+- Cases: content en hero-tekst hebben een maximale breedte (`--content-max`, 1512px) en de tekst staat dichter bij de koppen (2:3). Carousels, blokken met eigen achtergrond en beeld/video op formaat *full* lopen door
+- Hero van projecten en doelgroepen: titel en tekst onder elkaar en links uitgelijnd, strakkere interlinie; de hero is minimaal schermhoog en groeit mee met de inhoud
+- Alinea's in hero's, intro's en tekstblokken hebben witruimte ertussen; lege alinea's tellen niet dubbel
 - Verhuisd van All This naar MIERAS: repo `mieras/everymedia.nl`, README, `AGENTS.md`, handleidingen en de naam in `package.json`
 - Footer: "website by mieras.xyz"
 - `netlify.toml`: `npm ci` vóór de build; opmerking over oude variabelen weg (staan niet meer in Netlify)
@@ -59,6 +66,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Blauwe knoppen (`.black-btn`) zijn nu zwart via tokens `--btn-bg` / `--btn-bg-hover` / `--btn-text`
 
 ### Opgelost
+- Teamnamen zonder spatie ("TimVloothuis"): de harde spatie heeft in enkele Antarctica-bestanden geen breedte; die komt nu uit een ander font. Tussenvoegsels in namen krijgen geen hoofdletter meer
 - Pagina-achtergrond ligt vast op wit (`--clr-bg` en `color-scheme: light` op `html`); zonder achtergrondkleur kon de pagina donker zijn met zwarte tekst als de browser in donkere modus staat
 - SEO-meta (`SiteMeta.astro`): canonical en `og:url` zijn altijd absoluut (via `siteOrigin`, ook zonder `VITE_SITE_URL`); lege tags (`og:image`, `og:site_name`, `twitter:*`, description) worden niet meer leeg uitgestuurd; `og:site_name` valt terug op de sitenaam; `charset` staat bovenaan; `og:type` toegevoegd. Robots-opties en hreflang uit `sanity-plugin-seo` worden nu gebruikt, canonical vervalt bij noindex. Ongeldige X-waarden (kaarttype, site/creator zonder `@`) worden genegeerd. Noindex-pagina's staan niet meer in de sitemap
 - Home: de links onder *Contact* en *Social* waren niet klikbaar. Het blok ligt met `z-index: -1` achter de hero, en daardoor ook achter het titelvak en de wrappers; het blok heeft nu een eigen laag zodra het zichtbaar is. De onthulling wacht tot de hero voorbij de tekst is, ook in een laag venster

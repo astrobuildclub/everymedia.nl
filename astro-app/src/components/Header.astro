@@ -22,7 +22,23 @@ interface Props {
 
 const { header, heroVariants: HeroVariants, social } = Astro.props || {};
 const socialLinks = getSocialLinks(social);
-const { navItems = [] } = header || {};
+
+/** Platte lijst uit de Studio → groepen: elk kopje begint een nieuwe groep. */
+const groupMenu = (menu: NonNullable<HeaderType["menu"]>) => {
+  const groups: NavItemType[] = [];
+  for (const item of menu) {
+    if (item._type === "menuHeading") {
+      groups.push({ _type: "navItem", headline: item.title, labelLinks: [] });
+      continue;
+    }
+    if (groups.length === 0) groups.push({ _type: "navItem", labelLinks: [] });
+    groups[groups.length - 1].labelLinks.push(item);
+  }
+  return groups;
+};
+const navItems = header?.menu?.length
+  ? groupMenu(header.menu)
+  : header?.navItems || [];
 const heroVariants = stegaClean(HeroVariants);
 
 const LogoClass = (heroVariants: HeroVariantType) => {

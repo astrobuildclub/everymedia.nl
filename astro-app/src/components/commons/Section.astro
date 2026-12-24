@@ -3,18 +3,41 @@ import { dataset, projectId, sanityStudioUrl } from "../../lib/sanity";
 import type { PagebuilderType } from "../../utils";
 import Pagebuilder from "./Pagebuilder.astro";
 import { createDataAttribute } from "@sanity/visual-editing";
+import { stegaClean } from "@sanity/client/stega";
 
 interface Props {
   sections: PagebuilderType[];
   documentId: string;
   documentType: string;
+  /** Begrens de content op --content-max (cases). */
+  contained?: boolean;
 }
 const config = {
   projectId: projectId,
   dataset: dataset,
   baseUrl: sanityStudioUrl,
 };
-const { sections, documentId, documentType } = Astro.props || {};
+const { sections, documentId, documentType, contained = false } = Astro.props || {};
+
+// Deze blokken lopen bewust door tot de vensterrand (carousels, eigen achtergrond).
+const fullBleedBlocks = new Set<string>([
+  "blockAudiencesOverviewSection",
+  "blockContact",
+  "blockEpisodes",
+  "blockFeetSection",
+  "blockImageGallery",
+  "blockMediaGallery",
+  "blockTeamMembers",
+  "blockWorkRelated",
+  "blockWorkSelection",
+  "featuredProjects",
+  "projectsListingSection",
+]);
+const isContained = (section: PagebuilderType) =>
+  contained &&
+  !fullBleedBlocks.has(section._type) &&
+  !("size" in section && stegaClean(section.size) === "full") &&
+  !("select" in section && stegaClean(section.select) === "blockMediaGallery");
 ---
 
 {
@@ -31,6 +54,7 @@ const { sections, documentId, documentType } = Astro.props || {};
       >
         {sections?.map((section) => (
           <div
+            class:list={{ "is-contained": isContained(section) }}
             data-sanity={createDataAttribute({
               ...config,
               id: documentId,
@@ -45,3 +69,11 @@ const { sections, documentId, documentType } = Astro.props || {};
     );
   })()
 }
+
+<style>
+  .is-contained {
+    --block-text-cols: 2fr 3fr;
+    max-inline-size: var(--content-max);
+    margin-inline: auto;
+  }
+</style>

@@ -24,6 +24,17 @@ _type,
 logo{
 ${imageFields}
 },
+menu[]{
+_key,
+_type,
+_type == "menuHeading" => {
+title
+},
+_type == "labelLink" => {
+${labelLinkFields}
+}
+},
+// Oude opzet: alleen gebruikt zolang menu leeg is.
 navItems[]{
 ${navItemFields}
 }

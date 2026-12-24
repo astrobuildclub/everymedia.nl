@@ -29,7 +29,7 @@ const { teamMembers = [] } = Astro.props || {};
               )}
 
               <div class="team-about">
-                {name && <h3 class="team-name">{name}</h3>}
+                {name && <h3 class="team-name">{name.replace(/\u00a0/g, " ")}</h3>}
                 {role && <p class="team-role">{role}</p>}
               </div>
             </div>
@@ -94,7 +94,6 @@ const { teamMembers = [] } = Astro.props || {};
           font-weight: 700;
           line-height: 120%;
           text-align: left;
-          text-transform: capitalize;
         }
 
         .team-role {

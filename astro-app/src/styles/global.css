@@ -178,6 +178,9 @@
 
   --spacing: 0.25rem;
 
+  /* Maximale breedte van de content in een case (incl. zijmarge). */
+  --content-max: 94.5rem; /* 1512px */
+
   /* space-xl-2xl-3xl: 54px → 144px */
   --space-xl-2xl-3xl: clamp(54px, 54px + 5vw, 144px);
 
@@ -285,6 +288,8 @@ pre {
   font-family: "Antarctica VAR";
   src: url("/fonts/antarcticas/Antarctica-UltraCondExtBd.ttf")
     format("truetype");
+  /* Harde spatie (U+00A0) heeft in dit bestand geen breedte: neem die uit een ander font. */
+  unicode-range: U+0000-009F, U+00A1-10FFFF;
   font-weight: 800;
   font-display: swap;
 }
@@ -303,6 +308,8 @@ pre {
   font-family: "Antarctica VAR";
   src: url("/fonts/antarcticas/Antarctica-ExtraCondensedBold.ttf")
     format("truetype");
+  /* Harde spatie (U+00A0) heeft in dit bestand geen breedte: neem die uit een ander font. */
+  unicode-range: U+0000-009F, U+00A1-10FFFF;
   font-weight: 700;
   font-display: swap;
 }
@@ -312,6 +319,8 @@ pre {
   font-family: "Antarctica VAR";
   src: url("/fonts/antarcticas/Antarctica-CondensedMedium.ttf")
     format("truetype");
+  /* Harde spatie (U+00A0) heeft in dit bestand geen breedte: neem die uit een ander font. */
+  unicode-range: U+0000-009F, U+00A1-10FFFF;
   font-weight: 500;
   font-display: swap;
 }
@@ -347,6 +356,16 @@ h5,
 h6,
 p {
   margin: 0;
+}
+
+/* Alinea's uit het CMS: witruimte ertussen. Lege alinea's (extra enter in de
+   Studio) tellen niet dubbel. */
+.text-flow > p + p {
+  margin-block-start: 1em;
+}
+
+.text-flow > p:empty {
+  display: none;
 }
 
 ul,
